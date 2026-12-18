@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUMINA CONSTRUCTION | BALI</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -666,6 +666,24 @@ section{scroll-margin-top:24px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Phone and tablet: floating glass menu pill, full-screen cover */
+@media (max-width:900px){
+  .side,.side-hidden .side{position:fixed;top:auto;left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:auto;height:auto;max-height:none;overflow:visible;border:1px solid rgba(251,246,240,.22);border-radius:999px;background:transparent;box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+  .side::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:rgba(26,20,16,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+  .side-in{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:9px 20px 9px 12px;overflow:visible;max-height:none}
+  .side-brand{padding:0;border:0}
+  .side-brand a{display:flex}
+  .side-brand img{width:22px;height:auto}
+  .side-brand span{display:none}
+  .menu{position:static}
+  .menu > summary{position:static;padding:4px 0;gap:12px;font-size:11px;letter-spacing:.22em;color:var(--ivory)}
+  .menu > summary::after{width:18px}
+  .menu-body{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:min(88vw,380px);max-height:min(68dvh,560px);overflow:auto;border:1px solid rgba(251,246,240,.18);border-radius:26px;background:rgba(26,20,16,.86);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 18px 44px rgba(0,0,0,.3);padding:6px 24px 22px}
+  section{scroll-margin-top:16px}
+  .hero{aspect-ratio:auto;height:calc(100svh - 64px);min-height:420px;max-height:none}
+  .hero-top{top:calc(env(safe-area-inset-top) + 28px)}
 }
 </style>
 </head>
