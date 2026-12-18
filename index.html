@@ -130,6 +130,7 @@ section{scroll-margin-top:24px}
 .js [data-reveal="left"]{transform:translateX(-40px)}
 .js [data-reveal="right"]{transform:translateX(40px)}
 .js [data-reveal="zoom"]{transform:scale(.94)}
+.js [data-reveal=""][data-out="up"]{transform:translateY(-34px)}
 .js [data-reveal].in{opacity:1;transform:none}
 
 /* Hero */
@@ -799,7 +800,7 @@ section{scroll-margin-top:24px}
         <button type="button" data-pos="3" aria-label="Chapter 4"><img src="card-4.webp" alt="Three members of the build crew in hard hats and vests on site." width="800" height="1000"></button>
       </div></div>
       <p class="cap swap" id="storyCap" aria-live="polite">Luke builds commercial buildings as a contractor, and learns what a standard really costs to keep.</p>
-      <div class="story-nav">
+      <div class="story-nav" data-reveal>
         <button type="button" class="icon-btn" id="storyPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <div class="pips" id="pips"></div>
         <button type="button" class="icon-btn" id="storyNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -848,12 +849,12 @@ section{scroll-margin-top:24px}
       <h2 class="title" data-reveal>How We Build</h2>
       <ol class="timeline" id="timeline">
         <span class="fill" id="tlFill" aria-hidden="true"></span>
-        <li><h3 class="n">Read the site</h3><div class="t" data-reveal="right"><b class="k">Stage 01</b><p>We walk the land, study its ground and surroundings, and listen to the people who know it.</p></div></li>
-        <li><h3 class="n">Design</h3><div class="t" data-reveal="left"><b class="k">Stage 02</b><p>Architecture and engineering are resolved together, on paper, before anything is poured.</p></div></li>
-        <li><h3 class="n">Cost plan and BOQ</h3><div class="t" data-reveal="right"><b class="k">Stage 03</b><p>Every material and trade is itemised, so the budget is agreed with open eyes.</p></div></li>
-        <li><h3 class="n">Build</h3><div class="t" data-reveal="left"><b class="k">Stage 04</b><p>Our crew and craftsmen raise the structure to international construction standards.</p></div></li>
-        <li><h3 class="n">Inspect and document</h3><div class="t" data-reveal="right"><b class="k">Stage 05</b><p>Work is checked and recorded at every stage, and shared in real time on our client portal.</p></div></li>
-        <li><h3 class="n">Hand over</h3><div class="t" data-reveal="left"><b class="k">Stage 06</b><p>The villa is delivered complete, with a 10-year structural and 5-year waterproofing warranty.</p></div></li>
+        <li><h3 class="n" data-reveal>Read the site</h3><div class="t" data-reveal="right"><b class="k">Stage 01</b><p>We walk the land, study its ground and surroundings, and listen to the people who know it.</p></div></li>
+        <li><h3 class="n" data-reveal>Design</h3><div class="t" data-reveal="left"><b class="k">Stage 02</b><p>Architecture and engineering are resolved together, on paper, before anything is poured.</p></div></li>
+        <li><h3 class="n" data-reveal>Cost plan and BOQ</h3><div class="t" data-reveal="right"><b class="k">Stage 03</b><p>Every material and trade is itemised, so the budget is agreed with open eyes.</p></div></li>
+        <li><h3 class="n" data-reveal>Build</h3><div class="t" data-reveal="left"><b class="k">Stage 04</b><p>Our crew and craftsmen raise the structure to international construction standards.</p></div></li>
+        <li><h3 class="n" data-reveal>Inspect and document</h3><div class="t" data-reveal="right"><b class="k">Stage 05</b><p>Work is checked and recorded at every stage, and shared in real time on our client portal.</p></div></li>
+        <li><h3 class="n" data-reveal>Hand over</h3><div class="t" data-reveal="left"><b class="k">Stage 06</b><p>The villa is delivered complete, with a 10-year structural and 5-year waterproofing warranty.</p></div></li>
       </ol>
     </section>
 
@@ -943,7 +944,7 @@ section{scroll-margin-top:24px}
           </ul>
         </div>
       </div>
-      <div class="foot"><span>PT Lumina Property Group</span><span>Bali © 2026</span></div>
+      <div class="foot" data-reveal><span>PT Lumina Property Group</span><span>Bali © 2026</span></div>
     </section>
 
   </main>
@@ -1044,8 +1045,12 @@ section{scroll-margin-top:24px}
   if('IntersectionObserver' in window && !reduce){
     root.classList.add('js');
     var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+      es.forEach(function(e){
+        var t=e.target;
+        if(e.isIntersecting&&e.intersectionRatio>=.08){t.removeAttribute('data-out');t.classList.add('in')}
+        else if(!e.isIntersecting){t.classList.remove('in');t.setAttribute('data-out',e.boundingClientRect.top<0?'up':'down')}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:[0,.08]});
     [].forEach.call(document.querySelectorAll('[data-reveal]'),function(el){io.observe(el)});
   }
 
