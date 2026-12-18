@@ -741,7 +741,8 @@ section{scroll-margin-top:24px}
 /* How We Build: pinned scroll stepper */
 .bs{position:relative;height:calc(var(--n) * 85svh + 100svh);margin:0 var(--mx)}
 .bs-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,3vh,40px);padding:clamp(28px,6vh,64px) 0 clamp(28px,6vh,64px)}
-.bs .title{text-align:center}
+.bs .title{text-align:center;position:relative;padding-bottom:16px;margin-bottom:clamp(12px,3vh,40px)}
+.bs .title::after{left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent);width:72px}
 .bs-stage{display:grid;grid-template-columns:auto 1px minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(18px,2.4vw,36px);min-height:0}
 .bs-count{font-family:var(--body);font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.01em;color:var(--black);font-variant-numeric:tabular-nums;padding-top:.3em;white-space:nowrap}
 .bs-count i{font-style:normal;margin:0 .25em;color:var(--faint)}
@@ -763,6 +764,7 @@ section{scroll-margin-top:24px}
 @media (max-width:900px){
   .bs{height:calc(var(--n) * 75svh + 100svh)}
   .bs-pin{padding:clamp(20px,4vh,36px) 0 calc(84px + env(safe-area-inset-bottom));gap:16px}
+  .bs .title{margin-bottom:16px}
   .bs-stage{grid-template-columns:auto 1px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px 16px}
   .bs-count{grid-row:1/3;font-size:15px}
   .bs-rail{grid-row:1/3}
