@@ -1,0 +1,6 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/company-profile", "destination": "/index.html" }
+  ]
+}
