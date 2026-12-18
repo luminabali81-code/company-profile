@@ -714,6 +714,29 @@ section{scroll-margin-top:24px}
   .dir-photo{order:-1;height:auto;max-width:460px;justify-self:center}
   .dir-stats{padding-top:12px}
 }
+
+/* Core Value: statement, value rows, drifting photo reel */
+.cv{display:grid;gap:clamp(28px,3.6vw,60px)}
+.cv .title{text-align:center}
+.cv-lead{font-family:var(--body);font-weight:500;font-size:clamp(24px,3.2vw,50px);line-height:1.18;letter-spacing:-.025em;color:var(--black);text-align:center;max-width:21em;margin:0 auto;text-wrap:balance}
+.js .cv-lead[data-reveal]{opacity:1;transform:none}
+.cv-lead .w{display:inline-block;opacity:0;transform:translateY(.42em);filter:blur(6px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i) * 45ms)}
+.cv-lead.in .w,html:not(.js) .cv-lead .w{opacity:1;transform:none;filter:none}
+.cv-rows{border-top:1px solid var(--line)}
+.cv-rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,80px);align-items:baseline;padding:clamp(22px,2.6vw,40px) 0;border-bottom:1px solid var(--line)}
+.cv-rows h3{font-family:var(--body);font-weight:600;font-size:clamp(22px,2.4vw,38px);line-height:1.1;letter-spacing:-.025em;color:var(--black)}
+.cv-rows p{font-family:var(--body);font-size:clamp(14px,1.1vw,17px);line-height:1.6;color:var(--muted);max-width:30em}
+.cv-reel{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cv-track{display:flex;gap:clamp(8px,1vw,14px);width:max-content;animation:cvReel 60s linear infinite}
+.cv-reel:hover .cv-track{animation-play-state:paused}
+.cv-track li{flex:none;width:clamp(140px,13vw,210px);aspect-ratio:4/5;border-radius:clamp(12px,1.2vw,18px);overflow:hidden;background:var(--sheet)}
+.cv-track img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cv-track li:hover img{transform:scale(1.05)}
+@keyframes cvReel{to{transform:translateX(-50%)}}
+@media (max-width:640px){
+  .cv-rows li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .cv-track li{width:132px}
+}
 </style>
 </head>
 <body>
@@ -798,16 +821,15 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 02 -->
-    <section class="inner" id="who-we-are" data-step="Who We Are">
-      <div class="split-head">
-        <h2 class="title" data-reveal>Core Value</h2>
-        <p data-reveal style="--d:.1s">We are a construction company that builds luxury, sustainable villas, and we build them as a master builder would (with a legacy in mind).</p>
-      </div>
-      <ul class="panels">
-        <li data-reveal><div class="ph"><img src="principle-craft.webp" width="446" height="730" alt=""></div><h3>Craft That Lasts</h3><p>Finished by craftsmen whose work we name and credit.</p></li>
-        <li data-reveal style="--d:.12s"><div class="ph"><img src="principle-standard.webp" width="447" height="730" alt=""></div><h3>Build To Standard</h3><p>International construction standards, applied with precision and documented at every stage.</p></li>
-        <li data-reveal style="--d:.24s"><div class="ph"><img src="principle-land.webp" width="446" height="730" alt=""></div><h3>Honor The Land</h3><p>Read the site before we build on it, and respect Balinese land, culture and the hands that shape it.</p></li>
+    <section class="inner cv" id="who-we-are" data-step="Who We Are">
+      <h2 class="title" data-reveal>Core Value</h2>
+      <p class="cv-lead" data-reveal="words">We are a construction company that builds luxury, sustainable villas, and we build them as a master builder would, with a legacy in mind.</p>
+      <ul class="cv-rows">
+        <li data-reveal><h3>Craft That Lasts</h3><p>Finished by craftsmen whose work we name and credit.</p></li>
+        <li data-reveal><h3>Build To Standard</h3><p>International construction standards, applied with precision and documented at every stage.</p></li>
+        <li data-reveal><h3>Honor The Land</h3><p>Read the site before we build on it, and respect Balinese land, culture and the hands that shape it.</p></li>
       </ul>
+      <div class="cv-reel" aria-hidden="true"><ul class="cv-track"><li><img src="cv-office.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-briefing.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-plans.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-rebar.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-office.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-briefing.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-plans.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-rebar.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-office.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-briefing.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-plans.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-rebar.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-office.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-briefing.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-plans.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li><li><img src="cv-rebar.webp" width="480" height="600" alt="" loading="lazy" draggable="false"></li></ul></div>
     </section>
 
     <!-- 03 -->
@@ -1065,6 +1087,13 @@ section{scroll-margin-top:24px}
   /* ── Fade and slide in as sections arrive ── */
   if('IntersectionObserver' in window && !reduce){
     root.classList.add('js');
+
+  /* Core Value: split the statement into words for the wave */
+  [].forEach.call(document.querySelectorAll('.cv-lead'),function(el){
+    var words=el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label',el.textContent.trim());
+    el.innerHTML=words.map(function(w,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+w+'</span>'}).join(' ');
+  });
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
         var t=e.target;
