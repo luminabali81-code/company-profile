@@ -737,6 +737,40 @@ section{scroll-margin-top:24px}
   .cv-rows li{grid-template-columns:minmax(0,1fr);gap:8px}
   .cv-track li{width:132px}
 }
+
+/* How We Build: pinned scroll stepper */
+.bs{position:relative;height:calc(var(--n) * 85svh + 100svh);margin:0 var(--mx)}
+.bs-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,3vh,40px);padding:clamp(28px,6vh,64px) 0 clamp(28px,6vh,64px)}
+.bs .title{text-align:center}
+.bs-stage{display:grid;grid-template-columns:auto 1px minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(18px,2.4vw,36px);min-height:0}
+.bs-count{font-family:var(--body);font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.01em;color:var(--black);font-variant-numeric:tabular-nums;padding-top:.3em;white-space:nowrap}
+.bs-count i{font-style:normal;margin:0 .25em;color:var(--faint)}
+.bs-count span:last-child{color:var(--faint)}
+.bs-rail{position:relative;background:var(--line)}
+.bs-rail span{position:absolute;left:0;top:0;width:1px;height:0;background:var(--black)}
+.bs-text{position:relative;min-height:0}
+.bs-item{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.bs-item.on{opacity:1;pointer-events:auto}
+.bs-item h3{font-family:var(--body);font-weight:500;font-size:clamp(32px,4.2vw,68px);line-height:1.02;letter-spacing:-.04em;color:var(--black);transform:translateY(18px);transition:transform .8s var(--ease)}
+.bs-item p{font-family:var(--body);font-size:clamp(15px,1.3vw,20px);line-height:1.45;color:var(--black);max-width:24em;transform:translateY(18px);transition:transform .8s .06s var(--ease)}
+.bs-item.on h3,.bs-item.on p{transform:none}
+.bs-media{position:relative;min-height:0}
+.bs-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;border-radius:clamp(14px,1.4vw,22px);background:var(--sheet);border:1px dashed color-mix(in srgb,var(--black) 22%,transparent);color:var(--muted);font-family:var(--body);text-align:center;padding:20px;opacity:0;transform:scale(.985);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.bs-ph.on{opacity:1;transform:none}
+.bs-ph svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+.bs-ph span{font-size:13px;letter-spacing:.02em}
+.bs-ph b{font-weight:600;font-size:14px;color:var(--black)}
+@media (max-width:900px){
+  .bs{height:calc(var(--n) * 75svh + 100svh)}
+  .bs-pin{padding:clamp(20px,4vh,36px) 0 calc(84px + env(safe-area-inset-bottom));gap:16px}
+  .bs-stage{grid-template-columns:auto 1px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px 16px}
+  .bs-count{grid-row:1/3;font-size:15px}
+  .bs-rail{grid-row:1/3}
+  .bs-media{grid-column:3;grid-row:1}
+  .bs-text{grid-column:3;grid-row:2;height:clamp(150px,24svh,200px)}
+  .bs-item h3{font-size:clamp(26px,8vw,36px)}
+  .bs-item p{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -888,17 +922,30 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 05 -->
-    <section class="build" id="how-we-build" data-step="How We Build">
-      <h2 class="title" data-reveal>How We Build</h2>
-      <ol class="timeline" id="timeline">
-        <span class="fill" id="tlFill" aria-hidden="true"></span>
-        <li><h3 class="n" data-reveal>Read the site</h3><div class="t" data-reveal="right"><b class="k">Stage 01</b><p>We walk the land, study its ground and surroundings, and listen to the people who know it.</p></div></li>
-        <li><h3 class="n" data-reveal>Design</h3><div class="t" data-reveal="left"><b class="k">Stage 02</b><p>Architecture and engineering are resolved together, on paper, before anything is poured.</p></div></li>
-        <li><h3 class="n" data-reveal>Cost plan and BOQ</h3><div class="t" data-reveal="right"><b class="k">Stage 03</b><p>Every material and trade is itemised, so the budget is agreed with open eyes.</p></div></li>
-        <li><h3 class="n" data-reveal>Build</h3><div class="t" data-reveal="left"><b class="k">Stage 04</b><p>Our crew and craftsmen raise the structure to international construction standards.</p></div></li>
-        <li><h3 class="n" data-reveal>Inspect and document</h3><div class="t" data-reveal="right"><b class="k">Stage 05</b><p>Work is checked and recorded at every stage, and shared in real time on our client portal.</p></div></li>
-        <li><h3 class="n" data-reveal>Hand over</h3><div class="t" data-reveal="left"><b class="k">Stage 06</b><p>The villa is delivered complete, with a 10-year structural and 5-year waterproofing warranty.</p></div></li>
-      </ol>
+    <section class="bs" id="how-we-build" data-step="How We Build" style="--n:6">
+      <div class="bs-pin">
+        <h2 class="title">How We Build</h2>
+        <div class="bs-stage">
+          <div class="bs-count" aria-hidden="true"><span id="bsNow">01</span><i>/</i><span>06</span></div>
+          <div class="bs-rail" aria-hidden="true"><span id="bsFill"></span></div>
+          <ol class="bs-text" id="bsText">
+            <li class="bs-item on"><h3>Read the site</h3><p>We walk the land, study its ground and surroundings, and listen to the people who know it.</p></li>
+            <li class="bs-item"><h3>Design</h3><p>Architecture and engineering are resolved together, on paper, before anything is poured.</p></li>
+            <li class="bs-item"><h3>Cost plan and BOQ</h3><p>Every material and trade is itemised, so the budget is agreed with open eyes.</p></li>
+            <li class="bs-item"><h3>Build</h3><p>Our crew and craftsmen raise the structure to international construction standards.</p></li>
+            <li class="bs-item"><h3>Inspect and document</h3><p>Work is checked and recorded at every stage, and shared in real time on our client portal.</p></li>
+            <li class="bs-item"><h3>Hand over</h3><p>The villa is delivered complete, with a 10-year structural and 5-year waterproofing warranty.</p></li>
+          </ol>
+          <div class="bs-media" id="bsMedia" aria-hidden="true">
+            <div class="bs-ph on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 01 &middot; Read the site</b></div>
+            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 02 &middot; Design</b></div>
+            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 03 &middot; Cost plan and BOQ</b></div>
+            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 04 &middot; Build</b></div>
+            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 05 &middot; Inspect and document</b></div>
+            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 06 &middot; Hand over</b></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 06 -->
@@ -1056,15 +1103,24 @@ section{scroll-margin-top:24px}
   /* ── Parallax and timeline progress, driven by scroll ── */
   var heroBg=$('heroBg'), heroMark=$('heroMark'), hero=$('hero');
   var px=[].slice.call(document.querySelectorAll('[data-parallax]'));
-  var tl=$('timeline'), tlFill=$('tlFill'), tlItems=[].slice.call(tl.querySelectorAll('li'));
+
+  /* How We Build: pinned stepper */
+  var bs=$('how-we-build'), bsNow=$('bsNow'), bsFill=$('bsFill');
+  var bsItems=[].slice.call(bs.querySelectorAll('.bs-item')), bsPh=[].slice.call(bs.querySelectorAll('.bs-ph')), bsAt=-1;
+  function bsTrack(){
+    var r=bs.getBoundingClientRect(), span=r.height-window.innerHeight;
+    var p=span>0?Math.max(0,Math.min(1,-r.top/span)):0;
+    var i=Math.min(bsItems.length-1,Math.floor(p*bsItems.length));
+    bsFill.style.height=(p*100)+'%';
+    if(i!==bsAt){bsAt=i;bsNow.textContent=('0'+(i+1)).slice(-2);
+      bsItems.forEach(function(el,k){el.classList.toggle('on',k===i)});
+      bsPh.forEach(function(el,k){el.classList.toggle('on',k===i)});}
+  }
   var ticking=false;
   function frame(){
     ticking=false; track();
     var vh=window.innerHeight;
-    // timeline fill
-    var r=tl.getBoundingClientRect(), prog=Math.max(0,Math.min(1,(vh*.62-r.top)/r.height));
-    tlFill.style.height='calc('+(prog*100)+'% - 12px)';
-    tlItems.forEach(function(li){var b=li.getBoundingClientRect();li.classList.toggle('lit',b.top+b.height/2<vh*.62)});
+    bsTrack();
     if(reduce) return;
     var y=window.scrollY, hh=hero.offsetHeight;
     if(y<hh*1.2){
