@@ -695,6 +695,25 @@ section{scroll-margin-top:24px}
   .hero img.bg{object-position:50% 50%}
   .hero .wordmark{margin-top:-30%}
 }
+
+/* Letter from the Director: tidy two-column read */
+.dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center;text-align:left}
+.dir-text{display:flex;flex-direction:column;gap:clamp(18px,2vw,28px);padding-top:clamp(4px,1vw,16px)}
+.dir-label{font-family:var(--body);font-size:clamp(13px,1vw,15px);color:var(--muted);letter-spacing:0}
+.dir-lead{font-family:var(--body);font-weight:500;font-size:clamp(21px,2.05vw,32px);line-height:1.28;letter-spacing:-.018em;color:var(--black);max-width:22em;text-wrap:pretty}
+.dir-body{display:grid;gap:14px;max-width:34em;font-family:var(--body);font-size:clamp(14px,1.05vw,16.5px);line-height:1.65;color:var(--muted)}
+.dir-body .dir-quote{color:var(--black);font-style:italic;font-weight:600}
+.dir-stats{margin-top:auto;padding-top:clamp(24px,3vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:34em}
+.dir-stats div{display:grid;gap:6px;align-content:start;padding-right:clamp(16px,2vw,32px)}
+.dir-stats div+div{padding-left:clamp(16px,2.4vw,40px);border-left:1px solid var(--line)}
+.dir-stats b{font-family:var(--body);font-weight:500;font-size:clamp(48px,5.4vw,88px);line-height:.95;letter-spacing:-.05em;color:var(--black)}
+.dir-stats span{font-family:var(--body);font-size:clamp(13px,1vw,15px);line-height:1.45;color:var(--muted)}
+.dir-photo{width:100%;height:auto;align-self:center;border-radius:clamp(18px,2vw,28px)}
+@media (max-width:900px){
+  .dir{grid-template-columns:minmax(0,1fr);gap:28px}
+  .dir-photo{order:-1;height:auto;max-width:460px;justify-self:center}
+  .dir-stats{padding-top:12px}
+}
 </style>
 </head>
 <body>
@@ -760,19 +779,21 @@ section{scroll-margin-top:24px}
     <!-- 01 -->
     <section class="inner letter" id="letter" data-step="Letter from the Director">
       <h2 class="title" data-reveal>Letter from the Director</h2>
-      <div class="letter-grid">
-        <div class="lead" data-reveal="left" style="--d:.15s">
-          <h2 class="big">Bali asked for something <em>different</em></h2>
-          <p class="small">Lumina is how I answer it.<br>Luxury villas built with international precision and local respect,<br>so that what we leave behind<br>is worth inheriting.</p>
-        </div>
-        <img class="portrait" data-reveal="zoom" src="director.webp" width="1024" height="1278" alt="Luke Andonopoulos, Director of Lumina.">
-        <div class="said" data-reveal="right" style="--d:.15s">
-          <div class="small">
+      <div class="dir">
+        <div class="dir-text">
+          <p class="dir-label" data-reveal>Luke Andonopoulos, Director</p>
+          <p class="dir-lead" data-reveal style="--d:.08s">Bali asked for something different. Lumina is how I answer it: luxury villas built with international precision and local respect, so that what we leave behind is worth inheriting.</p>
+          <div class="dir-body" data-reveal style="--d:.16s">
             <p>For 25 years, I built commercial buildings. I know what it takes to deliver to specification, on time, and to a standard that holds up under scrutiny.</p>
             <p>Here, a building is a guest on the land. Building sustainably in Bali is my new challenge, and I take it on among the people, the culture and the nature of this island, where I feel at home.</p>
+            <p class="dir-quote">"I invite architects, landowners and future residents to build a better Bali with us."</p>
           </div>
-          <blockquote>"I invite architects, landowners and future residents to build a better Bali with us."</blockquote>
+          <div class="dir-stats" data-reveal style="--d:.24s">
+            <div><b>25</b><span>Years in commercial construction</span></div>
+            <div><b>10</b><span>Year structural warranty</span></div>
+          </div>
         </div>
+        <img class="dir-photo" data-reveal="zoom" src="director.webp" width="1024" height="1278" alt="Luke Andonopoulos, Director of Lumina.">
       </div>
     </section>
 
