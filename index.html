@@ -827,40 +827,44 @@ section{scroll-margin-top:24px}
 .wa-p p{margin:0;padding:0 clamp(16px,1.6vw,24px) clamp(18px,1.7vw,24px) calc(clamp(16px,1.6vw,24px) + 29px);font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.6;color:var(--muted);max-width:34em}
 @media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}.wa-media{aspect-ratio:4/3}.wa-p p{padding-left:clamp(16px,1.6vw,24px)}}
 
-/* Our Story: milestone timeline */
-.st{position:relative;overflow:hidden;padding:clamp(48px,5.6vw,92px) clamp(20px,4vw,64px) clamp(32px,3.4vw,52px)}
-.st .title{text-align:center;position:relative;padding-bottom:16px}
+/* Our Story: full-bleed pinned milestone timeline */
+.st{position:relative;margin:0;height:calc(var(--n) * 80svh + 100svh);background:#1A1410;color:var(--ivory)}
+.st-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:clamp(28px,5.5vh,60px) clamp(20px,5vw,96px) clamp(20px,4vh,40px)}
+.st .title{text-align:center;position:relative;padding-bottom:14px}
 .st .title::after{left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent);width:72px}
-.st-lead{font-family:var(--body);font-weight:500;font-size:clamp(26px,3.2vw,50px);line-height:1.1;letter-spacing:-.035em;text-align:center;margin:clamp(20px,2.2vw,32px) 0 clamp(36px,4.4vw,68px);color:var(--ivory);text-wrap:balance}
+.st-lead{font-family:var(--body);font-weight:500;font-size:clamp(20px,min(2.3vw,4vh),36px);line-height:1.12;letter-spacing:-.03em;text-align:center;margin:clamp(12px,2.2vh,24px) 0 clamp(18px,3.6vh,40px);color:var(--ivory);text-wrap:balance}
 .st-lead span{color:rgba(251,246,240,.45)}
-.st-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,72px);align-items:stretch}
-.st-text{position:relative;display:grid;align-items:end}
-.st-slide{grid-area:1/1;align-self:end;opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
-.st-slide.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
-.st-year{font-family:var(--body);font-weight:600;font-size:clamp(80px,11vw,190px);line-height:.85;letter-spacing:-.06em;color:var(--ivory);margin:0 0 clamp(18px,2vw,30px);font-variant-numeric:tabular-nums}
-.st-slide h3{font-family:var(--body);font-weight:600;font-size:clamp(20px,2vw,32px);letter-spacing:-.025em;line-height:1.15;color:var(--ivory);margin:0 0 clamp(10px,1.1vw,16px)}
-.st-txt{font-family:var(--body);font-size:clamp(14px,1.15vw,17.5px);line-height:1.6;color:rgba(251,246,240,.6);max-width:30em;margin:0}
-.st-media{position:relative;aspect-ratio:4/4.4;border-radius:clamp(10px,1vw,16px);overflow:hidden;background:#1a1714}
-.st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+.st-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);min-height:0}
+.st-text{position:relative;display:grid;align-items:end;min-height:0}
+.st-slide{grid-area:1/1;align-self:end;opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .75s var(--ease);pointer-events:none}
+.st-slide.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.1s}
+.st-year{font-family:var(--body);font-weight:600;font-size:clamp(56px,min(7.4vw,13vh),128px);line-height:.85;letter-spacing:-.06em;color:var(--ivory);margin:0 0 clamp(12px,2vh,22px);font-variant-numeric:tabular-nums}
+.st-slide h3{font-family:var(--body);font-weight:600;font-size:clamp(18px,min(1.6vw,3vh),26px);letter-spacing:-.025em;line-height:1.15;color:var(--ivory);margin:0 0 clamp(8px,1.2vh,14px)}
+.st-txt{font-family:var(--body);font-size:clamp(13.5px,min(1.05vw,2vh),16px);line-height:1.6;color:rgba(251,246,240,.62);max-width:30em;margin:0}
+.st-media{position:relative;height:100%;min-height:0;border-radius:clamp(10px,1vw,16px);overflow:hidden;background:#241d17}
+.st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
 .st-img.on{opacity:1;transform:none}
-.st-count{position:absolute;z-index:2;top:14px;right:16px;margin:0;font-family:var(--body);font-size:12px;letter-spacing:.12em;color:rgba(251,246,240,.85);background:rgba(17,17,17,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
-.st-line{margin-top:clamp(36px,4vw,60px)}
+.st-count{position:absolute;z-index:2;top:12px;right:14px;margin:0;font-family:var(--body);font-size:11.5px;letter-spacing:.12em;color:var(--ivory);background:rgba(17,17,17,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.st-line{margin-top:clamp(18px,3.4vh,40px)}
 .st-rail{position:relative;height:2px;background:rgba(251,246,240,.14);border-radius:2px;overflow:hidden}
-.st-rail span{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--gold);border-radius:2px}
+.st-rail span{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--ivory);border-radius:2px}
 .st-tabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.st-tab{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 0 4px;font-family:var(--body);font-size:clamp(12px,.95vw,14px);font-weight:500;letter-spacing:.04em;color:rgba(251,246,240,.45);transition:color .3s;font-variant-numeric:tabular-nums}
+.st-tab{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0 2px;font-family:var(--body);font-size:clamp(12px,.9vw,13.5px);font-weight:500;letter-spacing:.04em;color:rgba(251,246,240,.45);transition:color .3s;font-variant-numeric:tabular-nums}
 .st-tab i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;transition:background .3s,box-shadow .3s}
 .st-tab:hover{color:rgba(251,246,240,.8)}
 .st-tab.on{color:var(--ivory)}
-.st-tab.on i{background:var(--gold);box-shadow:0 0 10px rgba(198,163,99,.7)}
-.st-tab:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.st-tab.on i{background:var(--ivory);box-shadow:0 0 10px rgba(251,246,240,.6)}
+.st-tab:focus-visible{outline:2px solid var(--ivory);outline-offset:4px;border-radius:4px}
 @media (max-width:900px){
-  .st-stage{grid-template-columns:minmax(0,1fr)}
-  .st-media{order:-1;aspect-ratio:4/3.4}
-  .st-year{font-size:clamp(64px,20vw,110px)}
+  .st{height:calc(var(--n) * 70svh + 100svh)}
+  .st-pin{padding:clamp(22px,4vh,36px) 20px calc(84px + env(safe-area-inset-bottom))}
+  .st-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:18px}
+  .st-media{order:-1}
+  .st-year{font-size:clamp(48px,min(15vw,9vh),84px)}
   .st-tab{font-size:11px;gap:6px}
   .st-dm{display:none}
 }
+
 </style>
 </head>
 <body>
@@ -957,7 +961,8 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 03 -->
-    <section class="st slab" id="our-story" data-step="Our Story" aria-roledescription="carousel" aria-label="Our story">
+    <section class="st" id="our-story" data-step="Our Story" aria-roledescription="carousel" aria-label="Our story" style="--n:4">
+      <div class="st-pin">
       <h2 class="title" data-reveal>Our Story</h2>
       <p class="st-lead" data-reveal style="--d:.08s">25+ years, <span>one standard kept.</span></p>
       <div class="st-stage" data-reveal>
@@ -983,14 +988,15 @@ section{scroll-margin-top:24px}
           <img class="st-img" src="card-4.webp" alt="Three members of the build crew in hard hats and vests on site." width="800" height="1000" data-i="3" loading="lazy">
         </div>
       </div>
-      <div class="st-line" data-reveal>
+      <div class="st-line">
         <div class="st-rail"><span id="stFill"></span></div>
         <ol class="st-tabs" id="stTabs">
-          <li><button type="button" class="st-tab on" data-i="0" aria-current="true"><i></i>Before<span class="st-dm">&nbsp;Lumina</span></button></li>
+          <li><button type="button" class="st-tab on" data-i="0" aria-current="true"><i></i><span>Before<span class="st-dm"> Lumina</span></span></button></li>
           <li><button type="button" class="st-tab" data-i="1" aria-current="false"><i></i>2020</button></li>
           <li><button type="button" class="st-tab" data-i="2" aria-current="false"><i></i>2022</button></li>
           <li><button type="button" class="st-tab" data-i="3" aria-current="false"><i></i>2026</button></li>
         </ol>
+      </div>
       </div>
     </section>
 
@@ -1371,34 +1377,28 @@ section{scroll-margin-top:24px}
   window.addEventListener('scroll',hidePill,{passive:true});
   rail.addEventListener('scroll',function(){if(!rail.matches(':hover'))hidePill()},{passive:true});
 
-  /* ── Our Story timeline ── */
+  /* ── Our Story timeline (scroll-pinned) ── */
   (function(){
     var sec=$('our-story'), slides=sec.querySelectorAll('.st-slide'), imgs=sec.querySelectorAll('.st-img'), tabs=sec.querySelectorAll('.st-tab'), fill=$('stFill'), now=$('stNow');
-    var n=slides.length, at=0, DUR=6500, el=0, last=null, paused=false, visible=false;
+    var n=slides.length, at=-1, q=false;
     function show(i){
-      at=(i+n)%n; el=0;
+      if(i===at)return; at=i;
       [slides,imgs].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===at)})});
       slides.forEach(function(e,k){if(k===at)e.removeAttribute('aria-hidden');else e.setAttribute('aria-hidden','true')});
       tabs.forEach(function(e,k){e.classList.toggle('on',k===at);e.setAttribute('aria-current',k===at?'true':'false')});
-      now.textContent=pad(at+1); draw(0);
+      now.textContent=pad(at+1);
     }
-    function draw(p){fill.style.width=((at+p)/n*100)+'%'}
-    function tick(ts){
-      if(last!==null&&visible&&!paused&&!reduce){el+=Math.min(ts-last,100); if(el>=DUR)show(at+1); else draw(el/DUR)}
-      last=ts; requestAnimationFrame(tick);
+    function track(){
+      q=false; var r=sec.getBoundingClientRect(), span=r.height-innerHeight, p=span>0?Math.min(Math.max(-r.top/span,0),1):0;
+      show(Math.min(n-1,Math.floor(p*n))); fill.style.width=(p*100)+'%';
     }
-    tabs.forEach(function(b,k){b.addEventListener('click',function(){show(k)})});
-    sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')paused=true});
-    sec.addEventListener('pointerleave',function(){paused=false});
-    sec.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'){e.preventDefault();show(at+1)}
-      if(e.key==='ArrowLeft'){e.preventDefault();show(at-1)}
-    });
-    var sx=null, md=sec.querySelector('.st-stage');
-    md.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-    md.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){show(at+(dx<0?1:-1))}});
-    new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.35}).observe(sec);
-    show(0); requestAnimationFrame(tick);
+    function req(){if(!q){q=true;requestAnimationFrame(track)}}
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',req);
+    tabs.forEach(function(b,k){b.addEventListener('click',function(){
+      var top=sec.getBoundingClientRect().top+scrollY, span=sec.offsetHeight-innerHeight;
+      scrollTo({top:top+span*(k+.5)/n,behavior:reduce?'auto':'smooth'});
+    })});
+    track();
   })();
 })();
 
