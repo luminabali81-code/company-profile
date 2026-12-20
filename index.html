@@ -278,6 +278,29 @@ section{scroll-margin-top:24px}
 .proj h3{font-weight:700;font-size:clamp(15px,1.3vw,20px)}
 .proj p{font-size:clamp(11.5px,.86vw,13.5px);color:var(--muted)}
 
+/* Warranty: full-bleed espresso, staggered statements */
+.wr{position:relative;margin:0;min-height:100svh;background:var(--espresso);color:var(--ivory);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:clamp(28px,5.5vh,60px) clamp(20px,5vw,96px) clamp(28px,5.5vh,60px)}
+.wr-lines{position:absolute;inset:0;width:100%;height:100%;color:rgba(251,246,240,.26);pointer-events:none}
+.wr .title{position:relative;padding-bottom:16px;color:var(--ivory);text-shadow:none;text-align:center}
+.wr .title::after{left:50%;transform:translateX(-50%);width:72px;background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent)}
+.wr-list{position:relative;list-style:none;margin:0;padding:clamp(24px,5vh,56px) 0;align-self:center;display:grid;gap:clamp(4px,1.2vh,14px);width:min(100%,1180px)}
+.wr-list li{display:flex;align-items:flex-end;gap:clamp(12px,1.6vw,26px)}
+.wr-list li:nth-child(1){padding-left:20%}
+.wr-list li:nth-child(2){padding-left:0}
+.wr-list li:nth-child(3){padding-left:20%}
+.wr-list b{font-family:var(--body);font-weight:500;font-size:clamp(56px,9vw,156px);line-height:.98;letter-spacing:-.055em;white-space:nowrap}
+.wr-list span{flex:none;margin-bottom:clamp(8px,1.5vw,26px);padding:7px 14px;border:1px solid rgba(251,246,240,.5);border-radius:999px;font-family:var(--body);font-size:clamp(9.5px,.8vw,12px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.wr-note{position:relative;margin:0;max-width:44em;text-align:center;font-size:clamp(12.5px,1.05vw,15.5px);line-height:1.6;color:rgba(251,246,240,.66)}
+@media (max-width:760px){
+  .wr{padding-bottom:104px}
+  .wr-list{gap:22px}
+  .wr-list li{flex-direction:column;align-items:flex-start;gap:10px}
+  .wr-list li:nth-child(1),.wr-list li:nth-child(3){padding-left:22%}
+  .wr-list li:nth-child(2){padding-left:0}
+  .wr-list b{font-size:clamp(54px,19vw,92px)}
+  .wr-list span{margin:0;white-space:normal}
+}
+
 /* Featured projects: scattered gallery, scroll opens the latest project */
 .fp{position:relative;margin:0;height:300svh;background:var(--ivory)}
 .fp-pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -1190,15 +1213,15 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 09 -->
-    <section class="warranty" id="warranty" data-step="Warranty">
+    <section class="wr" id="warranty" data-step="Warranty">
+      <svg class="wr-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M1600 130 1090 385V900"/><path d="M1600 450 1375 560V900"/><path d="M0 520 215 630V850L0 742"/></g></svg>
       <h2 class="title" data-reveal>Warranty</h2>
-      <p class="big" data-reveal style="--d:.1s">We stand behind what we <em>build</em></p>
-      <p class="small" data-reveal style="--d:.2s">A legacy is tested after handover, not before it. Every Lumina villa is covered in writing, and every stage of its build is on record.</p>
-      <ul class="wcards">
-        <li data-reveal><div class="wcard"><h3>Structural warranty</h3><p class="wfig">10 <span>years</span></p></div><p class="wdesc">The structure of every villa we build is warranted for ten years.</p></li>
-        <li data-reveal style="--d:.12s"><div class="wcard"><h3>Waterproofing warranty</h3><p class="wfig">5 <span>years</span></p></div><p class="wdesc">Waterproofing is warranted for five years, in a climate that tests it every season.</p></li>
-        <li data-reveal style="--d:.24s"><div class="wcard"><h3>Client portal</h3><p class="wfig">Live <span>online</span></p></div><p class="wdesc">Project documentation is online and in real time on our own client portal, so you can monitor your build easily and accurately.</p></li>
+      <ul class="wr-list">
+        <li data-reveal style="--d:.1s"><b>10 Years</b><span>Structural warranty</span></li>
+        <li data-reveal style="--d:.22s"><b>5 Years</b><span>Waterproofing warranty</span></li>
+        <li data-reveal style="--d:.34s"><b>Live</b><span>Client portal, in real time</span></li>
       </ul>
+      <p class="wr-note">A legacy is tested after handover, not before it. Every Lumina villa is covered in writing, and every stage of its build is on record.</p>
     </section>
 
     <!-- 10 -->
