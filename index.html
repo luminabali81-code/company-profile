@@ -313,6 +313,22 @@ section{scroll-margin-top:24px}
   .wr-list span{margin:0;white-space:normal}
 }
 
+/* Partner With Us: photo card with three WhatsApp leads */
+.pw-card{position:relative;border-radius:clamp(20px,2.4vw,36px);overflow:hidden;background:var(--espresso);color:var(--ivory);min-height:clamp(440px,62vh,640px);display:grid;place-items:center;text-align:center}
+.pw-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pw-card::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(26,20,16,.62),rgba(26,20,16,.38) 70%,rgba(26,20,16,.55))}
+.pw-in{position:relative;z-index:1;padding:clamp(40px,6vw,84px) clamp(20px,4vw,64px);display:grid;justify-items:center}
+.pw .title{position:relative;padding-bottom:16px;color:var(--ivory);text-shadow:none}
+.pw .title::after{left:50%;transform:translateX(-50%);width:72px;background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent)}
+.pw-h{font-family:var(--body);font-weight:500;font-size:clamp(28px,3.6vw,54px);line-height:1.12;letter-spacing:-.035em;margin:clamp(20px,2.6vw,36px) 0 0}
+.pw-p{font-size:clamp(13.5px,1.15vw,17px);line-height:1.55;max-width:30em;margin:clamp(14px,1.6vw,22px) 0 0;color:rgba(251,246,240,.86)}
+.pw-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,3vw,40px)}
+.pw-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:12px;background:var(--ivory);color:var(--black);font-family:var(--body);font-size:clamp(13px,1vw,15px);font-weight:500;text-decoration:none;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.pw-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.pw-btn:hover,.pw-btn:focus-visible{background:var(--gold);transform:translateY(-2px)}
+.pw-btn:hover svg{transform:translateX(4px)}
+@media (max-width:640px){.pw-btns{flex-direction:column;width:100%;max-width:300px}.pw-btn{justify-content:space-between}.pw-h br{display:none}}
+
 /* Featured projects: scattered gallery, scroll opens the latest project */
 .fp{position:relative;margin:0;height:300svh;background:var(--ivory)}
 .fp-pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -1238,26 +1254,19 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 10 -->
-    <section class="inner partner" id="partner-with-us" data-step="Partner With Us">
-      <h2 class="title" data-reveal>Partner With Us</h2>
-      <p class="ask" data-reveal style="--d:.1s">Which seat do you take at the table?</p>
-      <p class="ask-sub" data-reveal style="--d:.15s">Choose your role and see what building with Lumina looks like from where you stand.</p>
-      <div class="roles" role="tablist" aria-label="Choose your role" data-reveal style="--d:.2s">
-        <button type="button" class="role on" role="tab" id="role-architect" aria-selected="true" aria-controls="rolePanel" data-role="architect"><b>01</b><span>I am an</span><strong>Architect</strong></button>
-        <button type="button" class="role" role="tab" id="role-vendor" aria-selected="false" aria-controls="rolePanel" data-role="vendor" tabindex="-1"><b>02</b><span>I am a</span><strong>Vendor</strong></button>
-        <button type="button" class="role" role="tab" id="role-client" aria-selected="false" aria-controls="rolePanel" data-role="client" tabindex="-1"><b>03</b><span>I am a</span><strong>Client</strong></button>
-      </div>
-      <div class="role-panel" id="rolePanel" role="tabpanel" aria-labelledby="role-architect" tabindex="0" data-reveal style="--d:.25s">
-        <div class="role-copy">
-          <h3 id="roleHead">Your drawings, built as drawn.</h3>
-          <p id="roleText">We read the design before we price it, and we build to the specification you set. Where the site raises a question, we bring it to you first.</p>
-          <a class="role-cta" id="roleCta" href="#contact-us">Share your drawings <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <section class="inner pw" id="partner-with-us" data-step="Partner With Us">
+      <div class="pw-card" data-reveal>
+        <img src="partner.webp" alt="The Lumina Design Build office in Bali" loading="lazy">
+        <div class="pw-in">
+          <h2 class="title">Partner With Us</h2>
+          <p class="pw-h">Which seat do you take <br>at the table?</p>
+          <p class="pw-p">Tell us who you are. We will open the conversation on WhatsApp, with your message already written.</p>
+          <div class="pw-btns">
+            <a class="pw-btn" href="https://wa.me/6285190996200?text=Hello%20Lumina%2C%20I%20am%20an%20architect.%20I%20have%20a%20villa%20design%20for%20Bali%20and%20would%20like%20to%20discuss%20having%20Lumina%20build%20it%20to%20my%20drawings%20and%20specification.%20Could%20we%20arrange%20a%20time%20to%20review%20the%20drawings%20together%3F" target="_blank" rel="noopener">I am an Architect <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="pw-btn" href="https://wa.me/6281912345386?text=Hello%20Lumina%2C%20I%20am%20a%20vendor.%20I%20would%20like%20to%20introduce%20our%20products%20and%20services%20and%20learn%20how%20to%20register%20as%20a%20Lumina%20supplier.%20Who%20may%20I%20send%20our%20company%20profile%20and%20price%20list%20to%3F" target="_blank" rel="noopener">I am a Vendor <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="pw-btn" href="https://wa.me/6285190996200?text=Hello%20Lumina%2C%20I%20am%20planning%20to%20build%20a%20villa%20in%20Bali.%20I%20would%20like%20to%20discuss%20design%2C%20cost%20planning%20and%20construction%20with%20your%20team.%20Could%20we%20arrange%20a%20consultation%3F" target="_blank" rel="noopener">I am a Client <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
-        <ol class="role-points" id="rolePoints">
-          <li>Drawings reviewed in detail before pricing</li>
-          <li>A full BOQ measured against your specification</li>
-          <li>Progress and records visible on our client portal</li>
-        </ol>
       </div>
     </section>
 
