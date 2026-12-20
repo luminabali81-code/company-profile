@@ -281,17 +281,16 @@ section{scroll-margin-top:24px}
 /* Featured projects: scattered gallery, scroll opens the latest project */
 .fp{position:relative;margin:0;height:300svh;background:var(--ivory)}
 .fp-pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.fp .title{position:absolute;left:50%;top:clamp(28px,5.5vh,60px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:3;padding-bottom:16px}
+.fp .title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;z-index:1;padding-bottom:16px;will-change:transform,opacity}
 .fp .title::after{left:50%;transform:translateX(-50%);width:72px;background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent)}
-.fp-head{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;text-align:center;font-family:var(--body);font-weight:500;font-size:clamp(34px,4.8vw,80px);line-height:1.06;letter-spacing:-.045em;color:var(--black);white-space:nowrap;z-index:1;will-change:transform,opacity}
 .fp-it,.fp-slot{position:absolute;margin:0}
 .fp-it{z-index:2;cursor:default;will-change:transform,opacity;outline:none}
 .fp-it img,.fp-hero img{width:100%;height:100%;object-fit:cover;display:block}
-.fp-it.a{left:16%;top:15%;width:clamp(120px,12.5vw,210px);aspect-ratio:4/5}
-.fp-it.b{right:15%;top:11%;width:clamp(110px,11vw,190px);aspect-ratio:3/4}
-.fp-it.c{left:22%;bottom:7%;width:clamp(100px,10vw,170px);aspect-ratio:3/4}
-.fp-slot{right:19%;bottom:8%;width:clamp(130px,14vw,240px);aspect-ratio:4/5;visibility:hidden}
-.fp-hero{position:absolute;right:19%;bottom:8%;width:clamp(130px,14vw,240px);aspect-ratio:4/5;margin:0;z-index:4;overflow:hidden;outline:none;background:var(--espresso)}
+.fp-it.a{left:23%;top:13%;width:clamp(140px,15vw,250px);aspect-ratio:4/5}
+.fp-it.b{right:22%;top:10%;width:clamp(125px,13.5vw,225px);aspect-ratio:3/4}
+.fp-it.c{left:29%;bottom:8%;width:clamp(115px,12.5vw,205px);aspect-ratio:3/4}
+.fp-slot{right:25%;bottom:8%;width:clamp(150px,16.5vw,275px);aspect-ratio:4/5;visibility:hidden}
+.fp-hero{position:absolute;right:25%;bottom:8%;width:clamp(150px,16.5vw,275px);aspect-ratio:4/5;margin:0;z-index:4;overflow:hidden;outline:none;background:var(--espresso)}
 .fp-hero.js{aspect-ratio:auto;width:auto}
 .fp figcaption{position:absolute;display:grid;gap:3px;color:var(--ivory);font-family:var(--body);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .fp figcaption b{font-weight:600;font-size:clamp(12.5px,.95vw,15px);letter-spacing:-.005em}
@@ -308,18 +307,22 @@ section{scroll-margin-top:24px}
 .fp-hero.full figcaption b{font-family:var(--body);font-weight:500;font-size:clamp(34px,4.6vw,76px);letter-spacing:-.03em;line-height:1}
 .fp-hero.full figcaption span{font-size:clamp(12px,1vw,15px);margin-top:6px}
 @keyframes fpFloat{0%,100%{translate:0 calc(var(--fl,1) * -9px)}50%{translate:0 calc(var(--fl,1) * 9px)}}
-.fp-it,.fp-hero{animation:fpFloat 9s ease-in-out infinite}
-.fp-it.a{animation-delay:-2s;animation-duration:10s}.fp-it.b{animation-delay:-6s;animation-duration:11s}.fp-it.c{animation-delay:-4s;animation-duration:9.5s}.fp-hero{animation-delay:-8s;animation-duration:10.5s}
+@keyframes fpIn{from{opacity:0;scale:.9}}
+.fp-it,.fp-hero{animation:fpFloat var(--fd,9s) ease-in-out var(--fo,0s) infinite}
+.fp-it.a{--fo:-2s;--fd:10s;--d:.1s}.fp-it.b{--fo:-6s;--fd:11s;--d:.25s}.fp-it.c{--fo:-4s;--fd:9.5s;--d:.4s}.fp-hero{--fo:-8s;--fd:10.5s;--d:.55s}
+.js .fp:not(.in) .fp-it,.js .fp:not(.in) .fp-hero,.js .fp:not(.in) .title,.js .fp:not(.in) .fp-hint{opacity:0!important}
+.js .fp.in .fp-it,.js .fp.in .fp-hero{animation:fpFloat var(--fd,9s) ease-in-out var(--fo,0s) infinite,fpIn 1.2s var(--ease) var(--d,0s) backwards}
+.js .fp.in .title{animation:fpIn 1.1s var(--ease) backwards}
+.js .fp.in .fp-hint{animation:fpIn 1.1s var(--ease) .8s backwards}
 @media (prefers-reduced-motion:reduce){.fp-it,.fp-hero{animation:none}}
 .fp-hint{position:absolute;left:50%;bottom:clamp(18px,3.5vh,34px);transform:translateX(-50%);margin:0;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:1}
 @media (max-width:760px){
   .fp{height:260svh}
-  .fp-hero{right:7%;bottom:12%;width:34vw}
-  .fp-head{font-size:clamp(30px,9vw,46px)}
-  .fp-it.a{left:6%;top:13%;width:30vw}
-  .fp-it.b{right:11%;top:17%;width:26vw}
-  .fp-it.c{left:9%;bottom:10%;width:26vw}
-  .fp-slot{right:7%;bottom:12%;width:34vw}
+  .fp-hero{right:9%;bottom:19%;width:36vw}
+  .fp-it.a{left:9%;top:19%;width:32vw}
+  .fp-it.b{right:12%;top:23%;width:28vw}
+  .fp-it.c{left:12%;bottom:17%;width:28vw}
+  .fp-slot{right:9%;bottom:19%;width:36vw}
   .fp-hint{display:none}
 }
 
@@ -1138,7 +1141,6 @@ section{scroll-margin-top:24px}
     <section class="fp" id="featured-projects" data-step="Featured Projects" aria-label="Featured projects">
       <div class="fp-pin" id="fpPin">
         <h2 class="title">Featured Projects</h2>
-        <p class="fp-head">Honor The Land,<br>Build The Legacy</p>
         <figure class="fp-it a" tabindex="0"><img src="fp-2.webp" alt="Courtyard pool and rendered pergola lounge with tropical planting" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
         <figure class="fp-it b" tabindex="0"><img src="fp-3.webp" alt="Hand-cut limestone cladding above a dark window frame" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
         <figure class="fp-it c" tabindex="0"><img src="fp-4.webp" alt="Crew placing a precast concrete culvert beneath tall trees" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
@@ -1339,7 +1341,7 @@ section{scroll-margin-top:24px}
 
   /* Featured projects: scroll opens the latest project */
   (function(){
-    var sec=$('featured-projects'),pin=$('fpPin'),hero=$('fpHero'),slot=pin.querySelector('.fp-slot'),head=pin.querySelector('.fp-head'),hint=pin.querySelector('.fp-hint'),ttl=pin.querySelector('.title');
+    var sec=$('featured-projects'),pin=$('fpPin'),hero=$('fpHero'),slot=pin.querySelector('.fp-slot'),head=pin.querySelector('.title'),hint=pin.querySelector('.fp-hint');
     var its=[].slice.call(pin.querySelectorAll('.fp-it')),q=false,box=null,home=[];
     function measure(){var P=pin.getBoundingClientRect(),S=slot.getBoundingClientRect();
       box={t:S.top-P.top,l:S.left-P.left,r:P.right-S.right,b:P.bottom-S.bottom,w:P.width,h:P.height};
@@ -1351,7 +1353,7 @@ section{scroll-margin-top:24px}
       hero.classList.add('js');var hs=hero.style;hs.top=(box.t*k).toFixed(1)+'px';hs.left=(box.l*k).toFixed(1)+'px';hs.right=(box.r*k).toFixed(1)+'px';hs.bottom=(box.b*k).toFixed(1)+'px';hs.setProperty('--fl',k.toFixed(3));
       hero.classList.toggle('full',e>.96);
       var o=Math.max(0,1-e*1.6);
-      head.style.opacity=o.toFixed(3);ttl.style.opacity=o.toFixed(3);head.style.transform='translate(-50%,-50%) scale('+(1-.08*e).toFixed(3)+')';
+      head.style.opacity=o.toFixed(3);head.style.transform='translate(-50%,-50%) scale('+(1-.08*e).toFixed(3)+')';
       hint.style.opacity=Math.max(0,1-p*8).toFixed(3);
       its.forEach(function(el,i){var h=home[i];el.style.transform='translate3d('+(h.x*e*.9).toFixed(1)+'px,'+(h.y*e*.9).toFixed(1)+'px,0)';el.style.opacity=o.toFixed(3);el.style.pointerEvents=o<.2?'none':''});
     }
@@ -1359,6 +1361,7 @@ section{scroll-margin-top:24px}
     addEventListener('scroll',req,{passive:true});
     addEventListener('resize',function(){its.forEach(function(el){el.style.transform=''});box=null;req()});
     track();
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es,ob){es.forEach(function(x){if(x.isIntersecting){sec.classList.add('in');ob.disconnect()}})},{rootMargin:'0px 0px -35% 0px'}).observe(sec)}else sec.classList.add('in');
   })();
 
   /* ── Fade and slide in as sections arrive ── */
