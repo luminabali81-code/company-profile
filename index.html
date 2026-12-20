@@ -1607,7 +1607,10 @@ section{scroll-margin-top:24px}
         if(n===null)return;e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length],true);
       });
     });
-    pick(tabs[0],false,true);
+    function even(){var cur=tabs.filter(function(t){return t.classList.contains('on')})[0]||tabs[0],m=0;
+      panel.style.minHeight='';tabs.forEach(function(t){pick(t,false,true);m=Math.max(m,panel.offsetHeight)});
+      panel.style.minHeight=m+'px';pick(cur,false,true)}
+    even();addEventListener('resize',even);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(even);
   })();
 
   /* What We Do accordion */
