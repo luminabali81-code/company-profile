@@ -354,7 +354,11 @@ section{scroll-margin-top:24px}
 .fp-it,.fp-slot{position:absolute;margin:0}
 .fp-it{z-index:2;cursor:default;will-change:transform,opacity;outline:none}
 .fp-it{border-radius:16px;overflow:hidden}
-.fp-it[data-href]{cursor:pointer}
+.fp-it[data-href],.fp-hero[data-href]{cursor:pointer}
+.fp-cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:var(--ivory);color:var(--black);font-family:Montserrat,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(.85);transform-origin:0 0;transition:opacity .25s var(--ease),scale .25s var(--ease);box-shadow:0 8px 28px rgba(17,17,17,.22)}
+.fp-cur svg{width:14px;height:14px}
+.fp-cur.on{opacity:1;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(1)}
+@media (hover:none){.fp-cur{display:none}}
 .fp-hero{border-radius:calc(16px * var(--fl,1))}
 .fp-it img,.fp-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .fp-it.a{left:21%;top:9%;width:clamp(140px,min(17vw,30vh),300px);aspect-ratio:4/5}
@@ -1284,7 +1288,7 @@ section{scroll-margin-top:24px}
         <figure class="fp-it b" tabindex="0" role="link" data-href="/projects/kaba-villa"><img src="fp-3.webp" alt="Hand-cut limestone cladding above a dark window frame" loading="lazy"><figcaption><b>Kaba Villa</b><span>Kaba Kaba, Tabanan</span></figcaption></figure>
         <figure class="fp-it c" tabindex="0" role="link" data-href="/projects/kaba-bridge"><img src="fp-4.webp" alt="Crew placing a precast concrete culvert beneath tall trees" loading="lazy"><figcaption><b>Kaba Bridge</b><span>Kaba Kaba, Tabanan</span></figcaption></figure>
         <div class="fp-slot" aria-hidden="true"></div>
-        <figure class="fp-hero" id="fpHero" tabindex="0"><img src="fp-1.webp" alt="Aerial view of a row of white arched villas under construction on a hillside" loading="lazy"><figcaption><em>Ongoing · Latest project</em><b>Rise Collection</b><span>Uluwatu</span></figcaption>
+        <figure class="fp-hero" id="fpHero" tabindex="0" role="link" data-href="/projects/rise-collection"><img src="fp-1.webp" alt="Aerial view of a row of white arched villas under construction on a hillside" loading="lazy"><figcaption><em>Ongoing · Latest project</em><b>Rise Collection</b><span>Uluwatu</span></figcaption>
           <div class="fp-d">
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
@@ -1526,7 +1530,13 @@ section{scroll-margin-top:24px}
     function req(){if(!q){q=true;requestAnimationFrame(track)}}
     addEventListener('scroll',req,{passive:true});
     addEventListener('resize',function(){its.forEach(function(el){el.style.transform=''});box=null;req()});
-    its.forEach(function(el){var u=el.getAttribute('data-href');if(!u)return;el.addEventListener('click',function(){location.href=u});el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){location.href=u}})});
+    var cur=document.createElement('div');cur.className='fp-cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='View project details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';document.body.appendChild(cur);
+    function curAt(ev){var w=cur.offsetWidth,x=ev.clientX+16,y=ev.clientY+18;if(x+w>innerWidth-8)x=ev.clientX-w-12;cur.style.setProperty('--cx',x+'px');cur.style.setProperty('--cy',y+'px');cur.classList.toggle('on',!(ev.target.closest&&ev.target.closest('.fp-btn')))}
+    its.concat([hero]).forEach(function(el){var u=el.getAttribute('data-href');if(!u)return;
+      el.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a'))return;location.href=u});
+      el.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target===el){location.href=u}});
+      el.addEventListener('mousemove',curAt);el.addEventListener('mouseleave',function(){cur.classList.remove('on')})});
+    addEventListener('scroll',function(){cur.classList.remove('on')},{passive:true});
     track();
     if('IntersectionObserver' in window){new IntersectionObserver(function(es,ob){es.forEach(function(x){if(x.isIntersecting){sec.classList.add('in');ob.disconnect()}})},{rootMargin:'0px 0px -35% 0px'}).observe(sec)}else sec.classList.add('in');
   })();
