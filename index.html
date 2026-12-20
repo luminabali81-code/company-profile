@@ -934,6 +934,14 @@ section{scroll-margin-top:24px}
 .fw-btn:hover,.fw-btn:focus-visible{background:#0A4A3A;color:var(--ivory)}
 .fw-btn:hover svg{transform:translateX(4px)}
 .fw-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
+.fw-brand{align-self:stretch;display:flex;flex-direction:column}
+.fw-office{margin-top:auto;padding-top:16px}
+.fw-office .fw-h{margin-bottom:6px}
+.fw-brand .fw-office p{margin:0;font-size:clamp(13.5px,1.05vw,16px);line-height:1.5}
+.fw-map{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 18px;border-radius:999px;border:1px solid rgba(251,246,240,.5);color:var(--ivory);font-family:var(--body);font-size:clamp(13px,1vw,15px);font-weight:500;text-decoration:none;transition:background .3s var(--ease),border-color .3s,color .3s}
+.fw-map svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.fw-map:hover,.fw-map:focus-visible{background:#0A4A3A;border-color:#0A4A3A}
+.fw-map:hover svg{transform:translate(2px,-2px)}
 .fw-brand img{display:block;width:clamp(150px,15vw,230px);height:auto}
 .fw-brand p{margin:clamp(14px,1.6vw,22px) 0 0;font-size:clamp(14px,1.2vw,18px);line-height:1.4;color:rgba(251,246,240,.66)}
 .fw-h{font-family:var(--body);font-weight:500;font-size:clamp(15px,1.2vw,18px);letter-spacing:0;text-transform:none;margin:0 0 clamp(14px,1.6vw,24px)}
@@ -1315,7 +1323,12 @@ section{scroll-margin-top:24px}
       <div class="fw-cols">
         <div class="fw-brand" data-reveal>
           <img src="wordmark-tight.svg" width="2456" height="266" alt="Lumina">
-          <p>Honor The Land,<br>Build The Legacy.</p>
+          <p>Honor The Land, Build The Legacy.</p>
+          <div class="fw-office">
+            <h2 class="fw-h">Lumina Office</h2>
+            <p>Design and Build Studio<br>Bali, Indonesia</p>
+            <a class="fw-map" href="https://share.google/QSfSzDCDav4mXZ1UE" target="_blank" rel="noopener">Open Map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
         </div>
         <nav class="fw-col" aria-label="Footer menu" data-reveal style="--d:.08s">
           <h2 class="fw-h">Menu</h2>
@@ -1340,7 +1353,6 @@ section{scroll-margin-top:24px}
             <li><a href="https://www.instagram.com/luminabuild" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://www.youtube.com/@LuminaBaliConstruction" target="_blank" rel="noopener">YouTube</a></li>
             <li><a href="https://www.linkedin.com/company/lumina-build-bali/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://share.google/QSfSzDCDav4mXZ1UE" target="_blank" rel="noopener">Lumina Office, Bali</a></li>
           </ul>
         </div>
       </div>
