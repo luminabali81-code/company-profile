@@ -1,5 +1,5 @@
 {
-  "_note": "Content source for the project case study pages at /projects/<slug>. Text starting with \"[Placeholder]\", any \"TBC\" value, and any image with \"placeholder\": true must be replaced before the page goes live.",
+  "_note": "Content source for the project case study pages at /projects/<slug>. Only projects with \"published\": true are shown. Text starting with \"[Placeholder]\", any \"TBC\" value, and any image with \"placeholder\": true must be replaced before a project is published.",
   "projects": [
     {
       "slug": "rise-collection",
@@ -10,133 +10,137 @@
       "year": "2026",
       "location": "Uluwatu, Bali",
       "services": "Turnkey Villa Construction",
-      "summary": "A row of arched villas, now rising on the hillside.",
+      "summary": "Ten arched villas on a limestone ridge in Uluwatu, built to stand against sun, salt and monsoon.",
       "cover": {
-        "src": "fp-1.webp",
-        "alt": "Aerial view of a row of white arched villas under construction on a hillside"
+        "src": "/rise/cover.webp",
+        "alt": "Aerial view of two rows of white arched villas on a hillside in Uluwatu"
       },
       "stats": [
         {
           "value": "10",
           "unit": "",
-          "label": "Villas"
+          "label": "Villas on one ridge"
         },
         {
           "value": "1.5",
           "unit": "yr",
-          "label": "Build duration"
-        },
-        {
-          "value": "2027",
-          "unit": "",
-          "label": "Handover"
+          "label": "Build programme"
         },
         {
           "value": "10",
           "unit": "yr",
           "label": "Structural warranty"
+        },
+        {
+          "value": "5",
+          "unit": "yr",
+          "label": "Waterproofing warranty"
         }
       ],
       "details": {
         "no": "01",
-        "client": "TBC",
         "location": "Uluwatu, Bali",
         "sector": "Residential",
-        "area": "TBC",
-        "year": "2026",
-        "services": "Turnkey Villa Construction",
-        "architect": "TBC"
+        "type": "1BR and 2BR, private pool",
+        "units": "10 villas",
+        "status": "Ongoing",
+        "handover": "2027",
+        "services": "Turnkey Villa Construction"
       },
       "cta": {
         "label": "Start a similar project",
         "href": "/#contact-us"
       },
-      "intro": "Ten two-storey villas in a Mediterranean style with bohemian influences, in one- and two-bedroom layouts, each with a private pool.",
+      "intro": "Ten two-storey villas in a Mediterranean style with bohemian influences, in one- and two-bedroom layouts. Each has a private pool, and the upper row opens to roof terraces that look across the ridge to the Indian Ocean.",
       "story": {
         "challenge": {
           "heading": "The challenge",
           "paragraphs": [
-            "[Placeholder] The hillside site: slope, access and ground conditions that shaped the build sequence.",
-            "[Placeholder] What the design asked of the structure, and where the risk sat."
+            "Uluwatu gives a builder two seasons and very little in between. For half the year the ridge is dry and bright, hard on fresh concrete and new render. For the other half the rain comes in sideways, and the red earth of the access road turns to clay.",
+            "The site is a narrow shelf of limestone above a ravine. There is one way in, little room to store materials, and salt air from the ocean reaches every piece of steel.",
+            "The design asks a great deal of a wall. White render forgives nothing, an arch must be true because the eye finds a flat spot on a curve at once, and every roof is also a terrace. Where a roof is lived on, water is the first test a building in the tropics must pass."
           ]
         },
         "approach": {
           "heading": "Our approach",
           "paragraphs": [
-            "[Placeholder] How Lumina planned the works around the land and the seasons."
+            "We planned the build around the land and the weather. Structure and roof slabs came first, so each villa was closed to the sky before the rains and the finishing trades could work in the dry."
           ],
           "points": [
-            "[Placeholder] Key decision one.",
-            "[Placeholder] Key decision two.",
-            "[Placeholder] Key decision three."
+            "Roofs, terraces and wet areas are waterproofed and water-tested before any finish is laid over them.",
+            "Arches are set out from one template, so every opening across ten villas reads as a single hand.",
+            "Limestone is cut and laid on site, stone by stone, by Balinese masons.",
+            "Each inspection is recorded on the client portal, so progress is seen and not only reported."
           ]
         },
-        "pullQuote": "[Placeholder] One line from the site team on how this project is being built.",
+        "pullQuote": "In Bali, the land sets the programme. Our work is to read it early and build accordingly.",
         "feature": {
-          "src": "",
-          "alt": "Structural detail on site",
-          "caption": "[Placeholder] Caption for the mid-story photograph.",
-          "placeholder": true
+          "src": "/rise/site-progress.webp",
+          "alt": "White rendered villa walls under construction, seen from a roof terrace, with limestone stacked on site",
+          "caption": "The lower row from a roof terrace: render complete, limestone stacked for the next wall."
         },
         "outcome": {
-          "heading": "The outcome",
+          "heading": "Where it stands",
           "paragraphs": [
-            "[Placeholder] Current progress and the milestones ahead of the 2027 handover."
+            "The ten villas now stand at full height on the ridge. The render is white, glazing is going into the arches and the roof pergolas are in place. Pools, interiors and landscape follow, ahead of handover in 2027.",
+            "At handover each villa carries Lumina’s 10-year structural warranty and 5-year waterproofing warranty. Both stay with the property if it is ever sold."
           ]
         }
       },
       "gallery": {
         "eyebrow": "Gallery",
-        "title": "From the first cut to the final arch.",
-        "intro": "[Placeholder] Progress photography from ground-breaking to handover.",
+        "title": "From bare ridge to white arches.",
+        "intro": "Photographed on site in Uluwatu during construction.",
         "highlight": {
-          "value": "TBC",
-          "label": "[Placeholder] One headline figure"
+          "value": "2027",
+          "label": "Handover"
         },
         "images": [
           {
-            "src": "fp-1.webp",
-            "alt": "Aerial view of the villa row",
-            "placeholder": false
+            "src": "/rise/aerial-ridge.webp",
+            "alt": "The villas on their ridge with the Indian Ocean on the horizon"
           },
           {
-            "src": "",
-            "alt": "Arched facade",
-            "placeholder": true
+            "src": "/rise/arch-niche.webp",
+            "alt": "Arched niche of hand-laid limestone beside a plunge pool"
           },
           {
-            "src": "",
-            "alt": "Structure in progress",
-            "placeholder": true
+            "src": "/rise/spiral-stair.webp",
+            "alt": "White spiral stair rising to a roof pergola"
           },
           {
-            "src": "",
-            "alt": "Pool works",
-            "placeholder": true
+            "src": "/rise/limestone.webp",
+            "alt": "Hand-cut limestone in raking light"
           },
           {
-            "src": "",
-            "alt": "Interior volume",
-            "placeholder": true
+            "src": "/rise/arched-window.webp",
+            "alt": "Slim arched window framing the land outside"
           },
           {
-            "src": "",
-            "alt": "Craftsmen on site",
-            "placeholder": true
+            "src": "/rise/roof-terrace.webp",
+            "alt": "Roof terrace pergola framing the ocean"
+          },
+          {
+            "src": "/rise/render-corner.webp",
+            "alt": "Textured render meeting a timber door"
+          },
+          {
+            "src": "/rise/arch-pool.webp",
+            "alt": "Limestone arch and smooth render above pool tiles"
+          },
+          {
+            "src": "/rise/stair-dusk.webp",
+            "alt": "Roof pergola and spiral stair at dusk"
           }
         ]
       },
-      "testimonial": {
-        "quote": "[Placeholder] Client words to be supplied after approval.",
-        "name": "TBC",
-        "role": "TBC",
-        "placeholder": true
-      },
+      "testimonial": null,
       "next": "cascade-collection",
       "seo": {
         "title": "Rise Collection | Lumina Construction, Bali",
-        "description": "A row of arched villas, now rising on the hillside."
-      }
+        "description": "Ten arched villas on a limestone ridge in Uluwatu, built to stand against sun, salt and monsoon."
+      },
+      "published": true
     },
     {
       "slug": "cascade-collection",
@@ -273,7 +277,8 @@
       "seo": {
         "title": "Cascade Collection | Lumina Construction, Bali",
         "description": "Single-level villas positioned to hold the rice field view."
-      }
+      },
+      "published": false
     },
     {
       "slug": "kaba-villa",
@@ -410,7 +415,8 @@
       "seo": {
         "title": "Kaba Villa | Lumina Construction, Bali",
         "description": "Single-level villas in hand-cut stone, each with a private rooftop terrace."
-      }
+      },
+      "published": false
     },
     {
       "slug": "kaba-bridge",
@@ -547,7 +553,8 @@
       "seo": {
         "title": "Kaba Bridge | Lumina Construction, Bali",
         "description": "A crossing built beneath the tree canopy to open the land beyond."
-      }
+      },
+      "published": false
     }
   ]
 }

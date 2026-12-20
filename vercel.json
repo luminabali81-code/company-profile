@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/company-profile", "destination": "/index.html" }
+    { "source": "/company-profile", "destination": "/index.html" },
+    { "source": "/projects/:slug", "destination": "/project.html" }
   ]
 }

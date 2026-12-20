@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Lumina Construction, Bali</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Project case studies from Lumina, Bali's conscious construction firm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Project case study. Content comes from /content/projects.json, chosen by the slug in the URL. */
+:root{
+  color-scheme:light;
+  --gold:#C6A363;--black:#111111;--ivory:#FBF6F0;--espresso:#1A1410;
+  --muted:rgba(26,20,16,.64);--faint:rgba(26,20,16,.42);--line:rgba(26,20,16,.14);
+  --on-dark:rgba(251,246,240,.72);--line-dark:rgba(251,246,240,.18);
+  --display:"Montserrat",Arial,sans-serif;--body:"Inter",Helvetica,sans-serif;
+  --pad:clamp(20px,4.4vw,72px);--rc:clamp(14px,1.4vw,22px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--espresso);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.k{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.wrap{padding-inline:var(--pad);max-width:1680px;margin-inline:auto}
+[hidden]{display:none!important}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);background:color-mix(in srgb,var(--ivory) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-logo img{height:clamp(15px,1.5vw,19px);width:auto;filter:brightness(0)}
+.top nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.top nav a{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.top nav a:not(.btn){opacity:.72;transition:opacity .3s}
+.top nav a:not(.btn):hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border-radius:999px;background:var(--espresso);color:var(--ivory);text-decoration:none;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--black)}
+.btn:hover svg{transform:translateX(4px)}
+
+/* Hero */
+.crumb{display:flex;flex-wrap:wrap;gap:10px;padding-top:clamp(22px,3.4vw,44px);color:var(--faint)}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--espresso)}
+.tag{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(20px,2.6vw,34px);padding:8px 14px;border-radius:6px;background:rgba(26,20,16,.06)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);align-items:start;padding-top:clamp(14px,1.8vw,24px)}
+.hero h1{font-weight:500;font-size:clamp(44px,7.4vw,124px);letter-spacing:-.05em;line-height:.98;text-wrap:balance}
+.hero-side{padding-top:clamp(4px,1.4vw,22px)}
+.hero-side p{font-size:clamp(17px,1.55vw,24px);line-height:1.4;color:var(--muted);max-width:26em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:clamp(18px,2vw,30px);color:var(--faint);list-style:none}
+.meta li{white-space:nowrap}
+.meta li:not(:last-child)::after{content:"\00B7";margin-left:14px}
+.cover{margin-top:clamp(28px,4vw,60px);border-radius:var(--rc);overflow:hidden;background:var(--espresso);aspect-ratio:16/9}
+.cover img{width:100%;height:100%;object-fit:cover}
+
+/* Figures */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);margin-top:clamp(28px,4vw,60px);list-style:none}
+.stats li{border-top:1px solid var(--line);padding-top:clamp(14px,1.6vw,22px)}
+.stats b{display:block;font-weight:400;font-size:clamp(38px,4.8vw,76px);letter-spacing:-.045em;line-height:1}
+.stats b i{font-style:normal;color:var(--gold);font-size:.62em;letter-spacing:-.02em;margin-left:.08em}
+.stats span{display:block;margin-top:12px;color:var(--faint)}
+
+/* Details + story */
+.body{display:grid;grid-template-columns:minmax(260px,.62fr) minmax(0,1fr);gap:clamp(32px,7vw,128px);align-items:start;margin-top:clamp(64px,9vw,150px)}
+.det{position:sticky;top:92px}
+.det h2{padding-bottom:18px;border-bottom:1px solid var(--espresso)}
+.det dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
+.det dt{color:var(--espresso);flex:none}
+.det dd{text-align:right;color:var(--muted);font-size:clamp(14.5px,1.15vw,17px)}
+.det .btn{margin-top:28px}
+.story{max-width:46em}
+.story .lede{font-size:clamp(18px,1.6vw,24px);line-height:1.42}
+.story h2{font-weight:500;font-size:clamp(32px,3.7vw,58px);letter-spacing:-.045em;line-height:1.05;margin:clamp(40px,5vw,76px) 0 clamp(16px,1.8vw,26px)}
+.story p{font-size:clamp(16px,1.3vw,19.5px);color:var(--muted)}
+.story p+p{margin-top:1.05em}
+.story ul{margin:clamp(20px,2.2vw,32px) 0 0;padding-left:1.15em;font-size:clamp(16px,1.3vw,19.5px);color:var(--muted)}
+.story li{padding-left:.3em}
+.story li+li{margin-top:.5em}
+.story li::marker{color:var(--gold)}
+.story blockquote{margin-top:clamp(36px,4.4vw,64px);padding-left:clamp(18px,2vw,30px);border-left:2px solid var(--gold);font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:clamp(24px,2.5vw,38px);line-height:1.22;color:var(--espresso);text-wrap:balance}
+.feat{margin-top:clamp(32px,4vw,56px)}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--rc)}
+.feat figcaption{margin-top:12px;font-size:13px;color:var(--faint)}
+
+/* Gallery */
+.gal{margin-top:clamp(72px,10vw,160px);background:var(--espresso);color:var(--ivory);padding-block:clamp(56px,8vw,128px)}
+.gal-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,90px);align-items:end}
+.gal-head .k{color:var(--gold)}
+.gal-head h2{font-weight:500;font-size:clamp(34px,5vw,84px);letter-spacing:-.05em;line-height:1;margin-top:16px;max-width:11em;text-wrap:balance}
+.gal-head p{margin-top:clamp(14px,1.6vw,22px);color:var(--on-dark);font-size:clamp(15px,1.2vw,18px);max-width:28em}
+.gal-hi{border-top:1px solid var(--line-dark);padding-top:16px;min-width:clamp(150px,15vw,230px)}
+.gal-hi b{display:block;font-weight:400;font-size:clamp(34px,3.8vw,60px);letter-spacing:-.045em;line-height:1}
+.gal-hi span{display:block;margin-top:10px;color:var(--on-dark)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,20px);margin-top:clamp(32px,4.4vw,68px)}
+.gal-grid figure{border-radius:var(--rc);overflow:hidden;background:rgba(251,246,240,.06);aspect-ratio:3/4}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gal-grid figure:hover img{transform:scale(1.03)}
+
+/* Client words */
+.say{padding-block:clamp(64px,9vw,140px);text-align:center}
+.say blockquote{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:clamp(26px,3.4vw,54px);line-height:1.16;max-width:20em;margin:18px auto 0;text-wrap:balance}
+.say cite{display:block;margin-top:22px;font-style:normal;color:var(--faint)}
+
+/* Next + closing */
+.next{display:block;text-decoration:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(34px,4.6vw,72px);transition:background .4s var(--ease)}
+.next:hover{background:rgba(198,163,99,.1)}
+.next .k{color:var(--faint)}
+.next b{display:flex;align-items:center;gap:.3em;margin-top:12px;font-weight:500;font-size:clamp(30px,4.6vw,76px);letter-spacing:-.045em;line-height:1.05}
+.next b svg{width:.62em;height:.62em;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.next:hover b svg{transform:translateX(.18em)}
+.end{background:var(--black);color:var(--ivory);padding-block:clamp(56px,8vw,120px) clamp(22px,2.4vw,34px)}
+.end-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.end .k{color:var(--gold)}
+.end h2{font-weight:500;font-size:clamp(38px,5.6vw,92px);letter-spacing:-.05em;line-height:1;margin-top:14px}
+.end h2 span{color:rgba(251,246,240,.5)}
+.end p{margin-top:18px;color:var(--on-dark);max-width:30em;font-size:clamp(15px,1.2vw,18px)}
+.end .btn{background:var(--gold);color:var(--black)}
+.end .btn:hover{background:var(--ivory)}
+.end-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;margin-top:clamp(48px,7vw,110px);padding-top:22px;border-top:1px solid var(--line-dark);font-size:12.5px;color:var(--on-dark)}
+.end-bar img{height:15px;width:auto}
+.end-bar em{font-style:normal;color:var(--gold)}
+
+/* Motion */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px}
+  .cover{aspect-ratio:4/3}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .body{grid-template-columns:minmax(0,1fr)}
+  .det{position:static}
+  .gal-head,.end-cta{grid-template-columns:minmax(0,1fr);align-items:start}
+  .gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal-grid figure:first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .top nav a.hide-s{display:none}
+}
+@media (max-width:520px){
+  .btn{padding:12px 18px}
+  .det dl div{padding:14px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top-logo" href="/" aria-label="Lumina, home"><img src="/wordmark-tight.svg" width="2456" height="266" alt="Lumina"></a>
+  <nav aria-label="Main">
+    <a class="hide-s" href="/">Home</a>
+    <a class="hide-s" href="/#featured-projects">Projects</a>
+    <a class="btn" href="/#contact-us">Get a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
+<main id="page" hidden>
+  <div class="wrap">
+    <p class="crumb k"><a href="/">Home</a><span>/</span><a href="/#featured-projects">Projects</a><span>/</span><span id="crumb"></span></p>
+    <p class="tag k" id="sector"></p>
+    <section class="hero">
+      <h1 id="name"></h1>
+      <div class="hero-side">
+        <p id="summary"></p>
+        <ul class="meta k" id="meta"></ul>
+      </div>
+    </section>
+    <figure class="cover"><img id="cover" alt="" fetchpriority="high"></figure>
+    <ul class="stats" id="stats"></ul>
+
+    <section class="body">
+      <aside class="det rv">
+        <h2 class="k">Project details</h2>
+        <dl id="details"></dl>
+        <a class="btn" id="cta" href="/#contact-us"><span></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+      <article class="story" id="story"></article>
+    </section>
+  </div>
+
+  <section class="gal" id="gallery">
+    <div class="wrap">
+      <div class="gal-head rv">
+        <div>
+          <p class="k" id="galEyebrow"></p>
+          <h2 id="galTitle"></h2>
+          <p id="galIntro"></p>
+        </div>
+        <div class="gal-hi" id="galHi"><b></b><span class="k"></span></div>
+      </div>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
+  </section>
+
+  <section class="say wrap rv" id="say" hidden>
+    <p class="k">Client review</p>
+    <blockquote id="sayQuote"></blockquote>
+    <cite class="k" id="sayBy"></cite>
+  </section>
+
+  <div class="wrap"><a class="next" id="next" hidden><span class="k">Next project</span><b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a></div>
+
+  <footer class="end">
+    <div class="wrap">
+      <div class="end-cta rv">
+        <div>
+          <p class="k">Get a quote</p>
+          <h2>Have land in Bali? <span>Let us read it with you.</span></h2>
+          <p>Tell us about your land and your plans. We will come back with a measured cost plan, not a guess.</p>
+        </div>
+        <a class="btn" href="/#contact-us">Start a conversation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="end-bar">
+        <img src="/wordmark-white.svg" alt="Lumina">
+        <em>Honor The Land, Build The Legacy</em>
+        <span>&copy; 2026 PT Lumina Property Group. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var slug=location.pathname.replace(/\/+$/,'').split('/').pop();
+  if(!slug||slug==='project.html'||slug==='project') slug=new URLSearchParams(location.search).get('p')||'';
+  function $(id){return document.getElementById(id)}
+  function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+  function real(v){return v!=null&&v!==''&&v!=='TBC'&&String(v).indexOf('[Placeholder]')!==0}
+  var LABELS={no:'No.',client:'Client',location:'Location',sector:'Sector',type:'Type',units:'Units',area:'Area',status:'Status',year:'Year',handover:'Handover',services:'Services',architect:'Architect'};
+
+  fetch('/content/projects.json').then(function(r){return r.json()}).then(function(data){
+    var all=data.projects.filter(function(p){return p.published});
+    var p=all.filter(function(x){return x.slug===slug})[0];
+    if(!p){location.replace('/#featured-projects');return}
+
+    document.title=p.seo.title;
+    document.querySelector('meta[name="description"]').setAttribute('content',p.seo.description);
+    $('crumb').textContent=p.name;$('sector').textContent=p.sector;$('name').textContent=p.name;$('summary').textContent=p.summary;
+    [p.location,[p.status,p.year].filter(real).join(' '),p.services].filter(real).forEach(function(t){$('meta').appendChild(el('li',t))});
+    $('cover').src=p.cover.src;$('cover').alt=p.cover.alt;
+
+    p.stats.filter(function(s){return real(s.value)}).forEach(function(s){
+      var li=el('li',null,'rv'),b=el('b',s.value);
+      if(s.unit)b.appendChild(el('i',s.unit));
+      li.appendChild(b);li.appendChild(el('span',s.label,'k'));$('stats').appendChild(li);
+    });
+
+    Object.keys(p.details).forEach(function(key){
+      if(!real(p.details[key]))return;
+      var row=el('div');row.appendChild(el('dt',LABELS[key]||key,'k'));row.appendChild(el('dd',p.details[key]));$('details').appendChild(row);
+    });
+    $('cta').href=p.cta.href;$('cta').firstElementChild.textContent=p.cta.label;
+
+    var st=$('story'),s=p.story;
+    if(real(p.intro))st.appendChild(el('p',p.intro,'lede rv'));
+    function block(b){
+      var ps=b.paragraphs.filter(real),pts=(b.points||[]).filter(real);
+      if(!ps.length&&!pts.length)return;
+      st.appendChild(el('h2',b.heading,'rv'));
+      ps.forEach(function(t){st.appendChild(el('p',t,'rv'))});
+      if(pts.length){var ul=el('ul',null,'rv');pts.forEach(function(t){ul.appendChild(el('li',t))});st.appendChild(ul)}
+    }
+    block(s.challenge);block(s.approach);
+    if(real(s.pullQuote))st.appendChild(el('blockquote',s.pullQuote,'rv'));
+    if(s.feature&&s.feature.src){
+      var f=el('figure',null,'feat rv'),im=el('img');im.src=s.feature.src;im.alt=s.feature.alt;im.loading='lazy';f.appendChild(im);
+      if(real(s.feature.caption))f.appendChild(el('figcaption',s.feature.caption));st.appendChild(f);
+    }
+    block(s.outcome);
+
+    var g=p.gallery,shots=g.images.filter(function(i){return i.src&&!i.placeholder});
+    if(shots.length){
+      $('galEyebrow').textContent=g.eyebrow;$('galTitle').textContent=g.title;
+      if(real(g.intro))$('galIntro').textContent=g.intro;
+      if(g.highlight&&real(g.highlight.value)){$('galHi').children[0].textContent=g.highlight.value;$('galHi').children[1].textContent=g.highlight.label}else $('galHi').hidden=true;
+      shots.forEach(function(i){var f=el('figure',null,'rv'),im=el('img');im.src=i.src;im.alt=i.alt;im.loading='lazy';f.appendChild(im);$('galGrid').appendChild(f)});
+    }else $('gallery').hidden=true;
+
+    var t=p.testimonial;
+    if(t&&!t.placeholder&&real(t.quote)){$('sayQuote').textContent=t.quote;$('sayBy').textContent=[t.name,t.role].filter(real).join(', ');$('say').hidden=false}
+
+    var n=all.filter(function(x){return x.slug===p.next})[0];
+    if(n&&n.slug!==p.slug){$('next').href='/projects/'+n.slug;$('next').querySelector('b span').textContent=n.name;$('next').hidden=false}
+
+    $('page').hidden=false;
+    var rv=document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(e){io.observe(e)});
+  }).catch(function(){location.replace('/#featured-projects')});
+})();
+</script>
+</body>
+</html>
