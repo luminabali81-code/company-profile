@@ -285,12 +285,14 @@ section{scroll-margin-top:24px}
 .fp .title::after{left:50%;transform:translateX(-50%);width:72px;background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent)}
 .fp-it,.fp-slot{position:absolute;margin:0}
 .fp-it{z-index:2;cursor:default;will-change:transform,opacity;outline:none}
+.fp-it{border-radius:16px;overflow:hidden}
+.fp-hero{border-radius:calc(16px * var(--fl,1))}
 .fp-it img,.fp-hero img{width:100%;height:100%;object-fit:cover;display:block}
-.fp-it.a{left:23%;top:13%;width:clamp(140px,15vw,250px);aspect-ratio:4/5}
-.fp-it.b{right:22%;top:10%;width:clamp(125px,13.5vw,225px);aspect-ratio:3/4}
-.fp-it.c{left:29%;bottom:8%;width:clamp(115px,12.5vw,205px);aspect-ratio:3/4}
-.fp-slot{right:25%;bottom:8%;width:clamp(150px,16.5vw,275px);aspect-ratio:4/5;visibility:hidden}
-.fp-hero{position:absolute;right:25%;bottom:8%;width:clamp(150px,16.5vw,275px);aspect-ratio:4/5;margin:0;z-index:4;overflow:hidden;outline:none;background:var(--espresso)}
+.fp-it.a{left:21%;top:9%;width:clamp(140px,min(17vw,30vh),300px);aspect-ratio:4/5}
+.fp-it.b{right:20%;top:7%;width:clamp(125px,min(15vw,27vh),265px);aspect-ratio:3/4}
+.fp-it.c{left:27%;bottom:6%;width:clamp(115px,min(14vw,25vh),250px);aspect-ratio:3/4}
+.fp-slot{right:23%;bottom:6%;width:clamp(150px,min(18.5vw,32vh),330px);aspect-ratio:4/5;visibility:hidden}
+.fp-hero{position:absolute;right:23%;bottom:6%;width:clamp(150px,min(18.5vw,32vh),330px);aspect-ratio:4/5;margin:0;z-index:4;overflow:hidden;outline:none;background:var(--espresso)}
 .fp-hero.js{aspect-ratio:auto;width:auto}
 .fp figcaption{position:absolute;display:grid;gap:3px;color:var(--ivory);font-family:var(--body);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .fp figcaption b{font-weight:600;font-size:clamp(12.5px,.95vw,15px);letter-spacing:-.005em}
@@ -300,12 +302,27 @@ section{scroll-margin-top:24px}
 .fp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(17,17,17,.6));opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
 .fp-hero figcaption{left:0;bottom:0;padding:0 14px 12px;z-index:1}
 .fp-hero figcaption em{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:none;margin-bottom:6px}
-.fp-hero:hover figcaption,.fp-hero:focus figcaption,.fp-hero.full figcaption{opacity:1;transform:none}
+.fp-hero:hover figcaption,.fp-hero:focus figcaption{opacity:1;transform:none}
+.fp-hero.full figcaption{opacity:0!important}
 .fp-hero:hover::after,.fp-hero:focus::after,.fp-hero.full::after{opacity:1}
-.fp-hero.full figcaption{padding:0 clamp(20px,5vw,96px) clamp(28px,6vh,64px)}
-.fp-hero.full figcaption em{display:block}
-.fp-hero.full figcaption b{font-family:var(--body);font-weight:500;font-size:clamp(34px,4.6vw,76px);letter-spacing:-.03em;line-height:1}
-.fp-hero.full figcaption span{font-size:clamp(12px,1vw,15px);margin-top:6px}
+.fp-hero.full::after{background:linear-gradient(rgba(17,17,17,.45),rgba(17,17,17,.12) 28%,rgba(17,17,17,.2) 50%,rgba(17,17,17,.78))}
+.fp-d{position:absolute;inset:0;z-index:2;color:var(--ivory);font-family:var(--body);padding:clamp(22px,5vh,56px) clamp(20px,4.4vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(24px,5vw,90px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s var(--ease),visibility 0s .6s}
+.fp-hero.full .fp-d{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s var(--ease)}
+.fp-d-no{font-weight:300;font-size:clamp(38px,5vw,84px);letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(251,246,240,.8)}
+.fp-d-st{justify-self:end;align-self:start;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.fp-d-st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.fp-btn{grid-column:1/-1;place-self:center;display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border:1px solid rgba(251,246,240,.85);border-radius:999px;color:var(--ivory);font-size:clamp(12.5px,1vw,14.5px);font-weight:500;letter-spacing:.02em;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(17,17,17,.18);transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.fp-btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.fp-btn:hover,.fp-btn:focus-visible{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.fp-btn:hover svg,.fp-btn:focus-visible svg{transform:translateX(4px)}
+.fp-d-main{align-self:end;min-width:0}
+.fp-d-k{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fp-d-main h3{font-family:var(--body);font-weight:500;font-size:clamp(34px,5.2vw,88px);letter-spacing:-.045em;line-height:1;margin:clamp(8px,1.4vh,16px) 0 0;text-transform:none}
+.fp-d-main p{font-size:clamp(13.5px,1.25vw,19px);line-height:1.4;max-width:24em;margin:clamp(10px,1.8vh,20px) 0 0;opacity:.88}
+.fp-d-grid{align-self:end;display:grid;grid-template-columns:repeat(2,minmax(120px,190px));column-gap:clamp(18px,2.4vw,40px);margin:0}
+.fp-d-grid div{border-top:1px solid rgba(251,246,240,.28);padding:12px 0 16px}
+.fp-d-grid dt{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.62}
+.fp-d-grid dd{margin:5px 0 0;font-size:clamp(13.5px,1.1vw,16px);font-weight:500}
 @keyframes fpFloat{0%,100%{translate:0 calc(var(--fl,1) * -9px)}50%{translate:0 calc(var(--fl,1) * 9px)}}
 @keyframes fpIn{from{opacity:0;scale:.9}}
 .fp-it,.fp-hero{animation:fpFloat var(--fd,9s) ease-in-out var(--fo,0s) infinite}
@@ -318,11 +335,15 @@ section{scroll-margin-top:24px}
 .fp-hint{position:absolute;left:50%;bottom:clamp(18px,3.5vh,34px);transform:translateX(-50%);margin:0;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:1}
 @media (max-width:760px){
   .fp{height:260svh}
-  .fp-hero{right:9%;bottom:19%;width:36vw}
-  .fp-it.a{left:9%;top:19%;width:32vw}
-  .fp-it.b{right:12%;top:23%;width:28vw}
-  .fp-it.c{left:12%;bottom:17%;width:28vw}
-  .fp-slot{right:9%;bottom:19%;width:36vw}
+  .fp-hero{right:7%;bottom:17%;width:39vw}
+  .fp-d{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;padding-bottom:96px}
+  .fp-d-main,.fp-d-grid{grid-column:1/-1}
+  .fp-d-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+  .fp-d-grid div{padding:9px 0 10px}
+  .fp-it.a{left:7%;top:16%;width:36vw}
+  .fp-it.b{right:10%;top:20%;width:32vw}
+  .fp-it.c{left:10%;bottom:15%;width:32vw}
+  .fp-slot{right:7%;bottom:17%;width:39vw}
   .fp-hint{display:none}
 }
 
@@ -1145,7 +1166,23 @@ section{scroll-margin-top:24px}
         <figure class="fp-it b" tabindex="0"><img src="fp-3.webp" alt="Hand-cut limestone cladding above a dark window frame" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
         <figure class="fp-it c" tabindex="0"><img src="fp-4.webp" alt="Crew placing a precast concrete culvert beneath tall trees" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
         <div class="fp-slot" aria-hidden="true"></div>
-        <figure class="fp-hero" id="fpHero" tabindex="0"><img src="fp-1.webp" alt="Aerial view of a row of white arched villas under construction on a hillside" loading="lazy"><figcaption><em>Ongoing · Latest project</em><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
+        <figure class="fp-hero" id="fpHero" tabindex="0"><img src="fp-1.webp" alt="Aerial view of a row of white arched villas under construction on a hillside" loading="lazy"><figcaption><em>Ongoing · Latest project</em><b>Project Name</b><span>Location, Bali</span></figcaption>
+          <div class="fp-d">
+            <span class="fp-d-no" aria-hidden="true">P—001</span>
+            <span class="fp-d-st">Ongoing · 2026</span>
+            <a class="fp-btn" href="#contact-us">View project details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="fp-d-main">
+              <span class="fp-d-k">Latest project · Location, Bali</span>
+              <h3>Project Name</h3>
+              <p>A row of arched villas, now rising on the hillside.</p>
+            </div>
+            <dl class="fp-d-grid">
+              <div><dt>Type</dt><dd>To be confirmed</dd></div>
+              <div><dt>Scope</dt><dd>To be confirmed</dd></div>
+              <div><dt>Units</dt><dd>To be confirmed</dd></div>
+              <div><dt>Handover</dt><dd>To be confirmed</dd></div>
+            </dl>
+          </div></figure>
         <p class="fp-hint" aria-hidden="true">Scroll to the latest project</p>
       </div>
     </section>
