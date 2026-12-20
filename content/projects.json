@@ -147,14 +147,14 @@
       "no": "02",
       "name": "Cascade Collection",
       "sector": "Residential",
-      "status": "TBC",
+      "status": "Ongoing",
       "year": "TBC",
       "location": "Cepaka, Tabanan, Bali",
       "services": "Turnkey Villa Construction",
-      "summary": "Single-level villas positioned to hold the rice field view.",
+      "summary": "Single-level villas stepping down a slope in Cepaka, each with a roof terrace that holds the rice field view.",
       "cover": {
-        "src": "fp-2.webp",
-        "alt": "Courtyard pool and rendered pergola lounge with tropical planting"
+        "src": "/cascade/cover.webp",
+        "alt": "Rendered pergola lounge with built-in seating, limestone shower wall and tropical planting in a villa courtyard"
       },
       "stats": [
         {
@@ -168,14 +168,14 @@
           "label": "Ground-breaking to handover"
         },
         {
-          "value": "TBC",
-          "unit": "m²",
-          "label": "Built area"
-        },
-        {
           "value": "10",
           "unit": "yr",
           "label": "Structural warranty"
+        },
+        {
+          "value": "5",
+          "unit": "yr",
+          "label": "Waterproofing warranty"
         }
       ],
       "details": {
@@ -186,99 +186,103 @@
         "area": "TBC",
         "year": "TBC",
         "services": "Turnkey Villa Construction",
-        "architect": "TBC"
+        "architect": "TBC",
+        "type": "Single-level villas, private pool and roof terrace",
+        "status": "Ongoing"
       },
       "cta": {
         "label": "Start a similar project",
         "href": "/#contact-us"
       },
-      "intro": "A collection of single-level villas in Cepaka, each placed to capture the surrounding rice fields.",
+      "intro": "Cascade Collection is a row of single-level villas in Cepaka, set on land that falls gently toward working rice fields. Each villa turns inward to a private pool court and upward to a roof terrace, where the view is kept.",
       "story": {
         "challenge": {
           "heading": "The challenge",
           "paragraphs": [
-            "[Placeholder] The land beside working rice fields: water, drainage and neighbours.",
-            "[Placeholder] What the design required of the build."
+            "Land beside a rice field is the most asked-for land in Bali, and among the least forgiving to build on. The ground has been kept wet on purpose for generations. The irrigation that feeds the neighbouring terraces does not stop at a boundary wall.",
+            "The site also falls. A row of villas on a slope must be held level, plot by plot, without one home losing its view or its privacy to the next. And when the roof is flat and meant to be lived on, it becomes the surface that every rainy season tests first."
           ]
         },
         "approach": {
           "heading": "Our approach",
           "paragraphs": [
-            "[Placeholder] How Lumina sequenced and controlled the works."
+            "We let the land set the section. The villas step down with the slope rather than fight it, so each roof terrace looks over the one below and out to the fields. What cannot be seen was given the most attention: the retaining edge, the roof build-up, and the points where water wants to enter."
           ],
           "points": [
-            "[Placeholder] Key decision one.",
-            "[Placeholder] Key decision two.",
-            "[Placeholder] Key decision three."
+            "A retaining wall along the lower boundary, holding each plot level as the land falls.",
+            "Flat roofs built as terraces, with skylights bringing daylight to the rooms below.",
+            "Pergolas, benches and lounges formed as part of the structure and finished in one continuous render.",
+            "Local limestone, teak and river pebble where the hand and the eye meet the building."
           ]
         },
-        "pullQuote": "[Placeholder] One line from the site team.",
+        "pullQuote": "A view of the rice fields is borrowed from the land. The least a builder can do is keep the water where the farmers put it.",
         "feature": {
-          "src": "",
-          "alt": "Courtyard detail",
-          "caption": "[Placeholder] Caption for the mid-story photograph.",
-          "placeholder": true
+          "src": "/cascade/rice-view.webp",
+          "alt": "Rice terraces seen from a rendered roof terrace beneath a fabric-shaded pergola",
+          "caption": "The rice fields, seen from the roof terrace."
         },
         "outcome": {
-          "heading": "The outcome",
+          "heading": "Where it stands",
           "paragraphs": [
-            "[Placeholder] Handover result, warranty cover and how the villas perform today."
+            "The first villa is complete: pool court planted, roof terrace open, the fields in view. The villas beside it are following in sequence along the same line.",
+            "Each is covered by a 10-year structural warranty and a 5-year waterproofing warranty, and both move with the property if it is sold."
           ]
         }
       },
       "gallery": {
         "eyebrow": "Gallery",
         "title": "From the paddy edge to the pool court.",
-        "intro": "[Placeholder] Progress photography from ground-breaking to handover.",
+        "intro": "Photographed on site in Cepaka.",
         "highlight": {
           "value": "TBC",
           "label": "[Placeholder] One headline figure"
         },
         "images": [
           {
-            "src": "fp-2.webp",
-            "alt": "Courtyard pool and pergola lounge",
-            "placeholder": false
+            "src": "/cascade/aerial.webp",
+            "alt": "Aerial view of the villas stepping down the slope beside rice fields, with roof terraces and skylights"
           },
           {
-            "src": "",
-            "alt": "Villa exterior to the rice fields",
-            "placeholder": true
+            "src": "/cascade/pool.webp",
+            "alt": "Dark-tiled plunge pool edged in pale stone and river pebble, with planting along the wall"
           },
           {
-            "src": "",
-            "alt": "Living space",
-            "placeholder": true
+            "src": "/cascade/roof-pergola.webp",
+            "alt": "Rendered roof pergola with draped fabric shade against the sky"
           },
           {
-            "src": "",
-            "alt": "Bedroom",
-            "placeholder": true
+            "src": "/cascade/lounge.webp",
+            "alt": "Built-in rendered lounge beneath a fabric canopy, looking out to the garden"
           },
           {
-            "src": "",
-            "alt": "Material detail",
-            "placeholder": true
+            "src": "/cascade/shower.webp",
+            "alt": "Outdoor shower on a hand-laid limestone wall beside heliconia leaves"
           },
           {
-            "src": "",
-            "alt": "Construction progress",
-            "placeholder": true
+            "src": "/cascade/gate.webp",
+            "alt": "Teak gate set in a rendered wall, crossed by afternoon shadow"
+          },
+          {
+            "src": "/cascade/roof-bench.webp",
+            "alt": "Built-in bench on the roof terrace in sharp light and shadow"
+          },
+          {
+            "src": "/cascade/kitchen.webp",
+            "alt": "Teak stools at a cast kitchen counter over herringbone stone floor"
+          },
+          {
+            "src": "/cascade/pendant.webp",
+            "alt": "Rattan pendant light beside an arched teak door"
           }
         ]
       },
-      "testimonial": {
-        "quote": "[Placeholder] Client words to be supplied after approval.",
-        "name": "TBC",
-        "role": "TBC",
-        "placeholder": true
-      },
+      "testimonial": null,
       "next": "kaba-villa",
       "seo": {
         "title": "Cascade Collection | Lumina Construction, Bali",
-        "description": "Single-level villas positioned to hold the rice field view."
+        "description": "Single-level villas stepping down a slope in Cepaka, each with a roof terrace that holds the rice field view."
       },
-      "published": false
+      "published": true
     },
     {
       "slug": "kaba-villa",
