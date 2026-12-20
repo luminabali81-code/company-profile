@@ -800,46 +800,33 @@ section{scroll-margin-top:24px}
 }
 @media (max-width:420px){.fw-cols{grid-template-columns:minmax(0,1fr)}nav.fw-col .fw-list{grid-template-columns:1fr 1fr;column-gap:16px}}
 
-/* What We Do: dark service carousel */
-.wd{padding:clamp(64px,8vw,130px) 0 clamp(56px,6.5vw,104px);overflow:hidden;background:#111111}
-.wd-head{text-align:center;padding:0 clamp(20px,5vw,84px);max-width:860px;margin:0 auto clamp(40px,4.6vw,72px)}
-.wd-eye{font-family:var(--display);font-size:clamp(11px,.9vw,13px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,246,240,.55);margin:0 0 clamp(14px,1.4vw,22px)}
-.wd-eye i{font-style:normal;color:var(--gold);margin-right:4px}
-.wd-h{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,54px);line-height:1.06;letter-spacing:-.025em;color:var(--ivory);margin:0;text-wrap:balance}
-.wd-sub{font-size:clamp(14px,1.15vw,17px);line-height:1.55;color:rgba(251,246,240,.6);max-width:30em;margin:clamp(16px,1.6vw,24px) auto 0}
-.wd-track{list-style:none;margin:0;padding:6px clamp(20px,5vw,84px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * clamp(12px,1.2vw,20px)) / 3);gap:clamp(12px,1.2vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,5vw,84px);scrollbar-width:none;overscroll-behavior-x:contain}
-.wd-track::-webkit-scrollbar{display:none}
-.wd-card{scroll-snap-align:start;min-width:0;padding:1px;border-radius:22px;background:linear-gradient(160deg,rgba(251,246,240,.5),rgba(251,246,240,.08) 32%,rgba(251,246,240,.04) 60%,rgba(198,163,99,.45));box-shadow:0 0 0 6px rgba(251,246,240,.035);outline:none;transition:background .5s}
-.wd-card:hover,.wd-card:focus-visible{background:linear-gradient(160deg,var(--gold),rgba(198,163,99,.15) 40%,rgba(198,163,99,.08) 65%,var(--gold))}
-.wd-in{position:relative;overflow:hidden;border-radius:21px;aspect-ratio:4/5;min-width:0;background:linear-gradient(170deg,#1c1813,#111111 55%);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,2vw,32px)}
-.wd-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
-.wd-in::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,17,17,.55),rgba(17,17,17,.15) 40%,rgba(17,17,17,.92));opacity:0;transition:opacity .7s}
-.wd-card:hover img,.wd-card:focus-visible img{opacity:1;transform:scale(1)}
-.wd-card:hover .wd-in::after,.wd-card:focus-visible .wd-in::after{opacity:1}
-.wd-top,.wd-bot{position:relative;z-index:1}
-.wd-top{display:flex;justify-content:space-between;align-items:flex-start}
-.wd-ic{width:clamp(36px,3vw,46px);height:auto;fill:none;stroke:var(--ivory);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.wd-no{font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(251,246,240,.4);font-variant-numeric:tabular-nums}
-.wd-sig{display:block;font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.wd-bot h3{font-family:var(--body);font-weight:600;font-size:clamp(18px,1.55vw,25px);line-height:1.15;letter-spacing:-.02em;color:var(--ivory);margin:0;max-width:13em;text-wrap:balance}
-.wd-bot p{font-size:clamp(13px,1vw,15px);line-height:1.5;color:rgba(251,246,240,.78);margin:0;max-width:28em;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,margin .6s var(--ease)}
-.wd-card:hover .wd-bot p,.wd-card:focus-visible .wd-bot p{max-height:8em;opacity:1;margin-top:12px}
-.wd-ctrl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,1.2vw,18px);padding:0 clamp(20px,5vw,84px);margin-top:clamp(32px,3.4vw,52px)}
-.wd-btn{width:48px;height:48px;border-radius:50%;border:0;background:rgba(251,246,240,.07);color:var(--ivory);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
-.wd-btn:hover{background:var(--gold);color:#111111}
-.wd-btn:disabled{opacity:.35;cursor:default;background:rgba(251,246,240,.07);color:var(--ivory)}
-.wd-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.wd-rail{position:relative;height:1px;background:rgba(251,246,240,.18)}
-.wd-rail span{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(198,163,99,.6);transition:left .35s var(--ease)}
-.wd-cta{text-align:center;margin-top:clamp(36px,4vw,60px)}
-.wd-cta a{display:inline-flex;align-items:center;gap:8px;padding:16px 28px;border-radius:12px;background:var(--gold);color:#111111;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.04em;text-decoration:none;box-shadow:0 10px 36px rgba(198,163,99,.32);transition:transform .3s var(--ease),box-shadow .3s}
-.wd-cta a:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(198,163,99,.45)}
-.wd-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:1100px){.wd-track{grid-auto-columns:calc((100% - clamp(12px,1.2vw,20px)) / 2)}}
-@media (max-width:900px){.wd-track{grid-auto-columns:82%}.wd-in{aspect-ratio:4/5}
-  .wd-card .wd-bot p{max-height:8em;opacity:1;margin-top:12px}
-  .wd-card img{opacity:.55;transform:none}.wd-card .wd-in::after{opacity:1}
-  .wd-btn{width:42px;height:42px}}
+/* What We Do: image + accordion */
+.wa .title{text-align:center;position:relative;padding-bottom:16px}
+.wa .title::after{left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent);width:72px}
+.wa-lead{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;text-align:center;margin:clamp(20px,2.2vw,32px) auto clamp(36px,4.2vw,64px);max-width:18em;text-wrap:balance}
+.wa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);align-items:center}
+.wa-media{position:relative;aspect-ratio:1/1;border-radius:clamp(14px,1.4vw,22px);overflow:hidden;background:var(--sheet)}
+.wa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.wa-img.on{opacity:1;transform:none}
+.wa-acc{display:grid;gap:clamp(8px,.8vw,12px)}
+.wa-item{background:var(--sheet);border-radius:12px;transition:background .3s}
+.wa-item:hover{background:color-mix(in srgb,var(--sheet) 80%,var(--gold))}
+.wa-item h3{margin:0;font:inherit}
+.wa-q{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:clamp(16px,1.5vw,22px) clamp(16px,1.6vw,24px);cursor:pointer;border-radius:12px}
+.wa-q:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wa-no{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums}
+.wa-t{font-family:var(--display);font-weight:500;font-size:clamp(14.5px,1.2vw,18px);letter-spacing:-.005em;color:var(--black);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wa-t em{font-style:normal;font-family:var(--body);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:3px 8px}
+.wa-x{position:relative;width:14px;height:14px;transition:transform .45s var(--ease)}
+.wa-x::before,.wa-x::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;background:var(--black);margin-top:-.75px}
+.wa-x::after{transform:rotate(90deg)}
+.wa-item.open .wa-x{transform:rotate(45deg)}
+.wa-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.wa-p > div{overflow:hidden}
+.wa-sig{display:block;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:0 clamp(16px,1.6vw,24px) 8px calc(clamp(16px,1.6vw,24px) + 29px)}
+.wa-item.open .wa-p{grid-template-rows:1fr}
+.wa-p p{margin:0;padding:0 clamp(16px,1.6vw,24px) clamp(18px,1.7vw,24px) calc(clamp(16px,1.6vw,24px) + 29px);font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.6;color:var(--muted);max-width:34em}
+@media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}.wa-media{aspect-ratio:4/3}.wa-p p,.wa-sig{padding-left:clamp(16px,1.6vw,24px)}}
 </style>
 </head>
 <body>
@@ -955,55 +942,40 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 04 -->
-    <section class="wd slab" id="what-we-do" data-step="What We Do">
-      <div class="wd-head">
-        <p class="wd-eye" data-reveal><i>//</i> What We Do</p>
-        <h2 class="wd-h" data-reveal style="--d:.08s">Five Disciplines,<br>One Accountable Team</h2>
-        <p class="wd-sub" data-reveal style="--d:.16s">From the first site reading to the final handover, every villa is planned, priced and built by the same team.</p>
+    <section class="inner wa" id="what-we-do" data-step="What We Do">
+      <h2 class="title" data-reveal>What We Do</h2>
+      <p class="wa-lead" data-reveal style="--d:.08s">Considered villas. Carefully delivered.</p>
+      <div class="wa-grid">
+        <div class="wa-media" data-reveal="left">
+          <img class="wa-img on" src="turnkey.webp" alt="" loading="lazy" data-i="0">
+          <img class="wa-img" src="design.webp" alt="" loading="lazy" data-i="1">
+          <img class="wa-img" src="card-3.webp" alt="" loading="lazy" data-i="2">
+          <img class="wa-img" src="project.webp" alt="" loading="lazy" data-i="3">
+          <img class="wa-img" src="land.webp" alt="" loading="lazy" data-i="4">
+        </div>
+        <div class="wa-acc" id="waAcc" data-reveal="right">
+          <div class="wa-item open">
+            <h3><button type="button" class="wa-q" id="waQ0" aria-expanded="true" aria-controls="waP0" data-i="0"><span class="wa-no">01</span><span class="wa-t">Turnkey Villa Construction</span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP0" role="region" aria-labelledby="waQ0"><div><span class="wa-sig">Signature service</span><p>One contract from ground-breaking to handover. We carry the structure, finishes and site so the villa arrives complete and ready to live in.</p></div></div>
+          </div>
+          <div class="wa-item">
+            <h3><button type="button" class="wa-q" id="waQ1" aria-expanded="false" aria-controls="waP1" data-i="1"><span class="wa-no">02</span><span class="wa-t">Architectural Design</span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP1" role="region" aria-labelledby="waQ1"><div><p>Drawings shaped by the site, the climate and the way the villa will be lived in.</p></div></div>
+          </div>
+          <div class="wa-item">
+            <h3><button type="button" class="wa-q" id="waQ2" aria-expanded="false" aria-controls="waP2" data-i="2"><span class="wa-no">03</span><span class="wa-t">Cost Planning &amp; BOQ Management</span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP2" role="region" aria-labelledby="waQ2"><div><span class="wa-sig">Signature service</span><p>A bill of quantities that itemises every material and trade, so the budget is known before work begins and tracked until it ends.</p></div></div>
+          </div>
+          <div class="wa-item">
+            <h3><button type="button" class="wa-q" id="waQ3" aria-expanded="false" aria-controls="waP3" data-i="3"><span class="wa-no">04</span><span class="wa-t">Project And Quality Management</span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP3" role="region" aria-labelledby="waQ3"><div><p>Programme, inspections and records, visible to you in real time on our client portal.</p></div></div>
+          </div>
+          <div class="wa-item">
+            <h3><button type="button" class="wa-q" id="waQ4" aria-expanded="false" aria-controls="waP4" data-i="4"><span class="wa-no">05</span><span class="wa-t">Land Assessment</span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP4" role="region" aria-labelledby="waQ4"><div><p>We read the site before we build on it: its ground, its water, its access and its place in the community.</p></div></div>
+          </div>
+        </div>
       </div>
-      <ul class="wd-track" id="wdTrack">
-          <li class="wd-card" tabindex="0" data-reveal style="--d:0.0s">
-            <div class="wd-in">
-              <img src="turnkey.webp" alt="" loading="lazy">
-              <div class="wd-top"><svg class="wd-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span class="wd-no">01</span></div>
-              <div class="wd-bot"><span class="wd-sig">Signature service</span><h3>Turnkey Villa Construction</h3><p>One contract from ground-breaking to handover. We carry the structure, finishes and site so the villa arrives complete and ready to live in.</p></div>
-            </div>
-          </li>
-          <li class="wd-card" tabindex="0" data-reveal style="--d:0.1s">
-            <div class="wd-in">
-              <img src="design.webp" alt="" loading="lazy">
-              <div class="wd-top"><svg class="wd-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16H4z"/><path d="M8 16v-3.5l3.5 3.5H8z"/><path d="M4 8h2M4 12h2"/></svg><span class="wd-no">02</span></div>
-              <div class="wd-bot"><h3>Architectural Design</h3><p>Drawings shaped by the site, the climate and the way the villa will be lived in.</p></div>
-            </div>
-          </li>
-          <li class="wd-card" tabindex="0" data-reveal style="--d:0.2s">
-            <div class="wd-in">
-              <img src="card-3.webp" alt="" loading="lazy">
-              <div class="wd-top"><svg class="wd-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M8.5 18h.01M12 18h.01M15.5 15v3"/></svg><span class="wd-no">03</span></div>
-              <div class="wd-bot"><span class="wd-sig">Signature service</span><h3>Cost Planning &amp; BOQ Management</h3><p>A bill of quantities that itemises every material and trade, so the budget is known before work begins and tracked until it ends.</p></div>
-            </div>
-          </li>
-          <li class="wd-card" tabindex="0" data-reveal style="--d:0.2s">
-            <div class="wd-in">
-              <img src="project.webp" alt="" loading="lazy">
-              <div class="wd-top"><svg class="wd-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16.5" rx="2.5"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9 13l2.2 2.2L15.5 11"/></svg><span class="wd-no">04</span></div>
-              <div class="wd-bot"><h3>Project And Quality Management</h3><p>Programme, inspections and records, visible to you in real time on our client portal.</p></div>
-            </div>
-          </li>
-          <li class="wd-card" tabindex="0" data-reveal style="--d:0.2s">
-            <div class="wd-in">
-              <img src="land.webp" alt="" loading="lazy">
-              <div class="wd-top"><svg class="wd-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l6.5-9.5 4 5.2 3-4 5.5 8.3z"/><circle cx="17" cy="6" r="1.8"/></svg><span class="wd-no">05</span></div>
-              <div class="wd-bot"><h3>Land Assessment</h3><p>We read the site before we build on it: its ground, its water, its access and its place in the community.</p></div>
-            </div>
-          </li>
-      </ul>
-      <div class="wd-ctrl" data-reveal>
-        <button type="button" class="wd-btn" id="wdPrev" aria-label="Previous service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <div class="wd-rail" aria-hidden="true"><span id="wdDot"></span></div>
-        <button type="button" class="wd-btn" id="wdNext" aria-label="Next service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-      <div class="wd-cta" data-reveal><a href="#contact-us">Start Your Villa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     </section>
 
     <!-- 05 -->
@@ -1426,14 +1398,13 @@ section{scroll-margin-top:24px}
     });
   })();
 
-  /* What We Do carousel */
-  (function(){var tr=document.getElementById('wdTrack');if(!tr)return;
-    var dot=document.getElementById('wdDot'),pv=document.getElementById('wdPrev'),nx=document.getElementById('wdNext');
-    function step(){var c=tr.querySelector('.wd-card');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||0):300}
-    function upd(){var m=tr.scrollWidth-tr.clientWidth,p=m>0?tr.scrollLeft/m:0;dot.style.left=(p*100)+'%';pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft>m-4}
-    pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});
-    nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});
-    tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  /* What We Do accordion */
+  (function(){var acc=document.getElementById('waAcc');if(!acc)return;
+    var items=acc.querySelectorAll('.wa-item'),imgs=document.querySelectorAll('.wa-img');
+    acc.addEventListener('click',function(e){var b=e.target.closest('.wa-q');if(!b)return;var i=+b.dataset.i,it=items[i],was=it.classList.contains('open');
+      items.forEach(function(x){x.classList.remove('open');x.querySelector('.wa-q').setAttribute('aria-expanded','false')});
+      if(!was){it.classList.add('open');b.setAttribute('aria-expanded','true');imgs.forEach(function(m){m.classList.toggle('on',+m.dataset.i===i)})}
+    });
   })();
 </script>
 </body>
