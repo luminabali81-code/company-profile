@@ -865,6 +865,15 @@ section{scroll-margin-top:24px}
   .st-dm{display:none}
 }
 
+
+/* Craft and People: scroll-pinned rail */
+.people{position:relative}
+.pp-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pp-head{display:grid;justify-items:center;text-align:center}
+.pp-head .title{position:relative;padding-bottom:16px;margin:0}
+.pp-lead{font-family:var(--body);font-weight:500;font-size:clamp(24px,min(2.6vw,4.6vh),40px);line-height:1.18;letter-spacing:-.03em;color:var(--black);margin:clamp(16px,2.4vh,32px) auto 0;max-width:22em;text-wrap:balance}
+.people .rail{cursor:default;scroll-behavior:auto;overflow-x:hidden}
+@media (max-width:900px){.pp-pin{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1066,20 +1075,14 @@ section{scroll-margin-top:24px}
 
     <!-- 06 -->
     <section class="people" id="craft-and-people" data-step="Craft and People">
-      <div class="inner split-head">
-        <div data-reveal="left">
-          <h2 class="title">Craft and People</h2>
+      <div class="pp-pin">
+        <div class="inner pp-head">
+          <h2 class="title" data-reveal>Craft and People</h2>
+          <p class="pp-lead" data-reveal style="--d:.08s">A standard is only as good as the hands that keep it. These are the people behind Lumina.</p>
         </div>
-        <div class="people-side" data-reveal="right">
-          <p class="small">A standard is only as good as the hands that keep it. These are the people behind Lumina. Hover a face to meet them.</p>
-          <div class="arrows">
-            <button type="button" class="icon-btn" id="teamPrev" aria-label="Scroll team left"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-            <button type="button" class="icon-btn solid" id="teamNext" aria-label="Scroll team right"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </div>
+        <div class="rail" id="teamRail" tabindex="0" aria-label="The Lumina team" data-reveal>
+          <div class="hive" id="hive"></div>
         </div>
-      </div>
-      <div class="rail" id="teamRail" tabindex="0" aria-label="The Lumina team" data-reveal>
-        <div class="hive" id="hive"></div>
       </div>
       <div class="who-pill" id="whoPill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><span><b></b><i></i></span></div>
     </section>
@@ -1341,23 +1344,17 @@ section{scroll-margin-top:24px}
     el.style.setProperty('--dl',(-((k*53)%60)/10)+'s');
     k++; hive.appendChild(el);
   })});
-  function nudge(dir){rail.scrollBy({left:dir*rail.clientWidth*.6,behavior:reduce?'auto':'smooth'})}
-  $('teamPrev').addEventListener('click',function(){nudge(-1)});
-  $('teamNext').addEventListener('click',function(){nudge(1)});
+  // scroll-pinned: vertical scroll moves the team rail sideways until the end
+  var ppSec=$('craft-and-people'), ppQ=false;
+  function ppSize(){var max=Math.max(0,rail.scrollWidth-rail.clientWidth);ppSec.style.height=(innerHeight+max*1.1)+'px';ppTrack()}
+  function ppTrack(){ppQ=false;var r=ppSec.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?Math.min(Math.max(-r.top/span,0),1):0;rail.scrollLeft=p*(rail.scrollWidth-rail.clientWidth)}
+  addEventListener('scroll',function(){if(!ppQ){ppQ=true;requestAnimationFrame(ppTrack)}},{passive:true});
+  addEventListener('resize',ppSize); addEventListener('load',ppSize); ppSize();
   rail.addEventListener('keydown',function(e){
     if(e.target!==rail) return;
-    if(e.key==='ArrowRight'){e.preventDefault();nudge(1)}
-    if(e.key==='ArrowLeft'){e.preventDefault();nudge(-1)}
+    if(e.key==='ArrowRight'){e.preventDefault();scrollBy({top:innerHeight*.4,behavior:reduce?'auto':'smooth'})}
+    if(e.key==='ArrowLeft'){e.preventDefault();scrollBy({top:-innerHeight*.4,behavior:reduce?'auto':'smooth'})}
   });
-  // drag to scroll with a mouse
-  var dragX=null, dragS=0;
-  rail.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button===0){dragX=e.clientX;dragS=rail.scrollLeft}});
-  window.addEventListener('pointermove',function(e){
-    if(dragX===null) return; var dx=e.clientX-dragX;
-    if(Math.abs(dx)>4){rail.classList.add('drag');hidePill()}
-    if(rail.classList.contains('drag')) rail.scrollLeft=dragS-dx;
-  });
-  window.addEventListener('pointerup',function(){dragX=null;rail.classList.remove('drag')});
   // name pill follows the cursor; anchors to the card for touch and keyboard
   function showPill(t,x,y){
     pill.querySelector('b').textContent=t.dataset.name; pill.querySelector('i').textContent=t.dataset.role;
@@ -1367,7 +1364,7 @@ section{scroll-margin-top:24px}
   function hidePill(){pill.classList.remove('show')}
   function anchor(t){var r=t.getBoundingClientRect();showPill(t,r.left+r.width*.55,r.bottom+2)}
   hive.addEventListener('pointermove',function(e){
-    var t=e.target.closest('.tile'); if(!t||rail.classList.contains('drag')){hidePill();return}
+    var t=e.target.closest('.tile'); if(!t){hidePill();return}
     if(e.pointerType==='mouse') showPill(t,e.clientX+18,e.clientY+20);
   });
   hive.addEventListener('pointerdown',function(e){var t=e.target.closest('.tile'); if(t&&e.pointerType!=='mouse') anchor(t)});
