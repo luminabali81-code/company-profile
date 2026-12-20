@@ -829,14 +829,14 @@ section{scroll-margin-top:24px}
 
 /* Our Story: full-bleed pinned milestone timeline */
 .st{position:relative;margin:0;height:calc(var(--n) * 80svh + 100svh);background:#1A1410;color:var(--ivory)}
-.st-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:clamp(28px,5.5vh,60px) clamp(20px,5vw,96px) clamp(20px,4vh,40px)}
-.st .title{text-align:center;position:relative;padding-bottom:14px}
+.st-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(28px,5.5vh,60px) clamp(20px,5vw,96px) clamp(20px,4vh,40px)}
+.st .title{text-align:center;position:relative;padding-bottom:14px;margin-bottom:clamp(20px,4.4vh,48px)}
 .st .title::after{left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent);width:72px}
-.st-lead{font-family:var(--body);font-weight:500;font-size:clamp(20px,min(2.3vw,4vh),36px);line-height:1.12;letter-spacing:-.03em;text-align:center;margin:clamp(12px,2.2vh,24px) 0 clamp(18px,3.6vh,40px);color:var(--ivory);text-wrap:balance}
+.st-lead{font-family:var(--body);font-weight:500;font-size:clamp(20px,min(2.3vw,4vh),36px);line-height:1.12;letter-spacing:-.03em;text-align:left;margin:0;color:var(--ivory);text-wrap:balance;grid-area:1/1;align-self:start;max-width:16em}
 .st-lead span{color:rgba(251,246,240,.45)}
 .st-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);min-height:0}
-.st-text{position:relative;display:grid;align-items:end;min-height:0}
-.st-slide{grid-area:1/1;align-self:end;opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .75s var(--ease);pointer-events:none}
+.st-text{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;min-height:0}
+.st-slide{grid-area:2/1;align-self:end;opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .75s var(--ease);pointer-events:none}
 .st-slide.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.1s}
 .st-year{font-family:var(--body);font-weight:600;font-size:clamp(56px,min(7.4vw,13vh),128px);line-height:.85;letter-spacing:-.06em;color:var(--ivory);margin:0 0 clamp(12px,2vh,22px);font-variant-numeric:tabular-nums}
 .st-slide h3{font-family:var(--body);font-weight:600;font-size:clamp(18px,min(1.6vw,3vh),26px);letter-spacing:-.025em;line-height:1.15;color:var(--ivory);margin:0 0 clamp(8px,1.2vh,14px)}
@@ -964,9 +964,9 @@ section{scroll-margin-top:24px}
     <section class="st" id="our-story" data-step="Our Story" aria-roledescription="carousel" aria-label="Our story" style="--n:4">
       <div class="st-pin">
       <h2 class="title" data-reveal>Our Story</h2>
-      <p class="st-lead" data-reveal style="--d:.08s">25+ years, <span>one standard kept.</span></p>
       <div class="st-stage" data-reveal>
         <div class="st-text" id="stText" aria-live="polite">
+          <p class="st-lead">25+ years, <span>one standard kept.</span></p>
           <div class="st-slide on" data-i="0">
             <p class="st-year">25+</p><h3>Years In Commercial Construction</h3><p class="st-txt">Luke builds commercial buildings as a contractor, and learns what a standard really costs to keep.</p>
           </div>
