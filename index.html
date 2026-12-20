@@ -827,6 +827,41 @@ section{scroll-margin-top:24px}
 .wa-item.open .wa-p{grid-template-rows:1fr}
 .wa-p p{margin:0;padding:0 clamp(16px,1.6vw,24px) clamp(18px,1.7vw,24px) calc(clamp(16px,1.6vw,24px) + 29px);font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.6;color:var(--muted);max-width:34em}
 @media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}.wa-media{aspect-ratio:4/3}.wa-p p,.wa-sig{padding-left:clamp(16px,1.6vw,24px)}}
+
+/* Our Story: milestone timeline */
+.st{position:relative;overflow:hidden;padding:clamp(48px,5.6vw,92px) clamp(20px,4vw,64px) clamp(32px,3.4vw,52px)}
+.st .title{text-align:center;position:relative;padding-bottom:16px}
+.st .title::after{left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent);width:72px}
+.st-lead{font-family:var(--body);font-weight:500;font-size:clamp(26px,3.2vw,50px);line-height:1.1;letter-spacing:-.035em;text-align:center;margin:clamp(20px,2.2vw,32px) 0 clamp(36px,4.4vw,68px);color:var(--ivory);text-wrap:balance}
+.st-lead span{color:rgba(251,246,240,.45)}
+.st-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,72px);align-items:stretch}
+.st-text{position:relative;display:grid;align-items:end}
+.st-slide{grid-area:1/1;align-self:end;opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.st-slide.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+.st-year{font-family:var(--body);font-weight:600;font-size:clamp(80px,11vw,190px);line-height:.85;letter-spacing:-.06em;color:var(--ivory);margin:0 0 clamp(18px,2vw,30px);font-variant-numeric:tabular-nums}
+.st-slide h3{font-family:var(--body);font-weight:600;font-size:clamp(20px,2vw,32px);letter-spacing:-.025em;line-height:1.15;color:var(--ivory);margin:0 0 clamp(10px,1.1vw,16px)}
+.st-txt{font-family:var(--body);font-size:clamp(14px,1.15vw,17.5px);line-height:1.6;color:rgba(251,246,240,.6);max-width:30em;margin:0}
+.st-media{position:relative;aspect-ratio:4/4.4;border-radius:clamp(10px,1vw,16px);overflow:hidden;background:#1a1714}
+.st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+.st-img.on{opacity:1;transform:none}
+.st-count{position:absolute;z-index:2;top:14px;right:16px;margin:0;font-family:var(--body);font-size:12px;letter-spacing:.12em;color:rgba(251,246,240,.85);background:rgba(17,17,17,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.st-line{margin-top:clamp(36px,4vw,60px)}
+.st-rail{position:relative;height:2px;background:rgba(251,246,240,.14);border-radius:2px;overflow:hidden}
+.st-rail span{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--gold);border-radius:2px}
+.st-tabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.st-tab{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 0 4px;font-family:var(--body);font-size:clamp(12px,.95vw,14px);font-weight:500;letter-spacing:.04em;color:rgba(251,246,240,.45);transition:color .3s;font-variant-numeric:tabular-nums}
+.st-tab i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;transition:background .3s,box-shadow .3s}
+.st-tab:hover{color:rgba(251,246,240,.8)}
+.st-tab.on{color:var(--ivory)}
+.st-tab.on i{background:var(--gold);box-shadow:0 0 10px rgba(198,163,99,.7)}
+.st-tab:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+@media (max-width:900px){
+  .st-stage{grid-template-columns:minmax(0,1fr)}
+  .st-media{order:-1;aspect-ratio:4/3.4}
+  .st-year{font-size:clamp(64px,20vw,110px)}
+  .st-tab{font-size:11px;gap:6px}
+  .st-dm{display:none}
+}
 </style>
 </head>
 <body>
@@ -923,22 +958,41 @@ section{scroll-margin-top:24px}
     </section>
 
     <!-- 03 -->
-    <section class="story slab" id="our-story" data-step="Our Story" aria-roledescription="carousel" aria-label="Our story">
+    <section class="st slab" id="our-story" data-step="Our Story" aria-roledescription="carousel" aria-label="Our story">
       <h2 class="title" data-reveal>Our Story</h2>
-      <p class="years swap" id="storyLabel"><i></i><span>25+ Years</span></p>
-      <div class="stage" data-reveal="zoom"><div class="stack" id="stack">
-        <button type="button" data-pos="0" aria-label="Chapter 1"><img src="card-1.webp" alt="A builder in a white Lumina hard hat and high-visibility vest, smiling on site." width="800" height="1000"></button>
-        <button type="button" data-pos="1" aria-label="Chapter 2"><img src="card-2.webp" alt="A Balinese priest blesses seated guests in ceremonial dress on a building site." width="800" height="1000"></button>
-        <button type="button" data-pos="2" aria-label="Chapter 3"><img src="card-3.webp" alt="The team reviews a Lumina site plan on a screen in the studio." width="800" height="1000"></button>
-        <button type="button" data-pos="3" aria-label="Chapter 4"><img src="card-4.webp" alt="Three members of the build crew in hard hats and vests on site." width="800" height="1000"></button>
-      </div></div>
-      <p class="cap swap" id="storyCap" aria-live="polite">Luke builds commercial buildings as a contractor, and learns what a standard really costs to keep.</p>
-      <div class="story-nav" data-reveal>
-        <button type="button" class="icon-btn" id="storyPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <div class="pips" id="pips"></div>
-        <button type="button" class="icon-btn" id="storyNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="st-lead" data-reveal style="--d:.08s">25+ years, <span>one standard kept.</span></p>
+      <div class="st-stage" data-reveal>
+        <div class="st-text" id="stText" aria-live="polite">
+          <div class="st-slide on" data-i="0">
+            <p class="st-year">25+</p><h3>Years In Commercial Construction</h3><p class="st-txt">Luke builds commercial buildings as a contractor, and learns what a standard really costs to keep.</p>
+          </div>
+          <div class="st-slide" data-i="1" aria-hidden="true">
+            <p class="st-year">2020</p><h3>The Move To Bali</h3><p class="st-txt">Sustainable building on the island becomes his new challenge, and Bali's culture and nature become home.</p>
+          </div>
+          <div class="st-slide" data-i="2" aria-hidden="true">
+            <p class="st-year">2022</p><h3>Lumina Begins</h3><p class="st-txt">PT Lumina Property Group sets out to build conscious villas with international precision and local respect.</p>
+          </div>
+          <div class="st-slide" data-i="3" aria-hidden="true">
+            <p class="st-year">2026</p><h3>A New Chapter</h3><p class="st-txt">A new chapter and a clear promise: Honor The Land, Build The Legacy.</p>
+          </div>
+        </div>
+        <div class="st-media">
+          <p class="st-count"><span id="stNow">01</span> / 04</p>
+          <img class="st-img on" src="card-1.webp" alt="A builder in a white Lumina hard hat and high-visibility vest, smiling on site." width="800" height="1000" data-i="0">
+          <img class="st-img" src="card-2.webp" alt="A Balinese priest blesses seated guests in ceremonial dress on a building site." width="800" height="1000" data-i="1" loading="lazy">
+          <img class="st-img" src="card-3.webp" alt="The team reviews a Lumina site plan on a screen in the studio." width="800" height="1000" data-i="2" loading="lazy">
+          <img class="st-img" src="card-4.webp" alt="Three members of the build crew in hard hats and vests on site." width="800" height="1000" data-i="3" loading="lazy">
+        </div>
       </div>
-      <div class="ghost swap" id="storyNo" aria-hidden="true" data-parallax="-.06">01</div>
+      <div class="st-line" data-reveal>
+        <div class="st-rail"><span id="stFill"></span></div>
+        <ol class="st-tabs" id="stTabs">
+          <li><button type="button" class="st-tab on" data-i="0" aria-current="true"><i></i>Before<span class="st-dm">&nbsp;Lumina</span></button></li>
+          <li><button type="button" class="st-tab" data-i="1" aria-current="false"><i></i>2020</button></li>
+          <li><button type="button" class="st-tab" data-i="2" aria-current="false"><i></i>2022</button></li>
+          <li><button type="button" class="st-tab" data-i="3" aria-current="false"><i></i>2026</button></li>
+        </ol>
+      </div>
     </section>
 
     <!-- 04 -->
@@ -1318,54 +1372,35 @@ section{scroll-margin-top:24px}
   window.addEventListener('scroll',hidePill,{passive:true});
   rail.addEventListener('scroll',function(){if(!rail.matches(':hover'))hidePill()},{passive:true});
 
-  /* ── Our Story carousel ── */
-  var chapters=[
-    {label:'25+ Years',text:'Luke builds commercial buildings as a contractor, and learns what a standard really costs to keep.'},
-    {label:'2020, The Move To Bali',text:"Sustainable building on the island becomes his new challenge, and Bali's culture and nature become home."},
-    {label:'2022, Lumina Begins',text:'PT Lumina Property Group sets out to build conscious villas with international precision and local respect.'},
-    {label:'2026, New Chapter',text:'A new chapter and a clear promise: Honor The Land, Build The Legacy.'}
-  ];
-  var cards=[].slice.call($('stack').querySelectorAll('button')), n=cards.length, at=0;
-  var lab=$('storyLabel'), cap=$('storyCap'), no=$('storyNo'), pips=$('pips'), swaps=[lab,cap,no], timer;
-  chapters.forEach(function(c,i){
-    var b=document.createElement('button'); b.type='button';
-    b.setAttribute('aria-label','Chapter '+(i+1)+': '+c.label);
-    b.addEventListener('click',function(){go(i)}); pips.appendChild(b);
-  });
-  function paint(){
-    cards.forEach(function(c,k){
-      var pos=(k-at+n)%n; c.dataset.pos=pos;
-      c.tabIndex=pos===0?-1:0;
-      c.setAttribute('aria-label','Chapter '+(k+1)+': '+chapters[k].label+(pos===0?' (showing)':''));
+  /* ── Our Story timeline ── */
+  (function(){
+    var sec=$('our-story'), slides=sec.querySelectorAll('.st-slide'), imgs=sec.querySelectorAll('.st-img'), tabs=sec.querySelectorAll('.st-tab'), fill=$('stFill'), now=$('stNow');
+    var n=slides.length, at=0, DUR=6500, el=0, last=null, paused=false, visible=false;
+    function show(i){
+      at=(i+n)%n; el=0;
+      [slides,imgs].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===at)})});
+      slides.forEach(function(e,k){if(k===at)e.removeAttribute('aria-hidden');else e.setAttribute('aria-hidden','true')});
+      tabs.forEach(function(e,k){e.classList.toggle('on',k===at);e.setAttribute('aria-current',k===at?'true':'false')});
+      now.textContent=pad(at+1); draw(0);
+    }
+    function draw(p){fill.style.width=((at+p)/n*100)+'%'}
+    function tick(ts){
+      if(last!==null&&visible&&!paused&&!reduce){el+=Math.min(ts-last,100); if(el>=DUR)show(at+1); else draw(el/DUR)}
+      last=ts; requestAnimationFrame(tick);
+    }
+    tabs.forEach(function(b,k){b.addEventListener('click',function(){show(k)})});
+    sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')paused=true});
+    sec.addEventListener('pointerleave',function(){paused=false});
+    sec.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();show(at+1)}
+      if(e.key==='ArrowLeft'){e.preventDefault();show(at-1)}
     });
-    [].forEach.call(pips.children,function(p,i){p.setAttribute('aria-current',i===at?'true':'false')});
-  }
-  function write(){
-    lab.querySelector('span').textContent=chapters[at].label;
-    cap.textContent=chapters[at].text; no.textContent=pad(at+1);
-  }
-  function go(i){
-    i=(i+n)%n; if(i===at) return; at=i; paint();
-    clearTimeout(timer);
-    if(reduce){write();return}
-    swaps.forEach(function(el){el.classList.add('out')});
-    timer=setTimeout(function(){write();swaps.forEach(function(el){el.classList.remove('out')})},320);
-  }
-  cards.forEach(function(c,k){c.addEventListener('click',function(){go(k)})});
-  $('storyPrev').addEventListener('click',function(){go(at-1)});
-  $('storyNext').addEventListener('click',function(){go(at+1)});
-  $('our-story').addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}
-    if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}
-  });
-  // swipe
-  var sx=null; var stack=$('stack');
-  stack.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  stack.addEventListener('touchend',function(e){
-    if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
-    if(Math.abs(dx)>40) go(at+(dx<0?1:-1));
-  });
-  paint();
+    var sx=null, md=sec.querySelector('.st-stage');
+    md.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    md.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){show(at+(dx<0?1:-1))}});
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.35}).observe(sec);
+    show(0); requestAnimationFrame(tick);
+  })();
 })();
 
   /* Partner With Us: choose a role */
