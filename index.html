@@ -942,7 +942,9 @@ section{scroll-margin-top:24px}
 .fw-map svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 .fw-map:hover,.fw-map:focus-visible{background:#0A4A3A;border-color:#0A4A3A}
 .fw-map:hover svg{transform:translate(2px,-2px)}
-.fw-brand img{display:block;width:clamp(150px,15vw,230px);height:auto}
+.fw-mark{width:clamp(170px,17vw,260px);container-type:inline-size}
+.fw-brand img{display:block;width:100%;height:auto}
+.fw-brand .fw-tag{margin:5cqw 0 0;font-family:var(--display);font-weight:400;font-variant-caps:small-caps;letter-spacing:.1em;font-size:5.24cqw;line-height:1;white-space:nowrap;color:var(--ivory)}
 .fw-brand p{margin:clamp(14px,1.6vw,22px) 0 0;font-size:clamp(14px,1.2vw,18px);line-height:1.4;color:rgba(251,246,240,.66)}
 .fw-h{font-family:var(--body);font-weight:500;font-size:clamp(15px,1.2vw,18px);letter-spacing:0;text-transform:none;margin:0 0 clamp(14px,1.6vw,24px)}
 .fw-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(13.5px,1.05vw,16px);line-height:1.35;color:rgba(251,246,240,.66)}
@@ -1322,8 +1324,10 @@ section{scroll-margin-top:24px}
       </div>
       <div class="fw-cols">
         <div class="fw-brand" data-reveal>
-          <img src="wordmark-tight.svg" width="2456" height="266" alt="Lumina">
-          <p>Honor The Land, Build The Legacy.</p>
+          <div class="fw-mark">
+            <img src="wordmark-tight.svg" width="2456" height="266" alt="Lumina">
+            <p class="fw-tag">Honor The Land, Build The Legacy</p>
+          </div>
           <div class="fw-office">
             <h2 class="fw-h">Lumina Office</h2>
             <p>Design and Build Studio<br>Bali, Indonesia</p>
