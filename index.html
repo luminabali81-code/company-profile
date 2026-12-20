@@ -803,30 +803,29 @@ section{scroll-margin-top:24px}
 /* What We Do: image + accordion */
 .wa .title{text-align:center;position:relative;padding-bottom:16px}
 .wa .title::after{left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent);width:72px}
-.wa-lead{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;text-align:center;margin:clamp(20px,2.2vw,32px) auto clamp(36px,4.2vw,64px);max-width:18em;text-wrap:balance}
+.wa-lead{font-family:var(--body);font-weight:500;font-size:clamp(24px,2.6vw,40px);line-height:1.18;letter-spacing:-.03em;text-align:center;margin:clamp(20px,2.2vw,32px) auto clamp(36px,4.2vw,64px);max-width:18em;text-wrap:balance}
 .wa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);align-items:center}
 .wa-media{position:relative;aspect-ratio:1/1;border-radius:clamp(14px,1.4vw,22px);overflow:hidden;background:var(--sheet)}
 .wa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
 .wa-img.on{opacity:1;transform:none}
 .wa-acc{display:grid;gap:clamp(8px,.8vw,12px)}
 .wa-item{background:var(--sheet);border-radius:12px;transition:background .3s}
-.wa-item:hover{background:color-mix(in srgb,var(--sheet) 80%,var(--gold))}
+.wa-item:hover{background:color-mix(in srgb,var(--sheet) 90%,var(--espresso))}
 .wa-item h3{margin:0;font:inherit}
 .wa-q{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:clamp(16px,1.5vw,22px) clamp(16px,1.6vw,24px);cursor:pointer;border-radius:12px}
-.wa-q:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wa-no{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums}
-.wa-t{font-family:var(--display);font-weight:500;font-size:clamp(14.5px,1.2vw,18px);letter-spacing:-.005em;color:var(--black);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.wa-t em{font-style:normal;font-family:var(--body);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:3px 8px}
+.wa-q:focus-visible{outline:2px solid var(--espresso);outline-offset:2px}
+.wa-no{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--espresso);opacity:.55;font-variant-numeric:tabular-nums}
+.wa-t{text-align:left;font-family:var(--body);font-weight:500;font-size:clamp(15px,1.25vw,18.5px);letter-spacing:-.015em;color:var(--black);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wa-t em{font-style:normal;font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--ivory);background:var(--espresso);border-radius:99px;padding:4px 10px;white-space:nowrap}
 .wa-x{position:relative;width:14px;height:14px;transition:transform .45s var(--ease)}
 .wa-x::before,.wa-x::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;background:var(--black);margin-top:-.75px}
 .wa-x::after{transform:rotate(90deg)}
 .wa-item.open .wa-x{transform:rotate(45deg)}
 .wa-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .wa-p > div{overflow:hidden}
-.wa-sig{display:block;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:0 clamp(16px,1.6vw,24px) 8px calc(clamp(16px,1.6vw,24px) + 29px)}
 .wa-item.open .wa-p{grid-template-rows:1fr}
 .wa-p p{margin:0;padding:0 clamp(16px,1.6vw,24px) clamp(18px,1.7vw,24px) calc(clamp(16px,1.6vw,24px) + 29px);font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.6;color:var(--muted);max-width:34em}
-@media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}.wa-media{aspect-ratio:4/3}.wa-p p,.wa-sig{padding-left:clamp(16px,1.6vw,24px)}}
+@media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}.wa-media{aspect-ratio:4/3}.wa-p p{padding-left:clamp(16px,1.6vw,24px)}}
 
 /* Our Story: milestone timeline */
 .st{position:relative;overflow:hidden;padding:clamp(48px,5.6vw,92px) clamp(20px,4vw,64px) clamp(32px,3.4vw,52px)}
@@ -998,7 +997,7 @@ section{scroll-margin-top:24px}
     <!-- 04 -->
     <section class="inner wa" id="what-we-do" data-step="What We Do">
       <h2 class="title" data-reveal>What We Do</h2>
-      <p class="wa-lead" data-reveal style="--d:.08s">Considered villas. Carefully delivered.</p>
+      <p class="wa-lead" data-reveal style="--d:.08s">Construction held to one standard, from the first survey to the final key.</p>
       <div class="wa-grid">
         <div class="wa-media" data-reveal="left">
           <img class="wa-img on" src="turnkey.webp" alt="" loading="lazy" data-i="0">
@@ -1009,16 +1008,16 @@ section{scroll-margin-top:24px}
         </div>
         <div class="wa-acc" id="waAcc" data-reveal="right">
           <div class="wa-item open">
-            <h3><button type="button" class="wa-q" id="waQ0" aria-expanded="true" aria-controls="waP0" data-i="0"><span class="wa-no">01</span><span class="wa-t">Turnkey Villa Construction</span><span class="wa-x" aria-hidden="true"></span></button></h3>
-            <div class="wa-p" id="waP0" role="region" aria-labelledby="waQ0"><div><span class="wa-sig">Signature service</span><p>One contract from ground-breaking to handover. We carry the structure, finishes and site so the villa arrives complete and ready to live in.</p></div></div>
+            <h3><button type="button" class="wa-q" id="waQ0" aria-expanded="true" aria-controls="waP0" data-i="0"><span class="wa-no">01</span><span class="wa-t">Turnkey Villa Construction<em>Signature</em></span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP0" role="region" aria-labelledby="waQ0"><div><p>One contract from ground-breaking to handover. We carry the structure, finishes and site so the villa arrives complete and ready to live in.</p></div></div>
           </div>
           <div class="wa-item">
             <h3><button type="button" class="wa-q" id="waQ1" aria-expanded="false" aria-controls="waP1" data-i="1"><span class="wa-no">02</span><span class="wa-t">Architectural Design</span><span class="wa-x" aria-hidden="true"></span></button></h3>
             <div class="wa-p" id="waP1" role="region" aria-labelledby="waQ1"><div><p>Drawings shaped by the site, the climate and the way the villa will be lived in.</p></div></div>
           </div>
           <div class="wa-item">
-            <h3><button type="button" class="wa-q" id="waQ2" aria-expanded="false" aria-controls="waP2" data-i="2"><span class="wa-no">03</span><span class="wa-t">Cost Planning &amp; BOQ Management</span><span class="wa-x" aria-hidden="true"></span></button></h3>
-            <div class="wa-p" id="waP2" role="region" aria-labelledby="waQ2"><div><span class="wa-sig">Signature service</span><p>A bill of quantities that itemises every material and trade, so the budget is known before work begins and tracked until it ends.</p></div></div>
+            <h3><button type="button" class="wa-q" id="waQ2" aria-expanded="false" aria-controls="waP2" data-i="2"><span class="wa-no">03</span><span class="wa-t">Cost Planning &amp; BOQ Management<em>Signature</em></span><span class="wa-x" aria-hidden="true"></span></button></h3>
+            <div class="wa-p" id="waP2" role="region" aria-labelledby="waQ2"><div><p>A bill of quantities that itemises every material and trade, so the budget is known before work begins and tracked until it ends.</p></div></div>
           </div>
           <div class="wa-item">
             <h3><button type="button" class="wa-q" id="waQ3" aria-expanded="false" aria-controls="waP3" data-i="3"><span class="wa-no">04</span><span class="wa-t">Project And Quality Management</span><span class="wa-x" aria-hidden="true"></span></button></h3>
