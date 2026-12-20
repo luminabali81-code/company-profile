@@ -283,7 +283,7 @@ section{scroll-margin-top:24px}
 .fp-pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .fp .title{position:absolute;left:50%;top:clamp(28px,5.5vh,60px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:3;padding-bottom:16px}
 .fp .title::after{left:50%;transform:translateX(-50%);width:72px;background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent)}
-.fp-head{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;text-align:center;font-family:"Times New Roman",Times,Georgia,serif;font-weight:400;font-size:clamp(38px,5.6vw,92px);line-height:1.02;letter-spacing:-.035em;color:var(--black);white-space:nowrap;z-index:1;will-change:transform,opacity}
+.fp-head{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;text-align:center;font-family:var(--body);font-weight:500;font-size:clamp(34px,4.8vw,80px);line-height:1.06;letter-spacing:-.045em;color:var(--black);white-space:nowrap;z-index:1;will-change:transform,opacity}
 .fp-it,.fp-slot{position:absolute;margin:0}
 .fp-it{z-index:2;cursor:default;will-change:transform,opacity;outline:none}
 .fp-it img,.fp-hero img{width:100%;height:100%;object-fit:cover;display:block}
@@ -305,13 +305,17 @@ section{scroll-margin-top:24px}
 .fp-hero:hover::after,.fp-hero:focus::after,.fp-hero.full::after{opacity:1}
 .fp-hero.full figcaption{padding:0 clamp(20px,5vw,96px) clamp(28px,6vh,64px)}
 .fp-hero.full figcaption em{display:block}
-.fp-hero.full figcaption b{font-family:"Times New Roman",Times,Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,76px);letter-spacing:-.03em;line-height:1}
+.fp-hero.full figcaption b{font-family:var(--body);font-weight:500;font-size:clamp(34px,4.6vw,76px);letter-spacing:-.03em;line-height:1}
 .fp-hero.full figcaption span{font-size:clamp(12px,1vw,15px);margin-top:6px}
+@keyframes fpFloat{0%,100%{translate:0 calc(var(--fl,1) * -9px)}50%{translate:0 calc(var(--fl,1) * 9px)}}
+.fp-it,.fp-hero{animation:fpFloat 9s ease-in-out infinite}
+.fp-it.a{animation-delay:-2s;animation-duration:10s}.fp-it.b{animation-delay:-6s;animation-duration:11s}.fp-it.c{animation-delay:-4s;animation-duration:9.5s}.fp-hero{animation-delay:-8s;animation-duration:10.5s}
+@media (prefers-reduced-motion:reduce){.fp-it,.fp-hero{animation:none}}
 .fp-hint{position:absolute;left:50%;bottom:clamp(18px,3.5vh,34px);transform:translateX(-50%);margin:0;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:1}
 @media (max-width:760px){
   .fp{height:260svh}
   .fp-hero{right:7%;bottom:12%;width:34vw}
-  .fp-head{font-size:clamp(34px,10.5vw,52px)}
+  .fp-head{font-size:clamp(30px,9vw,46px)}
   .fp-it.a{left:6%;top:13%;width:30vw}
   .fp-it.b{right:11%;top:17%;width:26vw}
   .fp-it.c{left:9%;bottom:10%;width:26vw}
@@ -1134,7 +1138,7 @@ section{scroll-margin-top:24px}
     <section class="fp" id="featured-projects" data-step="Featured Projects" aria-label="Featured projects">
       <div class="fp-pin" id="fpPin">
         <h2 class="title">Featured Projects</h2>
-        <p class="fp-head">Spaces Built To<br>Honor The Land</p>
+        <p class="fp-head">Honor The Land,<br>Build The Legacy</p>
         <figure class="fp-it a" tabindex="0"><img src="fp-2.webp" alt="Courtyard pool and rendered pergola lounge with tropical planting" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
         <figure class="fp-it b" tabindex="0"><img src="fp-3.webp" alt="Hand-cut limestone cladding above a dark window frame" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
         <figure class="fp-it c" tabindex="0"><img src="fp-4.webp" alt="Crew placing a precast concrete culvert beneath tall trees" loading="lazy"><figcaption><b>Project Name</b><span>Location, Bali</span></figcaption></figure>
@@ -1344,7 +1348,7 @@ section{scroll-margin-top:24px}
     function track(){q=false;if(!box)measure();
       var r=sec.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?Math.min(Math.max(-r.top/span,0),1):0;
       var e=ease(Math.min(Math.max((p-.12)/.7,0),1)),k=1-e;
-      hero.classList.add('js');var hs=hero.style;hs.top=(box.t*k).toFixed(1)+'px';hs.left=(box.l*k).toFixed(1)+'px';hs.right=(box.r*k).toFixed(1)+'px';hs.bottom=(box.b*k).toFixed(1)+'px';
+      hero.classList.add('js');var hs=hero.style;hs.top=(box.t*k).toFixed(1)+'px';hs.left=(box.l*k).toFixed(1)+'px';hs.right=(box.r*k).toFixed(1)+'px';hs.bottom=(box.b*k).toFixed(1)+'px';hs.setProperty('--fl',k.toFixed(3));
       hero.classList.toggle('full',e>.96);
       var o=Math.max(0,1-e*1.6);
       head.style.opacity=o.toFixed(3);ttl.style.opacity=o.toFixed(3);head.style.transform='translate(-50%,-50%) scale('+(1-.08*e).toFixed(3)+')';
