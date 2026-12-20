@@ -427,14 +427,14 @@
       "no": "04",
       "name": "Kaba Bridge",
       "sector": "Infrastructure",
-      "status": "TBC",
+      "status": "Ongoing",
       "year": "TBC",
       "location": "Kaba Kaba, Tabanan, Bali",
       "services": "Structural Works",
-      "summary": "A crossing built beneath the tree canopy to open the land beyond.",
+      "summary": "A concrete crossing set into a ravine in Kaba Kaba, built beneath old trees to open the land beyond.",
       "cover": {
-        "src": "fp-4.webp",
-        "alt": "Crew placing a precast concrete culvert beneath tall trees"
+        "src": "/bridge/crossing.webp",
+        "alt": "Concrete box culvert with cast wing walls and stone-pitched banks beneath tall trees in Kaba Kaba"
       },
       "stats": [
         {
@@ -466,99 +466,91 @@
         "area": "TBC",
         "year": "TBC",
         "services": "Structural Works",
-        "architect": "TBC"
+        "architect": "TBC",
+        "type": "Precast box culvert crossing",
+        "status": "Ongoing"
       },
       "cta": {
         "label": "Start a similar project",
         "href": "/#contact-us"
       },
-      "intro": "[Placeholder] What the bridge connects, who it serves and why it was needed.",
+      "intro": "Before a villa can be built, the land must be reached. In Kaba Kaba, the plot lay on the far side of a ravine with a stream at its base. The first structure on this land is therefore not a home but a crossing: a precast concrete box culvert with cast-in-place wing walls and stone-pitched banks.",
       "story": {
         "challenge": {
           "heading": "The challenge",
           "paragraphs": [
-            "[Placeholder] The watercourse, the trees and the access constraints.",
-            "[Placeholder] Structural requirements and seasonal water levels."
+            "Much of the best land in Bali sits across water. Rice terraces, subak channels and ravines divide one plot from the next, and a parcel that looks close on a map can be unreachable by a concrete truck. Access is the first structure, and everything built afterwards depends on it.",
+            "This crossing sits low in a ravine under mature trees. In the dry season the stream runs ankle-deep. In the wet season it runs hard and carries what it finds. The banks are steep, the working area is narrow, and there is little room for heavy plant."
           ]
         },
         "approach": {
           "heading": "Our approach",
           "paragraphs": [
-            "[Placeholder] How Lumina engineered and placed the crossing."
+            "We chose a structure that could be made elsewhere and placed quickly, then finished by hand where it meets the land. The less time a crew spends in a stream bed, the less the season can decide for us."
           ],
           "points": [
-            "[Placeholder] Key decision one.",
-            "[Placeholder] Key decision two.",
-            "[Placeholder] Key decision three."
+            "Precast box sections, so the time spent working in the stream bed is short.",
+            "Wing walls reinforced and cast in place, tying the culvert into each bank.",
+            "Banks pitched in stone to hold the slope when the water rises.",
+            "The old trees stay. The works were set out around them."
           ]
         },
-        "pullQuote": "[Placeholder] One line from the site team.",
+        "pullQuote": "Every legacy begins with a way in. We build that with the same care as the villa it leads to.",
         "feature": {
-          "src": "",
-          "alt": "Precast culvert being lowered into place",
-          "caption": "[Placeholder] Caption for the mid-story photograph.",
-          "placeholder": true
+          "src": "/bridge/briefing.webp",
+          "alt": "Site team in helmets and vests holding a briefing beside precast concrete sections",
+          "caption": "Site briefing beside the precast sections."
         },
         "outcome": {
-          "heading": "The outcome",
+          "heading": "Where it stands",
           "paragraphs": [
-            "[Placeholder] Completion result and what the crossing makes possible."
+            "The culvert is in place, the wing walls are cast and the banks are pitched in stone. Starter bars stand ready along the top for the works that follow.",
+            "When the crossing opens, the land beyond it becomes buildable. Materials, crews and, in time, the people who will live there will all arrive the same way."
           ]
         }
       },
       "gallery": {
         "eyebrow": "Gallery",
         "title": "From riverbed to roadway.",
-        "intro": "[Placeholder] Progress photography from first excavation to opening.",
+        "intro": "Photographed on site in Kaba Kaba during construction.",
         "highlight": {
           "value": "TBC",
           "label": "[Placeholder] One headline figure"
         },
         "images": [
           {
-            "src": "fp-4.webp",
-            "alt": "Crew placing a precast culvert",
-            "placeholder": false
+            "src": "/bridge/aerial.webp",
+            "alt": "Aerial view of the crew working on wing-wall formwork beside the culvert"
           },
           {
-            "src": "",
-            "alt": "Excavation and footing",
-            "placeholder": true
+            "src": "/bridge/ravine.webp",
+            "alt": "The culvert seen from the ravine floor beneath tall trees"
           },
           {
-            "src": "",
-            "alt": "Reinforcement",
-            "placeholder": true
+            "src": "/bridge/wing-wall.webp",
+            "alt": "Crew tying reinforcement inside wing-wall formwork while supervisors look on"
           },
           {
-            "src": "",
-            "alt": "Deck pour",
-            "placeholder": true
+            "src": "/bridge/rebar.webp",
+            "alt": "Close view of steel reinforcement being tied by hand"
           },
           {
-            "src": "",
-            "alt": "Finished crossing",
-            "placeholder": true
+            "src": "/bridge/site-talk.webp",
+            "alt": "Two members of the site team in helmets and vests in discussion"
           },
           {
-            "src": "",
-            "alt": "Aerial context",
-            "placeholder": true
+            "src": "/bridge/formwork.webp",
+            "alt": "Edge of the culvert and timber formwork against the sky"
           }
         ]
       },
-      "testimonial": {
-        "quote": "[Placeholder] Client words to be supplied after approval.",
-        "name": "TBC",
-        "role": "TBC",
-        "placeholder": true
-      },
+      "testimonial": null,
       "next": "rise-collection",
       "seo": {
         "title": "Kaba Bridge | Lumina Construction, Bali",
-        "description": "A crossing built beneath the tree canopy to open the land beyond."
+        "description": "A concrete crossing set into a ravine in Kaba Kaba, built beneath old trees to open the land beyond."
       },
-      "published": false
+      "published": true
     }
   ]
 }
