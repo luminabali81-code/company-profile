@@ -841,6 +841,20 @@ section{scroll-margin-top:24px}
   .hero .wordmark{margin-top:-30%}
 }
 
+/* Phone menu: grows out of the pill */
+@media (max-width:900px){
+  .menu-body{transform-origin:50% 100%}
+  .menu[open] > .menu-body{animation:mbIn .55s cubic-bezier(.2,.85,.25,1.04) both}
+  .menu[open] > .menu-body > *{animation:mbFade .4s ease .18s both}
+  .menu.closing > .menu-body{animation:mbOut .28s cubic-bezier(.5,0,.8,.4) both}
+  .menu.closing > .menu-body > *{animation:mbFadeOut .14s ease both}
+}
+@keyframes mbIn{from{opacity:0;scale:.34 .1;translate:0 40px;border-radius:60px}45%{opacity:1}to{opacity:1;scale:1;translate:0 0}}
+@keyframes mbOut{from{opacity:1;scale:1;translate:0 0}to{opacity:0;scale:.34 .1;translate:0 40px;border-radius:60px}}
+@keyframes mbFade{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes mbFadeOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.menu-body,.menu-body > *{animation:none!important}}
+
 /* Letter from the Director: tidy two-column read */
 .dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center;text-align:left}
 .dir-text{display:flex;flex-direction:column;gap:clamp(18px,2vw,28px);padding-top:clamp(4px,1vw,16px)}
@@ -1391,7 +1405,23 @@ section{scroll-margin-top:24px}
   var menu=$('menu');
   function syncMenu(){menu.open=!small.matches}
   syncMenu(); small.addEventListener('change',syncMenu);
-  menu.addEventListener('click',function(e){if(small.matches&&e.target.closest('a'))menu.open=false});
+  var still=window.matchMedia('(prefers-reduced-motion:reduce)'),closeT=0;
+  function shut(){
+    if(!menu.open||menu.classList.contains('closing'))return;
+    if(still.matches){menu.open=false;return}
+    menu.classList.add('closing');
+    closeT=setTimeout(function(){menu.open=false;menu.classList.remove('closing')},280);
+  }
+  menu.addEventListener('click',function(e){
+    if(!small.matches)return;
+    if(e.target.closest('summary')){
+      if(menu.classList.contains('closing')){e.preventDefault();clearTimeout(closeT);menu.classList.remove('closing');return}
+      if(menu.open){e.preventDefault();shut()}
+      return;
+    }
+    if(e.target.closest('a'))shut();
+  });
+  document.addEventListener('click',function(e){if(small.matches&&menu.open&&!e.target.closest('#side'))shut()});
 
   /* ── Step bar, built from the sections ── */
   var sections=[].slice.call(document.querySelectorAll('section[data-step]'));
