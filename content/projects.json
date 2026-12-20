@@ -1,0 +1,553 @@
+{
+  "_note": "Content source for the project case study pages at /projects/<slug>. Text starting with \"[Placeholder]\", any \"TBC\" value, and any image with \"placeholder\": true must be replaced before the page goes live.",
+  "projects": [
+    {
+      "slug": "rise-collection",
+      "no": "01",
+      "name": "Rise Collection",
+      "sector": "Residential",
+      "status": "Ongoing",
+      "year": "2026",
+      "location": "Uluwatu, Bali",
+      "services": "Turnkey Villa Construction",
+      "summary": "A row of arched villas, now rising on the hillside.",
+      "cover": {
+        "src": "fp-1.webp",
+        "alt": "Aerial view of a row of white arched villas under construction on a hillside"
+      },
+      "stats": [
+        {
+          "value": "10",
+          "unit": "",
+          "label": "Villas"
+        },
+        {
+          "value": "1.5",
+          "unit": "yr",
+          "label": "Build duration"
+        },
+        {
+          "value": "2027",
+          "unit": "",
+          "label": "Handover"
+        },
+        {
+          "value": "10",
+          "unit": "yr",
+          "label": "Structural warranty"
+        }
+      ],
+      "details": {
+        "no": "01",
+        "client": "TBC",
+        "location": "Uluwatu, Bali",
+        "sector": "Residential",
+        "area": "TBC",
+        "year": "2026",
+        "services": "Turnkey Villa Construction",
+        "architect": "TBC"
+      },
+      "cta": {
+        "label": "Start a similar project",
+        "href": "/#contact-us"
+      },
+      "intro": "Ten two-storey villas in a Mediterranean style with bohemian influences, in one- and two-bedroom layouts, each with a private pool.",
+      "story": {
+        "challenge": {
+          "heading": "The challenge",
+          "paragraphs": [
+            "[Placeholder] The hillside site: slope, access and ground conditions that shaped the build sequence.",
+            "[Placeholder] What the design asked of the structure, and where the risk sat."
+          ]
+        },
+        "approach": {
+          "heading": "Our approach",
+          "paragraphs": [
+            "[Placeholder] How Lumina planned the works around the land and the seasons."
+          ],
+          "points": [
+            "[Placeholder] Key decision one.",
+            "[Placeholder] Key decision two.",
+            "[Placeholder] Key decision three."
+          ]
+        },
+        "pullQuote": "[Placeholder] One line from the site team on how this project is being built.",
+        "feature": {
+          "src": "",
+          "alt": "Structural detail on site",
+          "caption": "[Placeholder] Caption for the mid-story photograph.",
+          "placeholder": true
+        },
+        "outcome": {
+          "heading": "The outcome",
+          "paragraphs": [
+            "[Placeholder] Current progress and the milestones ahead of the 2027 handover."
+          ]
+        }
+      },
+      "gallery": {
+        "eyebrow": "Gallery",
+        "title": "From the first cut to the final arch.",
+        "intro": "[Placeholder] Progress photography from ground-breaking to handover.",
+        "highlight": {
+          "value": "TBC",
+          "label": "[Placeholder] One headline figure"
+        },
+        "images": [
+          {
+            "src": "fp-1.webp",
+            "alt": "Aerial view of the villa row",
+            "placeholder": false
+          },
+          {
+            "src": "",
+            "alt": "Arched facade",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Structure in progress",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Pool works",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Interior volume",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Craftsmen on site",
+            "placeholder": true
+          }
+        ]
+      },
+      "testimonial": {
+        "quote": "[Placeholder] Client words to be supplied after approval.",
+        "name": "TBC",
+        "role": "TBC",
+        "placeholder": true
+      },
+      "next": "cascade-collection",
+      "seo": {
+        "title": "Rise Collection | Lumina Construction, Bali",
+        "description": "A row of arched villas, now rising on the hillside."
+      }
+    },
+    {
+      "slug": "cascade-collection",
+      "no": "02",
+      "name": "Cascade Collection",
+      "sector": "Residential",
+      "status": "TBC",
+      "year": "TBC",
+      "location": "Cepaka, Tabanan, Bali",
+      "services": "Turnkey Villa Construction",
+      "summary": "Single-level villas positioned to hold the rice field view.",
+      "cover": {
+        "src": "fp-2.webp",
+        "alt": "Courtyard pool and rendered pergola lounge with tropical planting"
+      },
+      "stats": [
+        {
+          "value": "TBC",
+          "unit": "",
+          "label": "Villas"
+        },
+        {
+          "value": "TBC",
+          "unit": "mo",
+          "label": "Ground-breaking to handover"
+        },
+        {
+          "value": "TBC",
+          "unit": "m²",
+          "label": "Built area"
+        },
+        {
+          "value": "10",
+          "unit": "yr",
+          "label": "Structural warranty"
+        }
+      ],
+      "details": {
+        "no": "02",
+        "client": "TBC",
+        "location": "Cepaka, Tabanan, Bali",
+        "sector": "Residential",
+        "area": "TBC",
+        "year": "TBC",
+        "services": "Turnkey Villa Construction",
+        "architect": "TBC"
+      },
+      "cta": {
+        "label": "Start a similar project",
+        "href": "/#contact-us"
+      },
+      "intro": "A collection of single-level villas in Cepaka, each placed to capture the surrounding rice fields.",
+      "story": {
+        "challenge": {
+          "heading": "The challenge",
+          "paragraphs": [
+            "[Placeholder] The land beside working rice fields: water, drainage and neighbours.",
+            "[Placeholder] What the design required of the build."
+          ]
+        },
+        "approach": {
+          "heading": "Our approach",
+          "paragraphs": [
+            "[Placeholder] How Lumina sequenced and controlled the works."
+          ],
+          "points": [
+            "[Placeholder] Key decision one.",
+            "[Placeholder] Key decision two.",
+            "[Placeholder] Key decision three."
+          ]
+        },
+        "pullQuote": "[Placeholder] One line from the site team.",
+        "feature": {
+          "src": "",
+          "alt": "Courtyard detail",
+          "caption": "[Placeholder] Caption for the mid-story photograph.",
+          "placeholder": true
+        },
+        "outcome": {
+          "heading": "The outcome",
+          "paragraphs": [
+            "[Placeholder] Handover result, warranty cover and how the villas perform today."
+          ]
+        }
+      },
+      "gallery": {
+        "eyebrow": "Gallery",
+        "title": "From the paddy edge to the pool court.",
+        "intro": "[Placeholder] Progress photography from ground-breaking to handover.",
+        "highlight": {
+          "value": "TBC",
+          "label": "[Placeholder] One headline figure"
+        },
+        "images": [
+          {
+            "src": "fp-2.webp",
+            "alt": "Courtyard pool and pergola lounge",
+            "placeholder": false
+          },
+          {
+            "src": "",
+            "alt": "Villa exterior to the rice fields",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Living space",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Bedroom",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Material detail",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Construction progress",
+            "placeholder": true
+          }
+        ]
+      },
+      "testimonial": {
+        "quote": "[Placeholder] Client words to be supplied after approval.",
+        "name": "TBC",
+        "role": "TBC",
+        "placeholder": true
+      },
+      "next": "kaba-villa",
+      "seo": {
+        "title": "Cascade Collection | Lumina Construction, Bali",
+        "description": "Single-level villas positioned to hold the rice field view."
+      }
+    },
+    {
+      "slug": "kaba-villa",
+      "no": "03",
+      "name": "Kaba Villa",
+      "sector": "Residential",
+      "status": "TBC",
+      "year": "TBC",
+      "location": "Kaba Kaba, Tabanan, Bali",
+      "services": "Turnkey Villa Construction",
+      "summary": "Single-level villas in hand-cut stone, each with a private rooftop terrace.",
+      "cover": {
+        "src": "fp-3.webp",
+        "alt": "Hand-cut limestone cladding above a dark window frame"
+      },
+      "stats": [
+        {
+          "value": "TBC",
+          "unit": "",
+          "label": "Villas"
+        },
+        {
+          "value": "TBC",
+          "unit": "mo",
+          "label": "Ground-breaking to handover"
+        },
+        {
+          "value": "TBC",
+          "unit": "m²",
+          "label": "Built area"
+        },
+        {
+          "value": "10",
+          "unit": "yr",
+          "label": "Structural warranty"
+        }
+      ],
+      "details": {
+        "no": "03",
+        "client": "TBC",
+        "location": "Kaba Kaba, Tabanan, Bali",
+        "sector": "Residential",
+        "area": "TBC",
+        "year": "TBC",
+        "services": "Turnkey Villa Construction",
+        "architect": "TBC"
+      },
+      "cta": {
+        "label": "Start a similar project",
+        "href": "/#contact-us"
+      },
+      "intro": "Single-level villas that bring Mediterranean design principles to a contemporary Bali setting, each with a private rooftop terrace for evenings and sunset views.",
+      "story": {
+        "challenge": {
+          "heading": "The challenge",
+          "paragraphs": [
+            "[Placeholder] The site in Kaba Kaba and what it asked of the foundations and access.",
+            "[Placeholder] Rooftop terraces and waterproofing: where the risk sat."
+          ]
+        },
+        "approach": {
+          "heading": "Our approach",
+          "paragraphs": [
+            "[Placeholder] How Lumina detailed and inspected the works."
+          ],
+          "points": [
+            "[Placeholder] Key decision one.",
+            "[Placeholder] Key decision two.",
+            "[Placeholder] Key decision three."
+          ]
+        },
+        "pullQuote": "[Placeholder] One line from the site team.",
+        "feature": {
+          "src": "",
+          "alt": "Limestone cladding detail",
+          "caption": "[Placeholder] Caption for the mid-story photograph.",
+          "placeholder": true
+        },
+        "outcome": {
+          "heading": "The outcome",
+          "paragraphs": [
+            "[Placeholder] Handover result, warranty cover and how the villas perform today."
+          ]
+        }
+      },
+      "gallery": {
+        "eyebrow": "Gallery",
+        "title": "From raw stone to rooftop terrace.",
+        "intro": "[Placeholder] Progress photography from ground-breaking to handover.",
+        "highlight": {
+          "value": "TBC",
+          "label": "[Placeholder] One headline figure"
+        },
+        "images": [
+          {
+            "src": "fp-3.webp",
+            "alt": "Hand-cut limestone cladding",
+            "placeholder": false
+          },
+          {
+            "src": "",
+            "alt": "Villa exterior",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Rooftop terrace",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Pool and garden",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Interior",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Construction progress",
+            "placeholder": true
+          }
+        ]
+      },
+      "testimonial": {
+        "quote": "[Placeholder] Client words to be supplied after approval.",
+        "name": "TBC",
+        "role": "TBC",
+        "placeholder": true
+      },
+      "next": "kaba-bridge",
+      "seo": {
+        "title": "Kaba Villa | Lumina Construction, Bali",
+        "description": "Single-level villas in hand-cut stone, each with a private rooftop terrace."
+      }
+    },
+    {
+      "slug": "kaba-bridge",
+      "no": "04",
+      "name": "Kaba Bridge",
+      "sector": "Infrastructure",
+      "status": "TBC",
+      "year": "TBC",
+      "location": "Kaba Kaba, Tabanan, Bali",
+      "services": "Structural Works",
+      "summary": "A crossing built beneath the tree canopy to open the land beyond.",
+      "cover": {
+        "src": "fp-4.webp",
+        "alt": "Crew placing a precast concrete culvert beneath tall trees"
+      },
+      "stats": [
+        {
+          "value": "TBC",
+          "unit": "m",
+          "label": "Span"
+        },
+        {
+          "value": "TBC",
+          "unit": "mo",
+          "label": "Build duration"
+        },
+        {
+          "value": "TBC",
+          "unit": "",
+          "label": "Precast units placed"
+        },
+        {
+          "value": "TBC",
+          "unit": "t",
+          "label": "Design load"
+        }
+      ],
+      "details": {
+        "no": "04",
+        "client": "TBC",
+        "location": "Kaba Kaba, Tabanan, Bali",
+        "sector": "Infrastructure",
+        "area": "TBC",
+        "year": "TBC",
+        "services": "Structural Works",
+        "architect": "TBC"
+      },
+      "cta": {
+        "label": "Start a similar project",
+        "href": "/#contact-us"
+      },
+      "intro": "[Placeholder] What the bridge connects, who it serves and why it was needed.",
+      "story": {
+        "challenge": {
+          "heading": "The challenge",
+          "paragraphs": [
+            "[Placeholder] The watercourse, the trees and the access constraints.",
+            "[Placeholder] Structural requirements and seasonal water levels."
+          ]
+        },
+        "approach": {
+          "heading": "Our approach",
+          "paragraphs": [
+            "[Placeholder] How Lumina engineered and placed the crossing."
+          ],
+          "points": [
+            "[Placeholder] Key decision one.",
+            "[Placeholder] Key decision two.",
+            "[Placeholder] Key decision three."
+          ]
+        },
+        "pullQuote": "[Placeholder] One line from the site team.",
+        "feature": {
+          "src": "",
+          "alt": "Precast culvert being lowered into place",
+          "caption": "[Placeholder] Caption for the mid-story photograph.",
+          "placeholder": true
+        },
+        "outcome": {
+          "heading": "The outcome",
+          "paragraphs": [
+            "[Placeholder] Completion result and what the crossing makes possible."
+          ]
+        }
+      },
+      "gallery": {
+        "eyebrow": "Gallery",
+        "title": "From riverbed to roadway.",
+        "intro": "[Placeholder] Progress photography from first excavation to opening.",
+        "highlight": {
+          "value": "TBC",
+          "label": "[Placeholder] One headline figure"
+        },
+        "images": [
+          {
+            "src": "fp-4.webp",
+            "alt": "Crew placing a precast culvert",
+            "placeholder": false
+          },
+          {
+            "src": "",
+            "alt": "Excavation and footing",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Reinforcement",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Deck pour",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Finished crossing",
+            "placeholder": true
+          },
+          {
+            "src": "",
+            "alt": "Aerial context",
+            "placeholder": true
+          }
+        ]
+      },
+      "testimonial": {
+        "quote": "[Placeholder] Client words to be supplied after approval.",
+        "name": "TBC",
+        "role": "TBC",
+        "placeholder": true
+      },
+      "next": "rise-collection",
+      "seo": {
+        "title": "Kaba Bridge | Lumina Construction, Bali",
+        "description": "A crossing built beneath the tree canopy to open the land beyond."
+      }
+    }
+  ]
+}
