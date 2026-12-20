@@ -322,12 +322,24 @@ section{scroll-margin-top:24px}
 .pw .title::after{left:50%;transform:translateX(-50%);width:72px;background:linear-gradient(90deg,transparent,var(--gold),var(--cognac),transparent)}
 .pw-h{font-family:var(--body);font-weight:500;font-size:clamp(28px,3.6vw,54px);line-height:1.12;letter-spacing:-.035em;margin:clamp(20px,2.6vw,36px) 0 0}
 .pw-p{font-size:clamp(13.5px,1.15vw,17px);line-height:1.55;max-width:30em;margin:clamp(14px,1.6vw,22px) 0 0;color:rgba(251,246,240,.86)}
-.pw-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,3vw,40px)}
+.pw-tabs{display:inline-flex;gap:6px;padding:6px;margin-top:clamp(22px,2.6vw,34px);border:1px solid rgba(251,246,240,.35);border-radius:999px;background:rgba(17,17,17,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pw-tab{appearance:none;border:0;background:none;color:var(--ivory);font-family:var(--body);font-size:clamp(13px,1vw,15px);font-weight:500;padding:11px 22px;border-radius:999px;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease)}
+.pw-tab:hover{background:#0A4A3A}
+.pw-tab.on{background:var(--ivory);color:var(--black)}
+.pw-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:center;text-align:left;width:min(100%,900px);margin-top:clamp(22px,2.8vw,38px);padding-top:clamp(22px,2.8vw,38px);border-top:1px solid rgba(251,246,240,.22)}
+.pw-panel.swap > *{animation:roleIn .55s var(--ease) both}
+.pw-panel.swap > *:last-child{animation-delay:.08s}
+.pw-copy h3{font-family:var(--body);font-weight:600;font-size:clamp(19px,1.9vw,28px);line-height:1.2;letter-spacing:-.02em;text-transform:none;color:var(--ivory)}
+.pw-copy p{font-size:clamp(13px,1.05vw,15.5px);line-height:1.6;margin:12px 0 clamp(16px,1.8vw,24px);color:rgba(251,246,240,.82)}
+.pw-points{list-style:none;margin:0;padding:0}
+.pw-points li{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(251,246,240,.22);font-size:clamp(13px,1.02vw,15.5px)}
+.pw-points li:last-child{border-bottom:1px solid rgba(251,246,240,.22)}
+.pw-points li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .pw-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--ivory);color:var(--black);font-family:var(--body);font-size:clamp(13px,1vw,15px);font-weight:500;text-decoration:none;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
 .pw-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
 .pw-btn:hover,.pw-btn:focus-visible{background:#0A4A3A;color:var(--ivory);transform:translateY(-2px)}
 .pw-btn:hover svg{transform:translateX(4px)}
-@media (max-width:640px){.pw-btns{flex-direction:column;width:100%;max-width:300px}.pw-btn{justify-content:space-between}.pw-h br{display:none}}
+@media (max-width:760px){.pw-panel{grid-template-columns:minmax(0,1fr)}.pw-h br{display:none}.pw-tab{padding:10px 16px}}
 
 /* Featured projects: scattered gallery, scroll opens the latest project */
 .fp{position:relative;margin:0;height:300svh;background:var(--ivory)}
@@ -1260,11 +1272,19 @@ section{scroll-margin-top:24px}
         <div class="pw-in">
           <h2 class="title">Partner With Us</h2>
           <p class="pw-h">Which seat do you take <br>at the table?</p>
-          <p class="pw-p">Tell us who you are. We will open the conversation on WhatsApp, with your message already written.</p>
-          <div class="pw-btns">
-            <a class="pw-btn" href="https://wa.me/6282310009942?text=Hello%20Lumina%2C%20I%20am%20an%20architect.%20I%20have%20a%20villa%20design%20for%20Bali%20and%20would%20like%20to%20discuss%20having%20Lumina%20build%20it%20to%20my%20drawings%20and%20specification.%20Could%20we%20arrange%20a%20time%20to%20review%20the%20drawings%20together%3F" target="_blank" rel="noopener">I am an Architect <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="pw-btn" href="https://wa.me/6281912345386?text=Hello%20Lumina%2C%20I%20am%20a%20vendor.%20I%20would%20like%20to%20introduce%20our%20products%20and%20services%20and%20learn%20how%20to%20register%20as%20a%20Lumina%20supplier.%20Who%20may%20I%20send%20our%20company%20profile%20and%20price%20list%20to%3F" target="_blank" rel="noopener">I am a Vendor <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="pw-btn" href="https://wa.me/6282310009942?text=Hello%20Lumina%2C%20I%20am%20planning%20to%20build%20a%20villa%20in%20Bali.%20I%20would%20like%20to%20discuss%20design%2C%20cost%20planning%20and%20construction%20with%20your%20team.%20Could%20we%20arrange%20a%20consultation%3F" target="_blank" rel="noopener">I am a Client <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="pw-p">Choose your role and see what building with Lumina looks like from where you stand.</p>
+          <div class="pw-tabs" role="tablist" aria-label="Choose your role">
+            <button type="button" class="pw-tab on" role="tab" id="pw-architect" aria-selected="true" aria-controls="pwPanel" data-role="architect">Architect</button>
+            <button type="button" class="pw-tab" role="tab" id="pw-vendor" aria-selected="false" aria-controls="pwPanel" data-role="vendor" tabindex="-1">Vendor</button>
+            <button type="button" class="pw-tab" role="tab" id="pw-client" aria-selected="false" aria-controls="pwPanel" data-role="client" tabindex="-1">Client</button>
+          </div>
+          <div class="pw-panel" id="pwPanel" role="tabpanel" aria-labelledby="pw-architect">
+            <div class="pw-copy">
+              <h3 id="pwHead"></h3>
+              <p id="pwText"></p>
+              <a class="pw-btn" id="pwCta" href="#contact-us" target="_blank" rel="noopener">Tell Lumina <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <ul class="pw-points" id="pwPoints"></ul>
           </div>
         </div>
       </div>
@@ -1559,25 +1579,25 @@ section{scroll-margin-top:24px}
   })();
 })();
 
-  /* Partner With Us: choose a role */
+  /* Partner With Us: choose a role, then open WhatsApp */
   (function(){
     var data={
-      architect:{h:'Your drawings, built as drawn.',t:'We read the design before we price it, and we build to the specification you set. Where the site raises a question, we bring it to you first.',c:'Share your drawings',p:['Drawings reviewed in detail before pricing','A full BOQ measured against your specification','Progress and records visible on our client portal']},
-      vendor:{h:'A site that knows what it needs from you.',t:'We work from a measured BOQ and a clear programme, so the scope, the quantity and the standard are stated before you quote.',c:'Introduce your company',p:['Scope and quantities defined by the BOQ','Programme shared ahead of each stage','Quality standards stated at the outset']},
-      client:{h:'One accountable team, from land to handover.',t:'Design, cost and construction sit under one roof. You follow every stage online, and the finished villa is covered long after the keys are yours.',c:'Start your project',p:['Turnkey villa construction under one contract','Live project monitoring on our client portal','10-year structural and 5-year waterproofing warranty']}
+      architect:{n:'6282310009942',h:'Your drawings, built as drawn.',t:'We read the design before we price it, and we build to the specification you set. Where the site raises a question, we bring it to you first.',p:['Buildability and detail review before pricing','A full BOQ measured against your specification','Progress records you can share with your client'],m:'Hello Lumina, I am an architect. I have a villa design for Bali and would like to discuss having Lumina build it to my drawings and specification. Could we arrange a time to review the drawings together?'},
+      vendor:{n:'6281912345386',h:'A site that knows what it needs from you.',t:'We work from a measured BOQ and a clear programme, so the scope, the quantity and the standard are stated before you quote.',p:['Scope and quantities defined by the BOQ','Programme shared ahead of each stage','Quality standards stated at the outset'],m:'Hello Lumina, I am a vendor. I would like to introduce our products and services and learn how to register as a Lumina supplier. Who may I send our company profile and price list to?'},
+      client:{n:'6282310009942',h:'One accountable team, from land to handover.',t:'Design, cost and construction sit under one roof. You follow every stage online, and the finished villa is covered long after the keys are yours.',p:['Turnkey villa construction under one contract','Live project monitoring on our client portal','10-year structural and 5-year waterproofing warranty'],m:'Hello Lumina, I am planning to build a villa in Bali. I would like to discuss design, cost planning and construction with your team. Could we arrange a consultation?'}
     };
-    var tabs=[].slice.call(document.querySelectorAll('.role')),panel=document.getElementById('rolePanel');
+    var tabs=[].slice.call(document.querySelectorAll('.pw-tab')),panel=document.getElementById('pwPanel');
     if(!tabs.length||!panel)return;
-    function pick(tab,focus){
+    function pick(tab,focus,quiet){
       var d=data[tab.getAttribute('data-role')];
       tabs.forEach(function(t){var on=t===tab;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
-      document.getElementById('roleHead').textContent=d.h;
-      document.getElementById('roleText').textContent=d.t;
-      document.getElementById('roleCta').firstChild.nodeValue=d.c+' ';
-      var ol=document.getElementById('rolePoints');ol.textContent='';
-      d.p.forEach(function(x){var li=document.createElement('li');li.textContent=x;ol.appendChild(li)});
+      document.getElementById('pwHead').textContent=d.h;
+      document.getElementById('pwText').textContent=d.t;
+      document.getElementById('pwCta').href='https://wa.me/'+d.n+'?text='+encodeURIComponent(d.m);
+      var ul=document.getElementById('pwPoints');ul.textContent='';
+      d.p.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
       panel.setAttribute('aria-labelledby',tab.id);
-      panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
+      if(!quiet){panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap')}
       if(focus)tab.focus();
     }
     tabs.forEach(function(t,i){
@@ -1587,6 +1607,7 @@ section{scroll-margin-top:24px}
         if(n===null)return;e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length],true);
       });
     });
+    pick(tabs[0],false,true);
   })();
 
   /* What We Do accordion */
