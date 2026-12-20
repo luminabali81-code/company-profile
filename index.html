@@ -252,7 +252,7 @@ section{scroll-margin-top:24px}
 .tile{position:relative;width:var(--t);height:var(--t);padding:0;border-radius:28%;animation:bob var(--dur,6s) ease-in-out var(--dl,0s) infinite;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s,background .3s}
 .tile:nth-child(3n+2){left:calc(var(--t) / 2 + var(--g) / 2)}
 @keyframes bob{0%,100%{translate:0 -6px}50%{translate:0 7px}}
-.tile.person{border:2px solid #fff;background:#cfd3d8;overflow:hidden;cursor:pointer;box-shadow:0 10px 26px rgba(26,20,16,.14)}
+.tile.person{border:0;background:#cfd3d8;overflow:hidden;cursor:pointer;box-shadow:0 10px 26px rgba(26,20,16,.14)}
 .tile.person img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s var(--ease)}
 .tile.person:hover,.tile.person:focus-visible{transform:scale(1.08);z-index:3;border-color:var(--gold);box-shadow:0 18px 40px rgba(26,20,16,.28)}
 .tile.person:hover img,.tile.person:focus-visible img{filter:none;transform:scale(1.06)}
@@ -612,7 +612,7 @@ section{scroll-margin-top:24px}
 
 /* Craft and People: colour by default, black stroke and soft white glow on hover */
 .tile.person img{filter:none}
-.tile.person:hover,.tile.person:focus-visible{border-color:var(--black);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 0 34px 10px rgba(255,255,255,.75),0 16px 36px rgba(26,20,16,.18)}
+.tile.person:hover,.tile.person:focus-visible{border-color:var(--black);box-shadow:0 0 34px 10px rgba(255,255,255,.75),0 16px 36px rgba(26,20,16,.18)}
 
 /* How We Build: stage name large in emerald, number as the small label */
 .timeline h3.n{font-family:var(--body);font-weight:700;text-transform:none;font-size:clamp(28px,3.9vw,62px);line-height:1;letter-spacing:-.04em;color:rgba(26,20,16,.16);text-wrap:balance;transition:color .6s,text-shadow .6s}
@@ -758,6 +758,8 @@ section{scroll-margin-top:24px}
 .bs-media{position:relative;min-height:0}
 .bs-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;border-radius:clamp(14px,1.4vw,22px);background:var(--sheet);border:1px dashed color-mix(in srgb,var(--black) 22%,transparent);color:var(--muted);font-family:var(--body);text-align:center;padding:20px;opacity:0;transform:scale(.985);transition:opacity .6s var(--ease),transform .8s var(--ease)}
 .bs-ph.on{opacity:1;transform:none}
+.bs-ph.img{display:block;padding:0;border:0;overflow:hidden;background:#1A1410}
+.bs-ph.img img{width:100%;height:100%;object-fit:cover;display:block}
 .bs-ph svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
 .bs-ph span{font-size:13px;letter-spacing:.02em}
 .bs-ph b{font-weight:600;font-size:14px;color:var(--black)}
@@ -1062,12 +1064,12 @@ section{scroll-margin-top:24px}
             <li class="bs-item"><h3>Hand over</h3><p>The villa is delivered complete, with a 10-year structural and 5-year waterproofing warranty.</p></li>
           </ol>
           <div class="bs-media" id="bsMedia" aria-hidden="true">
-            <div class="bs-ph on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 01 &middot; Read the site</b></div>
-            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 02 &middot; Design</b></div>
-            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 03 &middot; Cost plan and BOQ</b></div>
-            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 04 &middot; Build</b></div>
-            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 05 &middot; Inspect and document</b></div>
-            <div class="bs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 17.5l5-4.5 4 3.2 3-2.4 5 3.9"/></svg><span>Image placeholder</span><b>Stage 06 &middot; Hand over</b></div>
+            <div class="bs-ph img on"><img src="bs-1.webp" alt="Two people review drawings on an open site among coconut palms." loading="lazy" style="object-position:50% 55%"></div>
+            <div class="bs-ph img"><img src="bs-2.webp" alt="A villa floor plan open in CAD on a studio monitor." loading="lazy" style="object-position:55% 50%"></div>
+            <div class="bs-ph img"><img src="bs-3.webp" alt="A material takeoff checklist beside a tablet showing a 3D building model." loading="lazy" style="object-position:50% 50%"></div>
+            <div class="bs-ph img"><img src="bs-4.webp" alt="A builder ties reinforcing bars against formwork." loading="lazy" style="object-position:50% 45%"></div>
+            <div class="bs-ph img"><img src="bs-5.webp" alt="Supervisors in hard hats watch the crew fix rebar on a retaining wall." loading="lazy" style="object-position:50% 50%"></div>
+            <div class="bs-ph img"><img src="bs-6.webp" alt="Keys and signed documents on a table at handover." loading="lazy" style="object-position:50% 50%"></div>
           </div>
         </div>
       </div>
@@ -1313,7 +1315,7 @@ section{scroll-margin-top:24px}
     luke:['Luke Andonopoulos','Director'], lyka:['Lyka','Executive Assistant'],
     mike:['Mike','Head of Construction'], eko:['Eko','Head of Operations'], naufal:['Naufal','Project Manager'], aldo:['Aldo','Project Manager'],
     midly:['Midly','Project Coordinator'], malida:['Malida','Project Administration'],
-    gio:['Gio','Site Supervisor'], elo:['Elo','Site Supervisor'], dewa:['Dewa','Site Supervisor'], pande:['Pande','Site Supervisor'],
+    gio:['Gio','Site Supervisor'], dewa:['Dewa','Site Supervisor'], pande:['Pande','Site Supervisor'],
     rian:['Rian','Architect'], galih:['Galih','Drafter'], esron:['Esron','MEP Engineer'], egar:['Egar','Quantity Surveyor'],
     dayu:['Dayu','Head of Finance'], anggi:['Anggi','Accounting Admin'], widya:['Widya','Purchasing Officer'], nada:['Nada','Purchasing Officer'],
     flo:['Flo','HR and GA'], amy:['Amy','Head of Marketing and Partnership']
@@ -1322,7 +1324,7 @@ section{scroll-margin-top:24px}
   var cols=[
     ['_','luke','_'],['lyka','L','mike'],['amy','dayu','eko'],['_','naufal','rian'],
     ['aldo','flo','L'],['midly','_','egar'],['L','galih','malida'],['gio','esron','_'],
-    ['_','anggi','elo'],['widya','L','dewa'],['nada','pande','_'],['_','_','_']
+    ['_','anggi','_'],['widya','L','dewa'],['nada','pande','_'],['_','_','_']
   ];
   var hive=$('hive'), rail=$('teamRail'), pill=$('whoPill'), k=0;
   cols.forEach(function(col){col.forEach(function(id){
