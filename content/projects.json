@@ -285,20 +285,25 @@
       "no": "03",
       "name": "Kaba Villa",
       "sector": "Residential",
-      "status": "TBC",
+      "status": "Completed",
       "year": "TBC",
       "location": "Kaba Kaba, Tabanan, Bali",
       "services": "Turnkey Villa Construction",
-      "summary": "Single-level villas in hand-cut stone, each with a private rooftop terrace.",
+      "summary": "A home of hand-laid limestone and warm render in Kaba Kaba, built to settle into its garden and stay sound through every rainy season.",
       "cover": {
-        "src": "fp-3.webp",
-        "alt": "Hand-cut limestone cladding above a dark window frame"
+        "src": "/kaba/cover.webp",
+        "alt": "Limestone bedroom pavilion with black-framed sliding glass beside the pool"
       },
       "stats": [
         {
-          "value": "TBC",
-          "unit": "",
-          "label": "Villas"
+          "value": "10",
+          "unit": "yr",
+          "label": "Structural warranty"
+        },
+        {
+          "value": "5",
+          "unit": "yr",
+          "label": "Waterproofing warranty"
         },
         {
           "value": "TBC",
@@ -309,19 +314,16 @@
           "value": "TBC",
           "unit": "m²",
           "label": "Built area"
-        },
-        {
-          "value": "10",
-          "unit": "yr",
-          "label": "Structural warranty"
         }
       ],
       "details": {
         "no": "03",
-        "client": "TBC",
+        "client": "Private client",
         "location": "Kaba Kaba, Tabanan, Bali",
         "sector": "Residential",
+        "type": "Private villa with pool",
         "area": "TBC",
+        "status": "Completed",
         "year": "TBC",
         "services": "Turnkey Villa Construction",
         "architect": "TBC"
@@ -330,93 +332,95 @@
         "label": "Start a similar project",
         "href": "/#contact-us"
       },
-      "intro": "Single-level villas that bring Mediterranean design principles to a contemporary Bali setting, each with a private rooftop terrace for evenings and sunset views.",
+      "intro": "A private villa in Kaba Kaba, Tabanan: a two-storey main house and a stone bedroom pavilion gathered around a pool, in hand-laid limestone, warm render and weathered timber.",
       "story": {
         "challenge": {
           "heading": "The challenge",
           "paragraphs": [
-            "[Placeholder] The site in Kaba Kaba and what it asked of the foundations and access.",
-            "[Placeholder] Rooftop terraces and waterproofing: where the risk sat."
+            "Kaba Kaba is green for a reason. The air is humid, the rains are long, and anything that can grow, will. A villa here is not judged on handover day. It is judged after its second rainy season, when stains, leaks and cracks have had time to appear.",
+            "This design leaves a builder nowhere to hide. Planters sit above the living rooms. Glass runs from floor to ceiling in slim black frames. The sofa, the stair and the basin are cast in place, part of the building itself. Each is a detail that either holds for decades or fails within months."
           ]
         },
         "approach": {
           "heading": "Our approach",
           "paragraphs": [
-            "[Placeholder] How Lumina detailed and inspected the works."
+            "We treated water as the first client. Wherever it could sit, we gave it somewhere to go, and we proved it before anything was closed up."
           ],
           "points": [
-            "[Placeholder] Key decision one.",
-            "[Placeholder] Key decision two.",
-            "[Placeholder] Key decision three."
+            "Upper-floor planters are lined, drained and water-tested before soil and planting go in.",
+            "Limestone is cut and laid by hand, piece by piece, so the wall sheds rain and never needs paint.",
+            "Seating, stairs and vanities are cast with the structure, leaving no joints to open as the house settles.",
+            "Openings are set out before the stone goes up, so the sliding doors run true and stone meets frame cleanly."
           ]
         },
-        "pullQuote": "[Placeholder] One line from the site team.",
+        "pullQuote": "A villa in Bali is not finished at handover. It is finished when the garden has grown in and nothing has moved.",
         "feature": {
-          "src": "",
-          "alt": "Limestone cladding detail",
-          "caption": "[Placeholder] Caption for the mid-story photograph.",
-          "placeholder": true
+          "src": "/kaba/stair.webp",
+          "alt": "Cast steps beside a hand-laid limestone wall and a window to a planted lightwell",
+          "caption": "Cast steps and hand-laid limestone meet at a window to the planted lightwell."
         },
         "outcome": {
           "heading": "The outcome",
           "paragraphs": [
-            "[Placeholder] Handover result, warranty cover and how the villas perform today."
+            "The villa is lived in today. Greenery falls from the upper planters across the render, bougainvillea has reached the stone, and the timber gate has silvered in the sun. The house has settled into its garden, as intended.",
+            "Kaba Villa is covered by Lumina’s 10-year structural warranty and 5-year waterproofing warranty. Both stay with the property if it is ever sold."
           ]
         }
       },
       "gallery": {
         "eyebrow": "Gallery",
-        "title": "From raw stone to rooftop terrace.",
-        "intro": "[Placeholder] Progress photography from ground-breaking to handover.",
+        "title": "Stone, render and afternoon light.",
+        "intro": "Photographed at the completed villa in Kaba Kaba.",
         "highlight": {
           "value": "TBC",
-          "label": "[Placeholder] One headline figure"
+          "label": "TBC"
         },
         "images": [
           {
-            "src": "fp-3.webp",
-            "alt": "Hand-cut limestone cladding",
-            "placeholder": false
+            "src": "/kaba/facade.webp",
+            "alt": "Main house with greenery falling from an upper planter beside a limestone wall"
           },
           {
-            "src": "",
-            "alt": "Villa exterior",
-            "placeholder": true
+            "src": "/kaba/pool.webp",
+            "alt": "Pool with in-water loungers and a shaded seating corner"
           },
           {
-            "src": "",
-            "alt": "Rooftop terrace",
-            "placeholder": true
+            "src": "/kaba/gate.webp",
+            "alt": "Weathered timber gate with bougainvillea and a stepping-stone path"
           },
           {
-            "src": "",
-            "alt": "Pool and garden",
-            "placeholder": true
+            "src": "/kaba/limestone-column.webp",
+            "alt": "Hand-laid limestone beside sheer curtains"
           },
           {
-            "src": "",
-            "alt": "Interior",
-            "placeholder": true
+            "src": "/kaba/threshold.webp",
+            "alt": "A dog at the sliding door looking out to the garden"
           },
           {
-            "src": "",
-            "alt": "Construction progress",
-            "placeholder": true
+            "src": "/kaba/basin.webp",
+            "alt": "Cast basin and concrete pendant lights in warm light"
+          },
+          {
+            "src": "/kaba/pergola.webp",
+            "alt": "Roofline and planter seen from under a reed pergola"
+          },
+          {
+            "src": "/kaba/sofa.webp",
+            "alt": "Built-in sofa in afternoon sun"
+          },
+          {
+            "src": "/kaba/soffit.webp",
+            "alt": "Limestone cladding meeting a window head"
           }
         ]
       },
-      "testimonial": {
-        "quote": "[Placeholder] Client words to be supplied after approval.",
-        "name": "TBC",
-        "role": "TBC",
-        "placeholder": true
-      },
+      "testimonial": null,
       "next": "kaba-bridge",
       "seo": {
         "title": "Kaba Villa | Lumina Construction, Bali",
-        "description": "Single-level villas in hand-cut stone, each with a private rooftop terrace."
+        "description": "A home of hand-laid limestone and warm render in Kaba Kaba, built to settle into its garden and stay sound through every rainy season."
       },
-      "published": false
+      "published": true
     },
     {
       "slug": "kaba-bridge",
