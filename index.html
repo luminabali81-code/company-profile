@@ -341,7 +341,7 @@ section{scroll-margin-top:24px}
 .pw-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
 .pw-btn:hover,.pw-btn:focus-visible{background:#0A4A3A;color:var(--ivory);transform:translateY(-2px)}
 .pw-btn:hover svg{transform:translateX(4px)}
-@media (max-width:760px){.pw-panel{grid-template-columns:minmax(0,1fr)}.pw-h br{display:none}.pw-tab{padding:10px 16px}}
+@media (max-width:760px){.pw-panel{grid-template-columns:minmax(0,1fr)}.pw-h br{display:none}.pw-tabs{gap:2px;padding:5px}.pw-tab{padding:10px 11px;font-size:12.5px}}
 
 /* Featured projects: scattered gallery, scroll opens the latest project */
 .fp{position:relative;margin:0;height:300svh;background:var(--ivory)}
@@ -1277,6 +1277,7 @@ section{scroll-margin-top:24px}
           <p class="pw-p">Choose your role and see what building with Lumina looks like from where you stand.</p>
           <div class="pw-tabs" role="tablist" aria-label="Choose your role">
             <button type="button" class="pw-tab on" role="tab" id="pw-architect" aria-selected="true" aria-controls="pwPanel" data-role="architect">Architect</button>
+            <button type="button" class="pw-tab" role="tab" id="pw-developer" aria-selected="false" aria-controls="pwPanel" data-role="developer" tabindex="-1">Developer</button>
             <button type="button" class="pw-tab" role="tab" id="pw-vendor" aria-selected="false" aria-controls="pwPanel" data-role="vendor" tabindex="-1">Vendor</button>
             <button type="button" class="pw-tab" role="tab" id="pw-client" aria-selected="false" aria-controls="pwPanel" data-role="client" tabindex="-1">Client</button>
           </div>
@@ -1584,6 +1585,7 @@ section{scroll-margin-top:24px}
   (function(){
     var data={
       architect:{n:'6282310009942',h:'Your drawings, built as drawn.',t:'We read the design before we price it, and we build to the specification you set. Where the site raises a question, we bring it to you first.',p:['Buildability and detail review before pricing','A full BOQ measured against your specification','Progress records you can share with your client'],m:'Hello Lumina, I am an architect. I have a villa design for Bali and would like to discuss having Lumina build it to my drawings and specification. Could we arrange a time to review the drawings together?'},
+      developer:{n:'6282310009942',h:'One standard across every unit.',t:'A development is judged by its weakest villa. We fix the cost and the programme before work begins, and we report each stage in a form you can pass to your investors.',p:['Multi-unit construction under one programme','Cost plan and BOQ agreed before work begins','Stage reports ready to share with investors'],m:'Hello Lumina, I am a property developer. I am planning a villa development in Bali and would like to discuss construction, cost planning and timelines with your team. Could we arrange a meeting?'},
       vendor:{n:'6281912345386',h:'A site that knows what it needs from you.',t:'We work from a measured BOQ and a clear programme, so the scope, the quantity and the standard are stated before you quote.',p:['Scope and quantities defined by the BOQ','Programme shared ahead of each stage','Quality standards stated at the outset'],m:'Hello Lumina, I am a vendor. I would like to introduce our products and services and learn how to register as a Lumina supplier. Who may I send our company profile and price list to?'},
       client:{n:'6282310009942',h:'One accountable team, from land to handover.',t:'Design, cost and construction sit under one roof. You follow every stage online, and the finished villa is covered long after the keys are yours.',p:['Turnkey villa construction under one contract','Live project monitoring on our client portal','10-year structural and 5-year waterproofing warranty'],m:'Hello Lumina, I am planning to build a villa in Bali. I would like to discuss design, cost planning and construction with your team. Could we arrange a consultation?'}
     };
