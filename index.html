@@ -55,7 +55,7 @@
   --mx:var(--pad);
   --cognac:color-mix(in srgb,var(--gold) 52%,var(--espresso));
   --dotg:linear-gradient(160deg,var(--gold),var(--cognac));
-  --glow:0 0 22px rgba(198,163,99,.42);
+  --glow:0 0 22px rgba(198,163,99,.2);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -1005,6 +1005,14 @@ section{scroll-margin-top:24px}
 .wa-p > div{overflow:hidden}
 .wa-item.open .wa-p{grid-template-rows:1fr}
 .wa-p p{margin:0;padding:0 clamp(16px,1.6vw,24px) clamp(18px,1.7vw,24px) calc(clamp(16px,1.6vw,24px) + 29px);font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.6;color:var(--muted);max-width:34em}
+.wa-item{background:var(--espresso)}
+.wa-item:hover{background:color-mix(in srgb,var(--espresso) 88%,var(--ivory))}
+.wa-q:focus-visible{outline-color:var(--gold)}
+.wa-no{color:var(--ivory)}
+.wa-t{color:var(--ivory)}
+.wa-t em{color:var(--espresso);background:var(--ivory)}
+.wa-x::before,.wa-x::after{background:var(--ivory)}
+.wa-p p{color:rgba(251,246,240,.68)}
 @media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}.wa-media{aspect-ratio:4/3}.wa-p p{padding-left:clamp(16px,1.6vw,24px)}}
 
 /* Our Story: full-bleed pinned milestone timeline */
