@@ -140,7 +140,11 @@
         "title": "Rise Collection | Lumina Construction, Bali",
         "description": "Ten arched villas on a limestone ridge in Uluwatu, built to stand against sun, salt and monsoon."
       },
-      "published": true
+      "published": true,
+      "film": {
+        "src": "/film/rise.mp4",
+        "poster": "/film/rise.webp"
+      }
     },
     {
       "slug": "cascade-collection",
@@ -282,7 +286,11 @@
         "title": "Cascade Collection | Lumina Construction, Bali",
         "description": "Single-level villas stepping down a slope in Cepaka, each with a roof terrace that holds the rice field view."
       },
-      "published": true
+      "published": true,
+      "film": {
+        "src": "/film/cascade.mp4",
+        "poster": "/film/cascade.webp"
+      }
     },
     {
       "slug": "kaba-villa",
@@ -424,7 +432,11 @@
         "title": "Kaba Villa | Lumina Construction, Bali",
         "description": "A home of hand-laid limestone and warm render in Kaba Kaba, built to settle into its garden and stay sound through every rainy season."
       },
-      "published": true
+      "published": true,
+      "film": {
+        "src": "/film/kaba.mp4",
+        "poster": "/film/kaba.webp"
+      }
     },
     {
       "slug": "kaba-bridge",
@@ -554,7 +566,11 @@
         "title": "Kaba Bridge | Lumina Construction, Bali",
         "description": "The first 4 m by 4 m box culvert in Bali, sized so the stream beneath it keeps its full course in every season."
       },
-      "published": true
+      "published": true,
+      "film": {
+        "src": "/film/bridge.mp4",
+        "poster": "/film/bridge.webp"
+      }
     }
   ]
 }
