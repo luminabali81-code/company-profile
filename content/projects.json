@@ -435,16 +435,27 @@
       "year": "TBC",
       "location": "Kaba Kaba, Tabanan, Bali",
       "services": "Structural Works",
-      "summary": "A concrete crossing set into a ravine in Kaba Kaba, built beneath old trees to open the land beyond.",
+      "summary": "The first 4 m by 4 m box culvert in Bali, sized so the stream beneath it keeps its full course in every season.",
       "cover": {
         "src": "/bridge/crossing.webp",
-        "alt": "Concrete box culvert with cast wing walls and stone-pitched banks beneath tall trees in Kaba Kaba"
+        "alt": "Concrete box culvert with cast wing walls and stone-pitched banks beneath tall trees in Kaba Kaba",
+        "video": {
+          "embed": "https://www.instagram.com/reel/Dc77ZA1zeMG/embed/",
+          "href": "https://www.instagram.com/reel/Dc77ZA1zeMG/",
+          "label": "Kaba Bridge site film",
+          "src": ""
+        }
       },
       "stats": [
         {
-          "value": "TBC",
+          "value": "4 × 4",
           "unit": "m",
-          "label": "Span"
+          "label": "Box culvert opening"
+        },
+        {
+          "value": "1st",
+          "unit": "",
+          "label": "Of its size in Bali"
         },
         {
           "value": "TBC",
@@ -455,11 +466,6 @@
           "value": "TBC",
           "unit": "",
           "label": "Precast units placed"
-        },
-        {
-          "value": "TBC",
-          "unit": "t",
-          "label": "Design load"
         }
       ],
       "details": {
@@ -471,35 +477,35 @@
         "year": "TBC",
         "services": "Structural Works",
         "architect": "TBC",
-        "type": "Precast box culvert crossing",
+        "type": "Precast box culvert crossing, 4 m × 4 m",
         "status": "Ongoing"
       },
       "cta": {
         "label": "Start a similar project",
         "href": "/#contact-us"
       },
-      "intro": "Before a villa can be built, the land must be reached. In Kaba Kaba, the plot lay on the far side of a ravine with a stream at its base. The first structure on this land is therefore not a home but a crossing: a precast concrete box culvert with cast-in-place wing walls and stone-pitched banks.",
+      "intro": "Before a villa can be built, the land must be reached. In Kaba Kaba, the plot lay across a ravine with a living stream at its base. We crossed it with a 4 m by 4 m precast box culvert, the first of its size in Bali. The size was not chosen for the road above. It was chosen for the water below.",
       "story": {
         "challenge": {
           "heading": "The challenge",
           "paragraphs": [
-            "Much of the best land in Bali sits across water. Rice terraces, subak channels and ravines divide one plot from the next, and a parcel that looks close on a map can be unreachable by a concrete truck. Access is the first structure, and everything built afterwards depends on it.",
-            "This crossing sits low in a ravine under mature trees. In the dry season the stream runs ankle-deep. In the wet season it runs hard and carries what it finds. The banks are steep, the working area is narrow, and there is little room for heavy plant."
+            "Much of the best land in Bali sits across water. Streams and subak channels have shaped this island for a thousand years, and they feed the rice fields further down. A crossing that is too small does more than carry a road. It narrows the stream, holds back water in the wet season, and sends the problem to the neighbours upstream and the farmers below.",
+            "This ravine is narrow and shaded by mature trees. In the dry season the stream runs ankle-deep. In the wet season it runs hard and carries branches, stone and silt. The usual answer is the smallest pipe that will pass an average day. We did not think an average day was the right measure."
           ]
         },
         "approach": {
           "heading": "Our approach",
           "paragraphs": [
-            "We chose a structure that could be made elsewhere and placed quickly, then finished by hand where it meets the land. The less time a crew spends in a stream bed, the less the season can decide for us."
+            "We sized the crossing for the stream, not for the budget line. A 4 m by 4 m opening lets the water keep its natural width and bed, with room to spare when the rains arrive. Precast sections were made off site and placed quickly, so the time spent working in the stream bed was short."
           ],
           "points": [
-            "Precast box sections, so the time spent working in the stream bed is short.",
-            "Wing walls reinforced and cast in place, tying the culvert into each bank.",
-            "Banks pitched in stone to hold the slope when the water rises.",
+            "A 4 m by 4 m opening, so wet-season water, silt and debris pass through without backing up.",
+            "Precast box sections, keeping work in the stream bed brief and the water running.",
+            "Wing walls cast in place and banks pitched in stone, holding the slope without sealing it in concrete.",
             "The old trees stay. The works were set out around them."
           ]
         },
-        "pullQuote": "Every legacy begins with a way in. We build that with the same care as the villa it leads to.",
+        "pullQuote": "The water was here before us, and it will be here after. We built the crossing to its measure, not ours.",
         "feature": {
           "src": "/bridge/briefing.webp",
           "alt": "Site team in helmets and vests holding a briefing beside precast concrete sections",
@@ -508,8 +514,8 @@
         "outcome": {
           "heading": "Where it stands",
           "paragraphs": [
-            "The culvert is in place, the wing walls are cast and the banks are pitched in stone. Starter bars stand ready along the top for the works that follow.",
-            "When the crossing opens, the land beyond it becomes buildable. Materials, crews and, in time, the people who will live there will all arrive the same way."
+            "The culvert is in place, the wing walls are cast and the banks are pitched in stone. Starter bars stand ready along the top for the works that follow. Beneath it, the stream runs as it did before.",
+            "When the crossing opens, the land beyond becomes buildable, and the land around it is left as it was found: the trees standing, the water moving, the fields downstream still fed. That is what we mean by honouring the land."
           ]
         }
       },
@@ -552,7 +558,7 @@
       "next": "rise-collection",
       "seo": {
         "title": "Kaba Bridge | Lumina Construction, Bali",
-        "description": "A concrete crossing set into a ravine in Kaba Kaba, built beneath old trees to open the land beyond."
+        "description": "The first 4 m by 4 m box culvert in Bali, sized so the stream beneath it keeps its full course in every season."
       },
       "published": true
     }
