@@ -79,6 +79,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .side-brand a{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .side-brand img{width:24px;height:auto}
 .side-brand span{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.5em}
+.side-brand img.side-wm{width:96px;height:auto}
 .icon-btn{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .25s,border-color .25s}
 .icon-btn:hover{background:var(--gold);border-color:var(--gold)}
 .icon-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -836,6 +837,7 @@ section{scroll-margin-top:24px}
   .side-brand a{display:flex}
   .side-brand img{width:22px;height:auto}
   .side-brand span{display:none}
+  .side-brand img.side-wm{display:none}
   .menu{position:static}
   .menu > summary{position:static;padding:4px 0;gap:12px;font-size:11px;letter-spacing:.22em;color:var(--ivory)}
   .menu > summary::after{width:18px}
@@ -1077,7 +1079,7 @@ section{scroll-margin-top:24px}
       <div class="side-brand">
         <a href="#top" aria-label="Lumina, back to top">
           <img src="mark-white.svg" alt="" width="64" height="67">
-          <span>LUMINA</span>
+          <img class="side-wm" src="wordmark-tight.svg" alt="Lumina" width="2456" height="266">
         </a>
         <button type="button" class="icon-btn" id="sideHide" aria-label="Hide sidebar"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button>
       </div>
