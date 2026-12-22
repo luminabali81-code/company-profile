@@ -178,8 +178,8 @@ nav a{flex:none;text-decoration:none}
 </style>
 <div class="panel" id="panel-marketing">
 <section class="sheet t-cream" id="review" data-nav="Review">
-  <div class="sheet-head"><h2>Six-Month Review</h2><svg class="mark" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M25 5 5 25M5 9v16h16"/></svg></div>
-  <p class="sub">June to December 2026. The audience more than tripled and the first ad test bought leads cheaply. The open work is turning attention into enquiries.</p>
+  <div class="sheet-head"><h2>Three-Month Review</h2><svg class="mark" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M25 5 5 25M5 9v16h16"/></svg></div>
+  <p class="sub">September to December 2026, the first three months in the marketing role. The audience has more than tripled since June and the first ad test bought leads cheaply. The open work is turning attention into enquiries.</p>
   <div class="grid kpis">
     <div class="cell kpi"><div class="l">Followers, 22 Dec</div><div class="v">866</div><div class="d">from 258 in June, 568 on 2 Dec</div></div>
     <div class="cell kpi"><div class="l">Views, 30 days</div><div class="v">41,492</div><div class="d">up 84.6%</div></div>
@@ -201,7 +201,7 @@ nav a{flex:none;text-decoration:none}
       <p class="note">Fewer than 1 in 5 was a client. 5 of the 7 were hot, at Rp 296,869 per hot lead. 35 of 37 came from Facebook. In Q1, vendors and partners get their own form.</p>
     </div>
   </div>
-  <p class="note">Followers read from the @luminabuild profile on 22 Dec 2026. Other Instagram figures cover 3 Nov to 2 Dec 2026. Ad test 8 to 16 Dec, Rp 1,484,344 spent. The June to August entries come from older records and need your confirmation.</p>
+  <p class="note">Followers read from the @luminabuild profile on 22 Dec 2026. Other Instagram figures cover 3 Nov to 2 Dec 2026. Ad test 8 to 16 Dec, Rp 1,484,344 spent. The entries before September belong to the business development role, come from older records and need your confirmation.</p>
   <div class="sheet-foot"><span><b>Research and Analysis</b></span><span>P.01</span></div>
 </section>
 <section class="sheet t-green" id="leak" data-nav="Attention funnel">
@@ -541,7 +541,7 @@ function funnel(host,stepsHost,rows,onPick){
 }
 
 /* built by month */
-var BUILT=[['Jun to Aug','Groundwork',['CRM set up','Partner meetings','Sales and networking kit']],['September','Move to marketing',['Digital asset library','Brand guideline','2026 logo set']],['October','Restructure',['AI-first team plan','Visual Storytelling Playbook','Instagram feed design','About 15 post briefs']],['November','Revamp live',['Instagram relaunch and Meet series','Project films and culture posts','Raphael Maitimo collaboration shot','Website Migration Handbook','Quarterly KPI document']],['December','Funnel and profile',['Lead journey, triage and privacy policy','First Meta ads test','Content planner, 51 posts planned','Hiring posters and job descriptions','Company profile live, 21 December']]];
+var BUILT=[['Before September','Business development',['CRM set up','Partner meetings','Sales and networking kit']],['September','Move to marketing',['Digital asset library','Brand guideline','2026 logo set']],['October','Restructure',['AI-first team plan','Visual Storytelling Playbook','Instagram feed design','About 15 post briefs']],['November','Revamp live',['Instagram relaunch and Meet series','Project films and culture posts','Raphael Maitimo collaboration shot','Website Migration Handbook','Quarterly KPI document']],['December','Funnel and profile',['Lead journey, triage and privacy policy','First Meta ads test','Content planner, 51 posts planned','Hiring posters and job descriptions','Company profile live, 21 December']]];
 var bt=$('built-tabs'),bp=$('built-panel');
 function showBuilt(i){[].forEach.call(bt.children,function(b,k){b.setAttribute('aria-selected',k===i)});bp.textContent='';bp.appendChild(el('h4','',BUILT[i][1]));var u=el('ul');BUILT[i][2].forEach(function(t){u.appendChild(el('li','',t))});bp.appendChild(u)}
 BUILT.forEach(function(m,i){var b=el('button','pill',m[0]);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',function(){showBuilt(i)});bt.appendChild(b)});showBuilt(4);
