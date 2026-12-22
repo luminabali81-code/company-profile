@@ -601,16 +601,23 @@ table.bq td{vertical-align:top}table.bq td:nth-child(2){font:500 15px/1.5 var(--
 .grp.meta .sim input{border-color:#2B7BB9}
 .grp.meta .verdicts .cell:not(.bad){background:#fff}
 #sim-reset{margin-top:14px}
-.side-toggle{width:100%;justify-content:space-between;margin-bottom:10px;padding:10px 16px;opacity:.75}
+.layout{transition:grid-template-columns .38s cubic-bezier(.4,0,.2,1),gap .38s cubic-bezier(.4,0,.2,1)}
+.side-toggle{width:100%;height:40px;justify-content:center;margin-bottom:10px;padding:0 16px;opacity:.75;transition:width .38s cubic-bezier(.4,0,.2,1),padding .38s cubic-bezier(.4,0,.2,1),opacity .2s ease}
 .side-toggle:hover{opacity:1}
+.side-toggle .lbl{flex:1 1 auto;max-width:140px;text-align:left;overflow:hidden;white-space:nowrap;transition:max-width .38s cubic-bezier(.4,0,.2,1),flex-grow .38s cubic-bezier(.4,0,.2,1),opacity .2s ease}
 .side-toggle .ic{font-size:16px;line-height:1}
-body.side-off .layout{grid-template-columns:44px minmax(0,1fr);gap:16px}
-body.side-off .subnav{display:none}
-body.side-off .side-toggle{width:44px;height:44px;padding:0;justify-content:center;opacity:1}
-body.side-off .side-toggle .lbl{display:none}
+.subnav{transition:opacity .28s ease .08s,visibility 0s}
+body.side-off .layout{grid-template-columns:40px minmax(0,1fr);gap:16px}
+body.side-off .subnav{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s}
+body.side-off .side-toggle{width:40px;padding:0;opacity:1}
+body.side-off .side-toggle .lbl{flex-grow:0;max-width:0;opacity:0}
+@media (min-width:901px){
+  .side{overflow:clip;overflow-clip-margin:6px}
+  .subnav{width:190px}
+}
 @media (max-width:900px){
   .side{display:flex;align-items:center;gap:8px}
-  .side-toggle,body.side-off .side-toggle{flex:none;width:36px;height:34px;padding:0;margin:0;justify-content:center}
+  .side-toggle,body.side-off .side-toggle{flex:none;width:36px;height:34px;padding:0;margin:0}
   .side-toggle .lbl{display:none}
   .subnav{flex:1;min-width:0}
   body.side-off .layout{display:block}
