@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumina marketing plan 2027</title>
+<title>Sales &amp; Marketing Plan 2027</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -16,7 +16,7 @@
    Layout: dark hero, sticky pill nav, each section a rounded sheet with title left, mark right, footer line. */
 :root{--ink:#111111;--ink-rgb:17,17,17;--on:#FFFFFF;--on-rgb:255,255,255;--paper:#FBF6F0;--sheet:#FFFFFF;--cell:rgba(17,17,17,.06);--cell2:rgba(17,17,17,.12);--mid:rgba(17,17,17,.62);--line:rgba(17,17,17,.14);
 --display:"Montserrat",Arial,sans-serif;--body:"Inter",Helvetica,sans-serif;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:124px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body)}
 h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -52,7 +52,7 @@ button.pill[aria-pressed="false"],button.pill[aria-selected="false"]{background:
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 14px/1 var(--display);letter-spacing:.26em}
 .hero-top span:last-child{letter-spacing:.08em;font-weight:400;color:rgba(var(--ink-rgb),.7);text-align:right;line-height:1.3}
 .hero-main{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:clamp(56px,11vw,130px)}
-.hero h1{font-weight:300;font-size:clamp(56px,12vw,150px);line-height:.92;letter-spacing:-.04em}
+.hero h1{font-weight:300;font-size:clamp(44px,9vw,112px);line-height:.96;letter-spacing:-.04em}
 .hero-side{display:grid;gap:10px;justify-items:end;text-align:right;font-size:14px;color:rgba(var(--ink-rgb),.78);max-width:280px;margin-left:auto}
 .yr{display:flex;align-items:center;gap:10px;color:var(--ink)}
 .yr small{font:500 9px/1 var(--display);letter-spacing:.1em;width:14px;word-break:break-all}
@@ -64,7 +64,7 @@ nav a{flex:none;text-decoration:none}
 <header class="hero t-dark"><div class="wrap">
   <div class="hero-top"><span>LUMINA</span><span>Honor The Land, Build The Legacy</span></div>
   <div class="hero-main">
-    <h1>Marketing<br>Plan</h1>
+    <h1>Sales &amp;<br>Marketing Plan</h1>
     <div class="hero-side">
       <div class="yr"><small>YEAR</small><b>2027</b></div>
       <span>Sales, marketing and operations</span>
@@ -459,11 +459,11 @@ nav{background:rgba(17,17,17,.9);border-bottom-color:rgba(255,255,255,.16)}
 #lanes [data-lane="dg"][aria-pressed="true"]{background:var(--green);border-color:var(--green)}
 #lanes [data-lane="st"][aria-pressed="true"]{background:var(--bordo);border-color:var(--bordo)}
 #lanes [data-lane="cm"][aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#111}
-nav .wrap{align-items:center}
+nav .wrap{flex-direction:column;align-items:center;gap:10px;overflow:visible}
 .seg{display:flex;gap:6px;flex:none}
 .pill.big{font-size:15px;padding:10px 24px}
-.navsep{flex:none;width:1px;height:26px;background:rgba(255,255,255,.28);margin:0 6px}
-.subnav{display:flex;gap:8px}.subnav a{flex:none;text-decoration:none}
+.navsep{display:none}
+.subnav{display:flex;gap:8px;max-width:100%;overflow-x:auto}.subnav a{flex:none;text-decoration:none}
 .panel[hidden]{display:none}
 .h3{font-weight:500;font-size:16px;margin:26px 0 10px}
 .qdetail{grid-template-columns:minmax(200px,1fr) 2.4fr}
@@ -616,7 +616,7 @@ function setTab(t,jump){
   tabBtns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
   sub.textContent='';var shown=[].slice.call(document.querySelectorAll('#panel-'+t+' .sheet,#next'));
   shown.forEach(function(sec,i){var a=el('a','pill ghost',sec.dataset.nav);a.href='#'+sec.id;sub.appendChild(a);var p=sec.querySelector('.sheet-foot span:last-child');if(p)p.textContent='P.'+(i<9?'0':'')+(i+1)});
-  if(jump){var top=document.querySelector('main').getBoundingClientRect().top+window.scrollY-64;if(window.scrollY>top)window.scrollTo(0,top)}
+  if(jump){var top=document.querySelector('main').getBoundingClientRect().top+window.scrollY-112;if(window.scrollY>top)window.scrollTo(0,top)}
   if(window.__follow)window.__follow();
 }
 tabBtns.forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab,true)})});
@@ -663,7 +663,7 @@ setTab(location.hash==='#sales'||location.hash==='#salesgoal'?'sales':'marketing
     var a=e.target.closest('a[href^="#"]');if(!a)return;
     var x=sec(a);if(!x||max()<4)return;
     e.preventDefault();cur=window.scrollY;
-    target=Math.max(0,Math.min(max(),x.getBoundingClientRect().top+window.scrollY-72));go();
+    target=Math.max(0,Math.min(max(),x.getBoundingClientRect().top+window.scrollY-120));go();
   });
   paint();
 })();
