@@ -410,28 +410,55 @@ nav a{flex:none;text-decoration:none}
 </section>
 <section class="sheet t-green" id="targets" data-nav="Sales funnel">
   <div class="sheet-head"><h2>Sales Funnel Overview</h2><svg class="mark" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M25 5 5 25M5 9v16h16"/></svg></div>
-  <p class="sub">Change any number and the funnel updates. Starting values are examples to set with the Head of Operations: 3 projects signed in 2026 and a Rp 2.5 to 7 billion range come from you, cost per lead and client share come from the December ad test, the rest are placeholders.</p>
-  <form class="sim" id="sim" autocomplete="off">
-    <label for="s-target">Projects to sign<input id="s-target" type="number" min="1" max="60" step="1" value="6"></label>
-    <label for="s-acv">Avg contract, Rp billion<input id="s-acv" type="number" min="0.5" max="50" step="0.25" value="4.75"></label>
-    <label for="s-share">From marketing, %<input id="s-share" type="number" min="0" max="100" step="5" value="50"></label>
-    <label for="s-qual">Leads that are clients, %<input id="s-qual" type="number" min="1" max="100" step="1" value="19"></label>
-    <label for="s-cons">Take a consultation, %<input id="s-cons" type="number" min="1" max="100" step="5" value="40"></label>
-    <label for="s-prop">Reach a proposal, %<input id="s-prop" type="number" min="1" max="100" step="5" value="50"></label>
-    <label for="s-win">Proposals that sign, %<input id="s-win" type="number" min="1" max="100" step="5" value="25"></label>
-    <label for="s-cpl">Cost per lead, Rp<input id="s-cpl" type="number" min="1000" max="5000000" step="1000" value="39062"></label>
-    <label for="s-budget">Ad budget a month, Rp million<input id="s-budget" type="number" min="0" max="500" step="0.5" value="5"></label>
-    <label for="s-cap">Sites at once<input id="s-cap" type="number" min="1" max="40" step="1" value="4"></label>
-    <label for="s-dur">Months per villa<input id="s-dur" type="number" min="1" max="36" step="1" value="10"></label>
-    <label for="s-busy">Sites already running<input id="s-busy" type="number" min="0" max="40" step="1" value="3"></label>
+  <p class="sub">A simulator in four groups: the target, Meta ads, sales conversion and build capacity. Change any number and the checks and the funnel below update. Starting values are examples to agree with Sales and the Head of Operations.</p>
+  <form class="groups" id="sim" autocomplete="off">
+    <fieldset class="grp">
+      <legend class="grp-head"><b>1</b><span>The target</span></legend>
+      <p>What Sales is asked to sign in 2027.</p>
+      <div class="sim">
+        <label for="s-target">Projects to sign<input id="s-target" type="number" min="1" max="60" step="1" value="6"><small>3 were signed in 2026</small></label>
+        <label for="s-acv">Average contract, Rp billion<input id="s-acv" type="number" min="0.5" max="50" step="0.25" value="4.75"><small>Range is Rp 2.5 to 7 billion</small></label>
+        <label for="s-share">Share from marketing, %<input id="s-share" type="number" min="0" max="100" step="5" value="50"><small>The rest: referrals and studios</small></label>
+      </div>
+    </fieldset>
+    <fieldset class="grp meta">
+      <legend class="grp-head"><b>2</b><span>Meta ads</span></legend>
+      <p>What a lead costs, how many are real clients, and what is spent. Is the ad budget enough?</p>
+      <div class="sim">
+        <label for="s-cpl">Cost per lead, Rp<input id="s-cpl" type="number" min="1000" max="5000000" step="1000" value="39062"><small>From the December test</small></label>
+        <label for="s-qual">Leads that are villa clients, %<input id="s-qual" type="number" min="1" max="100" step="1" value="19"><small>7 of 37 in the test</small></label>
+        <label for="s-budget">Ad budget a month, Rp million<input id="s-budget" type="number" min="0" max="500" step="0.5" value="5"><small>What you plan to spend</small></label>
+      </div>
+      <div class="grid verdicts"><div class="cell" id="v-ads" aria-live="polite"></div></div>
+    </fieldset>
+    <fieldset class="grp">
+      <legend class="grp-head"><b>3</b><span>Sales conversion</span></legend>
+      <p>How many client leads move forward at each step. Placeholders until Sales reports real numbers.</p>
+      <div class="sim">
+        <label for="s-cons">Client leads that take a consultation, %<input id="s-cons" type="number" min="1" max="100" step="5" value="40"></label>
+        <label for="s-prop">Consultations that reach a proposal, %<input id="s-prop" type="number" min="1" max="100" step="5" value="50"></label>
+        <label for="s-win">Proposals that sign, %<input id="s-win" type="number" min="1" max="100" step="5" value="25"></label>
+      </div>
+      <div class="grid verdicts"><div class="cell" id="v-sales" aria-live="polite"></div></div>
+    </fieldset>
+    <fieldset class="grp">
+      <legend class="grp-head"><b>4</b><span>Build capacity</span></legend>
+      <p>What Operations can take on. Can the target be built?</p>
+      <div class="sim">
+        <label for="s-cap">Sites that can run at once<input id="s-cap" type="number" min="1" max="40" step="1" value="4"></label>
+        <label for="s-dur">Months to build one villa<input id="s-dur" type="number" min="1" max="36" step="1" value="10"></label>
+        <label for="s-busy">Sites already running<input id="s-busy" type="number" min="0" max="40" step="1" value="3"></label>
+      </div>
+      <div class="grid verdicts"><div class="cell" id="v-cap" aria-live="polite"></div></div>
+    </fieldset>
   </form>
+  <button type="button" class="pill ghost" id="sim-reset">Reset to starting values</button>
+  <h3 class="h3">The result</h3>
   <div class="funnel-row">
     <div class="fn-text"><h3>From Leads to Signed Projects</h3><p class="big" id="o-rev"></p><p>signed value in 2027 if the target is met. The funnel shows the marketing-sourced share for the year. Sales carries every stage after the lead is graded.</p></div>
     <div class="fn" id="sale-fn" aria-live="polite"></div>
     <div class="steps" id="sale-steps"></div>
   </div>
-  <div class="grid verdicts"><div class="cell" id="v-ads"></div><div class="cell" id="v-cap"></div><div class="cell" id="v-sales"></div></div>
-  <button type="button" class="pill ghost" id="sim-reset">Reset to starting values</button>
   <div class="sheet-foot"><span><b>Strategy and Execution</b></span><span>P.05</span></div>
 </section>
 <section class="sheet t-cream" id="workflow" data-nav="Workflow">
@@ -560,6 +587,20 @@ nav .wrap{display:block;padding:12px 0;overflow:visible}
 .bsplit div{padding:0 12px;font-size:16px;white-space:nowrap;overflow:hidden}
 table.bq td{vertical-align:top}table.bq td:nth-child(2){font:500 15px/1.5 var(--body);white-space:nowrap}table.bq td:nth-child(4){color:var(--mid);min-width:260px}table.bq tr:last-child td{border-bottom:0;font-weight:600}
 .lead{margin-bottom:10px}.lead input::placeholder{color:var(--mid)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:4px}
+.grp{border:0;margin:0;min-width:0;background:var(--cell);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}
+.grp-head{float:left;width:100%;padding:0;display:flex;align-items:center;gap:10px;font:500 18px/1.2 var(--display)}
+.grp-head b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--on);display:grid;place-items:center;font:500 13px/1 var(--display)}
+.grp>p{clear:both;font-size:13px;color:var(--mid)}
+.grp .sim{margin:0;grid-template-columns:1fr;gap:8px}
+.grp .sim label{background:var(--sheet);color:var(--ink);grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:2px 12px;font-size:13px;line-height:1.35}
+.sim label small{grid-column:1/-1;font-size:11px;color:var(--mid)}
+.grp .verdicts{margin-top:0}
+.grp.meta{background:#DCEEFB}
+.grp.meta .grp-head b{background:#2B7BB9;color:#fff}
+.grp.meta .sim input{border-color:#2B7BB9}
+.grp.meta .verdicts .cell:not(.bad){background:#fff}
+#sim-reset{margin-top:14px}
 .sheet{container-type:inline-size}
 @container (max-width:860px){.funnel-row{grid-template-columns:1fr}}
 @container (max-width:720px){.flow{grid-template-columns:repeat(3,1fr)}}
