@@ -78,7 +78,7 @@ nav a{flex:none;text-decoration:none}
 </div></nav>
 
 <div class="layout wrap">
-<aside class="side t-dark" aria-label="Sections"><div class="subnav" id="subnav"></div></aside>
+<aside class="side t-dark" aria-label="Sections"><button type="button" class="pill ghost side-toggle" id="side-toggle" aria-controls="subnav" aria-expanded="true" aria-label="Hide menu"><span class="lbl">Hide menu</span><span class="ic" aria-hidden="true">‹</span></button><div class="subnav" id="subnav"></div></aside>
 <main>
 <style>
 .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -601,6 +601,20 @@ table.bq td{vertical-align:top}table.bq td:nth-child(2){font:500 15px/1.5 var(--
 .grp.meta .sim input{border-color:#2B7BB9}
 .grp.meta .verdicts .cell:not(.bad){background:#fff}
 #sim-reset{margin-top:14px}
+.side-toggle{width:100%;justify-content:space-between;margin-bottom:10px;padding:10px 16px;opacity:.75}
+.side-toggle:hover{opacity:1}
+.side-toggle .ic{font-size:16px;line-height:1}
+body.side-off .layout{grid-template-columns:44px minmax(0,1fr);gap:16px}
+body.side-off .subnav{display:none}
+body.side-off .side-toggle{width:44px;height:44px;padding:0;justify-content:center;opacity:1}
+body.side-off .side-toggle .lbl{display:none}
+@media (max-width:900px){
+  .side{display:flex;align-items:center;gap:8px}
+  .side-toggle,body.side-off .side-toggle{flex:none;width:36px;height:34px;padding:0;margin:0;justify-content:center}
+  .side-toggle .lbl{display:none}
+  .subnav{flex:1;min-width:0}
+  body.side-off .layout{display:block}
+}
 .sheet{container-type:inline-size}
 @container (max-width:860px){.funnel-row{grid-template-columns:1fr}}
 @container (max-width:720px){.flow{grid-template-columns:repeat(3,1fr)}}
@@ -715,6 +729,12 @@ FL.forEach(function(s,i){var b=el('button');b.type='button';b.appendChild(el('b'
 document.querySelectorAll('#lead input').forEach(function(c){if(saved.lead&&saved.lead[c.id]!=null)c.value=saved.lead[c.id];c.addEventListener('input',save)});$('lead').addEventListener('submit',function(e){e.preventDefault()});
 document.querySelectorAll('.todo input').forEach(function(c){if(saved.todo&&saved.todo[c.id])c.checked=true;c.addEventListener('change',save)});
 calc();
+
+/* side menu: hide and show */
+var sb=$('side-toggle');
+function setSide(off,keep){document.body.classList.toggle('side-off',off);sb.setAttribute('aria-expanded',!off);sb.setAttribute('aria-label',off?'Show menu':'Hide menu');sb.querySelector('.ic').textContent=off?'\u2630':'\u2039';if(keep)try{localStorage.setItem('lumina-plan-side',off?'off':'on')}catch(e){}}
+sb.addEventListener('click',function(){setSide(!document.body.classList.contains('side-off'),true)});
+try{if(localStorage.getItem('lumina-plan-side')==='off')setSide(true)}catch(e){}
 
 /* two big tabs */
 var tabBtns=[].slice.call(document.querySelectorAll('nav [data-tab]')),sub=$('subnav');
