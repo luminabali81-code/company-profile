@@ -2,6 +2,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/company-profile", "destination": "/index.html" },
-    { "source": "/projects/:slug", "destination": "/project.html" }
+    { "source": "/projects/:slug", "destination": "/project.html" },
+    { "source": "/instagram", "destination": "https://content-planner-wine.vercel.app/instagram" },
+    { "source": "/instagram/:path*", "destination": "https://content-planner-wine.vercel.app/instagram/:path*" }
   ]
 }
