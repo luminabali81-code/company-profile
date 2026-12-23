@@ -814,6 +814,19 @@ section{scroll-margin-top:24px}
 /* Hero tagline: larger, sized from the wordmark so it never runs wider */
 .hero .wordmark{container-type:inline-size}
 .hero .tagline{font-size:max(8.5px,4.15cqw);letter-spacing:.12em;margin-top:.5cqw}
+.hero-cta{position:absolute;left:50%;top:100%;margin-top:clamp(18px,7cqw,30px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;color:#fff;font-family:var(--body);font-size:clamp(12.5px,1vw,14.5px);font-weight:500;letter-spacing:.02em;text-decoration:none;white-space:nowrap;background:rgba(17,17,17,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .35s var(--ease)}
+.hero-cta:hover,.hero-cta:focus-visible{background:rgba(17,17,17,.5)}
+.hero-cta:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hc-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hc-line rect{fill:none}
+.hc-0{stroke:rgba(251,246,240,.4);stroke-width:1}
+.hc-1{stroke:#C6A363;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:240 760;animation:hcRun 7s linear infinite;filter:drop-shadow(0 0 4px rgba(198,163,99,.9))}
+.hc-2{stroke:#FBF6F0;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 994;stroke-dashoffset:-234;animation:hcRun2 7s linear infinite;filter:drop-shadow(0 0 4px #FBF6F0) drop-shadow(0 0 10px rgba(198,163,99,.9))}
+@keyframes hcRun{to{stroke-dashoffset:-1000}}
+@keyframes hcRun2{to{stroke-dashoffset:-1234}}
+.hc-arr{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.hero-cta:hover .hc-arr{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.hc-1,.hc-2{animation:none}}
 
 /* Our Story fits one screen and scales with it */
 .story{height:calc(100vh - 48px);height:calc(100dvh - 48px);max-height:940px;min-height:480px;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:clamp(28px,6vh,84px) clamp(20px,5vw,84px) clamp(70px,15vh,190px);scroll-margin-top:24px}
@@ -846,7 +859,7 @@ section{scroll-margin-top:24px}
   .hero{aspect-ratio:auto;height:calc(100svh - 64px);min-height:420px;max-height:none}
   .hero-top{top:calc(env(safe-area-inset-top) + 28px)}
   .hero img.bg{object-position:50% 50%}
-  .hero .wordmark{margin-top:-30%}
+  .hero .wordmark{margin-top:-56%}
 }
 
 /* Phone menu: grows out of the pill */
@@ -1123,7 +1136,8 @@ section{scroll-margin-top:24px}
         <span class="r">Company <b>Profile</b></span>
       </div>
       <h1 class="sr">Lumina. Honor The Land, Build The Legacy.</h1>
-      <div class="wordmark" id="heroMark"><img src="wordmark-white.svg" width="2656" height="466" alt=""><p class="tagline">Honor The Land, Build The Legacy</p></div>
+      <div class="wordmark" id="heroMark"><img src="wordmark-white.svg" width="2656" height="466" alt=""><p class="tagline">Honor The Land, Build The Legacy</p>
+        <a class="hero-cta" id="heroCta" href="#partner-with-us"><svg class="hc-line" aria-hidden="true"><rect class="hc-0"/><rect class="hc-1" pathLength="1000"/><rect class="hc-2" pathLength="1000"/></svg><span>Build With Us</span><svg class="hc-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <span class="scroll-cue" aria-hidden="true"></span>
     </header>
 
@@ -1480,6 +1494,13 @@ section{scroll-margin-top:24px}
   }
 
   /* ── Parallax and timeline progress, driven by scroll ── */
+  /* Cover button: fit the running outline to the pill */
+  (function(){
+    var c=$('heroCta'); if(!c)return;
+    function fit(){var w=c.offsetWidth,h=c.offsetHeight;if(!w)return;
+      [].forEach.call(c.querySelectorAll('.hc-line rect'),function(r){r.setAttribute('x',.75);r.setAttribute('y',.75);r.setAttribute('width',w-1.5);r.setAttribute('height',h-1.5);r.setAttribute('rx',(h-1.5)/2)})}
+    fit(); window.addEventListener('resize',fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  })();
   var heroBg=$('heroBg'), heroMark=$('heroMark'), hero=$('hero');
   var px=[].slice.call(document.querySelectorAll('[data-parallax]'));
 
