@@ -1,0 +1,9 @@
+{
+  "name": "company-profile",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
